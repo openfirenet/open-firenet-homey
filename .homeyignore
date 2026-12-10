@@ -1,0 +1,7 @@
+/.github/
+/docs/
+/test/
+/AGENTS.md
+/CHANGELOG.md
+/eslint.config.js
+/prettier.config.js

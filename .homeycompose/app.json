@@ -1,0 +1,24 @@
+{
+  "id": "org.openfirenet.homey",
+  "version": "0.1.0",
+  "compatibility": ">=12.9.0",
+  "runtime": "nodejs",
+  "platforms": ["local"],
+  "sdk": 3,
+  "name": {
+    "en": "Open Firenet"
+  },
+  "description": {
+    "en": "Connects pellet stoves through an Open Firenet bridge over the local network.",
+    "fr": "Connecte les poêles à granulés au réseau local via une passerelle Open Firenet.",
+    "de": "Verbindet Pelletöfen über eine Open Firenet Bridge im lokalen Netzwerk.",
+    "it": "Collega le stufe a pellet alla rete locale tramite un bridge Open Firenet.",
+    "es": "Conecta estufas de pellets a la red local mediante un puente Open Firenet.",
+    "nl": "Verbindt pelletkachels via een Open Firenet-bridge op het lokale netwerk."
+  },
+  "category": "climate",
+  "permissions": [],
+  "author": {
+    "name": "Open Firenet for Homey contributors"
+  }
+}

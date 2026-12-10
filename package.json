@@ -1,0 +1,23 @@
+{
+  "name": "org.openfirenet.homey",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Homey integration for Open Firenet pellet stove bridges.",
+  "type": "commonjs",
+  "main": "app.js",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test",
+    "validate:homey": "npx --yes --package=homey@4.6.4 -- homey app validate --level debug"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "prettier": "3.10.2"
+  }
+}

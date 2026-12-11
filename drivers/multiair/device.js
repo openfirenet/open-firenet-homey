@@ -1,5 +1,8 @@
 const Homey = require('homey');
 const { fanLevelFromSpeed, supportsMultiAir } = require('../../lib/multiair');
+const REGULATION_CAPABILITY = 'multiair_regulation';
+const MANUAL_LEVEL_KEY = 'lastManualLevel';
+const MANUAL_LEVELS = [1, 2, 3, 4, 5];
 
 class MultiAirDevice extends Homey.Device {
   #detach;
@@ -9,6 +12,9 @@ class MultiAirDevice extends Homey.Device {
   async onInit() {
     const { mac, index } = this.getData();
     await this.setUnavailable(this.homey.__('errors.connection'));
+    if (!this.hasCapability(REGULATION_CAPABILITY)) {
+      await this.addCapability(REGULATION_CAPABILITY);
+    }
     for (const [id, field, convert] of [
       ['onoff', 'active', (value) => value],
       [
@@ -24,6 +30,14 @@ class MultiAirDevice extends Homey.Device {
           value === true ? 0 : value === false ? this.manualLevel() : null,
       ],
       ['multiair_trim', 'area', (value) => value],
+      [
+        REGULATION_CAPABILITY,
+        'level',
+        (value) => {
+          if (value === 'auto') return 0;
+          return MANUAL_LEVELS.find((level) => String(level) === value) ?? null;
+        },
+      ],
     ]) {
       this.registerCapabilityListener(id, async (value) => {
         const stove = this.parentStove();
@@ -68,8 +82,10 @@ class MultiAirDevice extends Homey.Device {
   }
 
   manualLevel() {
-    const speed = this.getCapabilityValue('multiair_speed');
-    return fanLevelFromSpeed(speed / 100) ?? 1;
+    const observed = this.currentFan()?.level;
+    if (MANUAL_LEVELS.includes(observed)) return observed;
+    const saved = this.getStoreValue(MANUAL_LEVEL_KEY);
+    return MANUAL_LEVELS.includes(saved) ? saved : MANUAL_LEVELS[0];
   }
 
   currentFan() {
@@ -124,11 +140,26 @@ class MultiAirDevice extends Homey.Device {
         const fan = supported
           ? observation.state.controls.multiAir[`fan${this.getData().index}`]
           : null;
+        const manualLevel = MANUAL_LEVELS.includes(fan?.level)
+          ? fan.level
+          : null;
+        if (
+          manualLevel !== null &&
+          this.getStoreValue(MANUAL_LEVEL_KEY) !== manualLevel
+        ) {
+          await this.setStoreValue(MANUAL_LEVEL_KEY, manualLevel);
+        }
         const values = {
           onoff: fan?.active ?? null,
           multiair_auto: fan?.level == null ? null : fan.level === 0,
           multiair_speed: fan?.level > 0 ? fan.level * 20 : null,
           multiair_trim: fan?.trimPercent ?? null,
+          [REGULATION_CAPABILITY]:
+            fan?.level === 0
+              ? 'auto'
+              : manualLevel === null
+                ? null
+                : String(manualLevel),
         };
         for (const [key, value] of Object.entries(values)) {
           if ((this.getCapabilityValue(key) ?? null) !== value)

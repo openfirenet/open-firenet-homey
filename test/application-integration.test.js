@@ -96,6 +96,9 @@ class Device {
   constructor(homey, paired) {
     this.homey = homey;
     this.paired = paired;
+    this.paired.store ??= {};
+    for (const id of paired.capabilities ?? [])
+      this.#capabilities.set(id, null);
   }
   getName() {
     return this.paired.name;
@@ -123,6 +126,13 @@ class Device {
   }
   getCapabilityValue(id) {
     return this.#capabilities.get(id) ?? null;
+  }
+  hasCapability(id) {
+    return this.#capabilities.has(id);
+  }
+  async addCapability(id) {
+    assert.equal(this.hasCapability(id), false);
+    this.#capabilities.set(id, null);
   }
   async setCapabilityValue(id, value) {
     this.#capabilities.set(id, value);
@@ -221,13 +231,23 @@ async function exerciseBridge(t, fixture) {
 
   const fan = new FanDevice(homey, {
     data: { id: `${id}/fan/1`, mac: id, index: 1 },
+    capabilities: ['onoff', 'multiair_auto', 'multiair_speed', 'multiair_trim'],
   });
   fans.push(fan);
   await fan.onInit();
   assert.equal(app.bridges.get(id).coordinator, bridge.coordinator);
   assert.equal(fan.getCapabilityValue('multiair_auto'), true);
+  assert.equal(fan.getCapabilityValue('multiair_regulation'), 'auto');
+  assert.deepEqual(fan.getData(), { id: `${id}/fan/1`, mac: id, index: 1 });
   const secondFan = new FanDevice(homey, {
     data: { id: `${id}/fan/2`, mac: id, index: 2 },
+    capabilities: [
+      'onoff',
+      'multiair_auto',
+      'multiair_speed',
+      'multiair_trim',
+      'multiair_regulation',
+    ],
   });
   fans.push(secondFan);
   await secondFan.onInit();
@@ -258,6 +278,63 @@ async function exerciseBridge(t, fixture) {
   assert.equal(fan.getCapabilityValue('multiair_trim'), 10);
   assert.equal(first.state.controls.convection_fan1_area, 10);
   assert.equal(second.state.controls.convection_fan1_area, 5);
+
+  const MultiAirDriver = loadHomeyClass('../drivers/multiair/driver', {
+    Driver: class {},
+  });
+  const multiAirDriver = new MultiAirDriver();
+  multiAirDriver.homey = homey;
+  multiAirDriver.onInit();
+  const setMode = (device, value) =>
+    runListeners.get('set_multiair_auto')({ device, value });
+  await setMode(fan, 'manual');
+  assert.equal(first.state.controls.convection_fan1_level, 1);
+  for (const level of [1, 2, 3, 4, 5]) {
+    await fan.triggerCapabilityListener('multiair_regulation', String(level));
+    assert.equal(first.state.controls.convection_fan1_level, level);
+  }
+  await fan.triggerCapabilityListener('multiair_regulation', 'auto');
+  await setImmediate();
+  assert.equal(first.state.controls.convection_fan1_level, 0);
+  assert.equal(fan.getCapabilityValue('multiair_regulation'), 'auto');
+  assert.equal(fan.getCapabilityValue('multiair_speed'), null);
+  await setMode(fan, 'manual');
+  await setImmediate();
+  assert.equal(fan.getCapabilityValue('multiair_regulation'), '5');
+
+  first.state.controls.convection_fan1_level = 2;
+  await bridge.coordinator.refresh();
+  await setImmediate();
+  first.state.controls.convection_fan1_level = 0;
+  await bridge.coordinator.refresh();
+  await setImmediate();
+  assert.equal(fan.getCapabilityValue('multiair_regulation'), 'auto');
+  assert.equal(
+    await runListeners.get('multiair_is')({ device: fan, selection: 'auto' }),
+    true,
+  );
+  fan.onUninit();
+  await fan.onInit();
+  await setMode(fan, 'manual');
+  await setImmediate();
+  assert.equal(fan.getCapabilityValue('multiair_regulation'), '2');
+  await setMode(secondFan, 'auto');
+  await setImmediate();
+  assert.equal(secondFan.getCapabilityValue('multiair_regulation'), 'auto');
+  await runListeners.get('set_multiair_speed')({
+    device: secondFan,
+    value: 60,
+  });
+  await runListeners.get('set_multiair_trim')({
+    device: secondFan,
+    value: -15,
+  });
+  assert.equal(first.state.controls.convection_fan2_level, 3);
+  assert.equal(first.state.controls.convection_fan1_level, 2);
+  assert.equal(first.state.controls.convection_fan1_active, true);
+  assert.equal(first.state.controls.convection_fan2_active, false);
+  assert.equal(first.state.controls.convection_fan1_area, 10);
+  assert.equal(first.state.controls.convection_fan2_area, -15);
 
   const current = await api.getSchedule({ homey, params: { id } });
   await runListeners.get('stove_set_schedule_slot')({

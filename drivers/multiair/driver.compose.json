@@ -10,7 +10,16 @@
   "class": "fan",
   "platforms": ["local"],
   "connectivity": ["lan"],
-  "capabilities": ["onoff", "multiair_auto", "multiair_speed", "multiair_trim"],
+  "capabilities": [
+    "onoff",
+    "multiair_auto",
+    "multiair_speed",
+    "multiair_trim",
+    "multiair_regulation"
+  ],
+  "capabilitiesOptions": {
+    "multiair_regulation": { "preventInsights": true }
+  },
   "pair": [
     {
       "id": "list_devices",

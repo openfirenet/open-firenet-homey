@@ -2352,8 +2352,14 @@
         "onoff",
         "multiair_auto",
         "multiair_speed",
-        "multiair_trim"
+        "multiair_trim",
+        "multiair_regulation"
       ],
+      "capabilitiesOptions": {
+        "multiair_regulation": {
+          "preventInsights": true
+        }
+      },
       "pair": [
         {
           "id": "list_devices",
@@ -2944,9 +2950,91 @@
         "es": "Velocidad automática",
         "nl": "Automatische snelheid"
       },
-      "uiComponent": "toggle",
+      "uiComponent": null,
       "getable": true,
       "setable": true
+    },
+    "multiair_regulation": {
+      "type": "enum",
+      "title": {
+        "en": "Fan speed",
+        "fr": "Vitesse du ventilateur",
+        "de": "Lüfterdrehzahl",
+        "it": "Velocità ventola",
+        "es": "Velocidad del ventilador",
+        "nl": "Ventilatorsnelheid"
+      },
+      "uiComponent": "picker",
+      "getable": true,
+      "setable": true,
+      "values": [
+        {
+          "id": "auto",
+          "title": {
+            "en": "Auto",
+            "fr": "Auto",
+            "de": "Automatik",
+            "it": "Auto",
+            "es": "Auto",
+            "nl": "Automatisch"
+          }
+        },
+        {
+          "id": "1",
+          "title": {
+            "en": "1",
+            "fr": "1",
+            "de": "1",
+            "it": "1",
+            "es": "1",
+            "nl": "1"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "2",
+            "fr": "2",
+            "de": "2",
+            "it": "2",
+            "es": "2",
+            "nl": "2"
+          }
+        },
+        {
+          "id": "3",
+          "title": {
+            "en": "3",
+            "fr": "3",
+            "de": "3",
+            "it": "3",
+            "es": "3",
+            "nl": "3"
+          }
+        },
+        {
+          "id": "4",
+          "title": {
+            "en": "4",
+            "fr": "4",
+            "de": "4",
+            "it": "4",
+            "es": "4",
+            "nl": "4"
+          }
+        },
+        {
+          "id": "5",
+          "title": {
+            "en": "5",
+            "fr": "5",
+            "de": "5",
+            "it": "5",
+            "es": "5",
+            "nl": "5"
+          }
+        }
+      ]
     },
     "multiair_speed": {
       "type": "number",
@@ -2961,7 +3049,7 @@
       "units": {
         "en": "%"
       },
-      "uiComponent": "slider",
+      "uiComponent": null,
       "min": 20,
       "max": 100,
       "step": 20,

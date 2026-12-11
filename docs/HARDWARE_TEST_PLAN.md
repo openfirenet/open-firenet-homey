@@ -2,9 +2,19 @@
 
 The development build passes local validation and automated simulation. Record the Homey model and firmware, bridge firmware, stove brand/model and mainboard version before testing. Use a trusted LAN. The bridge accepts unauthenticated HTTP, and a matching station MAC provides identity continuity without authenticating the responder.
 
-Start with the owner?s Homey Self-Hosted Server, RIKA PARO, bridge 5.3.0, mainboard 2.28 V28 and both installed MultiAir fans. Follow the [Self-Hosted Server setup](REFERENCE_HARDWARE.md#homey-self-hosted-server). Record when core controls and extended controls become available. Exercise each fan independently and verify Auto, manual speed and trim against the stove. Check PARO split-log states, both schedule slots, frost, offset and Eco eligibility. Keep bridge firmware at 5.3.0 for the reference trial.
+Start with the owner's Homey Self-Hosted Server, RIKA PARO, bridge 5.3.0, mainboard 2.28 V28 and both installed MultiAir fans. Follow the [Self-Hosted Server setup](REFERENCE_HARDWARE.md#homey-self-hosted-server). Record when core controls and extended controls become available. Exercise each fan independently and verify Auto, manual speed and trim against the stove. Check PARO split-log states, both schedule slots, frost, offset and Eco eligibility. Keep bridge firmware at 5.3.0 for the reference trial.
 
-The owner reports that Phase 1 passed all 13 monitoring checks and Phase 2 passed all nine bidirectional control checks on the Self-Hosted Server, bridge 5.3.0 and RIKA PARO V28 reference installation with two MultiAir fans. These results are from physical testing by the owner. The schedule Flow tests use simulated devices. Schedule Flow testing on the physical installation is pending.
+## Owner-reported physical results
+
+| Phase                                        | Checks passed |
+| -------------------------------------------- | ------------- |
+| 1. Installation, pairing and monitoring      | 13/13         |
+| 2. Bidirectional stove controls              | 9/9           |
+| 3. Supervised ignition, heating and shutdown | 7/7           |
+| 4. MultiAir pairing and independent control  | 15/15         |
+| **Total**                                    | **44/44**     |
+
+The owner reported zero functional failures on the reference installation. The testing identified two improvements: heating schedule Flow actions (OFH-013) and MultiAir regulation presentation (OFH-014). The new cards and picker are covered by automated simulation and await physical validation. On the next run, verify that an existing fan gains the picker without re-pairing and that power, speed regulation and trim stay independent. Check Auto and Manual Flow actions, restoration of the last observed manual level, and continuity of speed history on both fans.
 
 ## Install and collect logs on Homey Pro
 

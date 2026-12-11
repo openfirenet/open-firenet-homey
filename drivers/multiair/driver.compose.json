@@ -6,6 +6,11 @@
   "class": "fan",
   "platforms": ["local"],
   "connectivity": ["lan"],
+  "images": {
+    "small": "/drivers/multiair/assets/images/small.png",
+    "large": "/drivers/multiair/assets/images/large.png",
+    "xlarge": "/drivers/multiair/assets/images/xlarge.png"
+  },
   "capabilities": [
     "onoff",
     "multiair_auto",

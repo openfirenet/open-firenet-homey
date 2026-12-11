@@ -6,6 +6,11 @@
   "class": "thermostat",
   "platforms": ["local"],
   "connectivity": ["lan"],
+  "images": {
+    "small": "/drivers/stove/assets/images/small.png",
+    "large": "/drivers/stove/assets/images/large.png",
+    "xlarge": "/drivers/stove/assets/images/xlarge.png"
+  },
   "capabilities": [
     "onoff",
     "target_temperature",

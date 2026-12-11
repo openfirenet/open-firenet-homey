@@ -1,4 +1,5 @@
 {
+  "icon": "/assets/capabilities/heat-output.svg",
   "type": "number",
   "title": {
     "en": "Actual heating power",

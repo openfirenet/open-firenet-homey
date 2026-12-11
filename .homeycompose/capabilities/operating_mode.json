@@ -1,4 +1,5 @@
 {
+  "icon": "/assets/capabilities/operating-mode.svg",
   "type": "enum",
   "title": {
     "en": "Operating mode",

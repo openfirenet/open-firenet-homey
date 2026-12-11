@@ -5,14 +5,29 @@
   "runtime": "nodejs",
   "platforms": ["local"],
   "sdk": 3,
+  "brandColor": "#253441",
   "name": {
     "en": "Open Firenet"
   },
   "description": {
-    "en": "Connects pellet stoves through an Open Firenet bridge over the local network.",
-    "fr": "Connecte les poêles à granulés au réseau local via une passerelle Open Firenet."
+    "en": "Make stove heating part of your daily routine.",
+    "fr": "Adaptez le chauffage de votre poêle à votre quotidien."
   },
   "category": "climate",
+  "tags": {
+    "en": ["stove", "pellets", "heating", "multiair"],
+    "fr": ["poêle", "granulés", "chauffage", "multiair"]
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "source": "https://github.com/openfirenet/open-firenet-homey",
+  "homepage": "https://github.com/openfirenet/open-firenet-homey/blob/dev/docs/COMPATIBILITY.md",
+  "bugs": {
+    "url": "https://github.com/openfirenet/open-firenet-homey/issues"
+  },
   "permissions": [],
   "author": {
     "name": "Open Firenet for Homey contributors"

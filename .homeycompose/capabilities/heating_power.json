@@ -1,4 +1,5 @@
 {
+  "icon": "/assets/capabilities/heating-power.svg",
   "type": "number",
   "title": {
     "en": "Heating power",

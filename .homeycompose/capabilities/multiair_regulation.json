@@ -1,4 +1,5 @@
 {
+  "icon": "/assets/capabilities/airflow.svg",
   "type": "enum",
   "title": {
     "en": "Fan speed",

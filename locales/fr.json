@@ -4,27 +4,27 @@
     "name": "Poêle Open Firenet"
   },
   "pair": {
-    "address": "Adresse IP ou nom d’hôte de la passerelle",
+    "address": "Adresse IP ou nom d’hôte du bridge",
     "submit": "Continuer"
   },
   "errors": {
     "schedule_slot": "Cette plage est indisponible pour ce poêle.",
     "schedule_time": "Saisissez des heures au format HH:mm. L’heure de fin doit être postérieure à l’heure de début. 24:00 est réservé à la fin d’une plage.",
     "schedule_overlap": "Les plages de chauffage se chevauchent.",
-    "schedule_partial": "La passerelle n’a signalé qu’une partie des plages demandées.",
+    "schedule_partial": "Le bridge n’a signalé qu’une partie des plages demandées.",
     "invalid_command": "Réglage du poêle invalide.",
     "unsupported_command": "Ce réglage est indisponible pour ce poêle.",
     "stove_not_ready": "Le poêle n’est pas prêt pour cette commande.",
-    "unconfirmed": "La passerelle n’a pas signalé le réglage demandé.",
-    "not_accepted": "La passerelle a refusé le réglage.",
+    "unconfirmed": "Le bridge  n’a pas signalé le réglage demandé.",
+    "not_accepted": "Le bridge a refusé le réglage.",
     "invalid_endpoint": "Saisissez une adresse IP ou un nom d’hôte valide.",
-    "incompatible_api": "Cette adresse ne correspond pas à une passerelle Open Firenet.",
-    "missing_identity": "La passerelle n’a pas fourni d’adresse MAC valide.",
-    "identity_mismatch": "Cette adresse appartient à une autre passerelle.",
-    "duplicate_bridge": "Cette passerelle est déjà associée.",
-    "hostname_refused": "La passerelle refuse ce nom d’hôte. Vérifiez ses paramètres d’accès.",
+    "incompatible_api": "Cette adresse ne correspond pas à un bridge.",
+    "missing_identity": "Le bridge n’a pas fourni d’adresse MAC valide.",
+    "identity_mismatch": "Cette adresse appartient à un autre bridge.",
+    "duplicate_bridge": "Ce bridge est déjà associée.",
+    "hostname_refused": "Le bridge refuse ce nom d’hôte. Vérifiez ses paramètres d’accès.",
     "busy": "Une requête est déjà en cours.",
-    "connection": "Impossible de joindre la passerelle ou le poêle.",
-    "poll_interval": "Saisissez un intervalle compris entre 1 000 et 60 000 millisecondes."
+    "connection": "Impossible de joindre le bridge ou le poêle.",
+    "poll_interval": "Saisissez une intervalle comprise entre 1000 et 60000 millisecondes."
   }
 }

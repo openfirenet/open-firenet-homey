@@ -6,6 +6,33 @@ const state = require('./fixtures/state-5.4.0.json');
 const fixture = require('./fixtures/schedule.json');
 const { registerStoveFlows } = require('../drivers/stove/flows');
 const { OpenFirenetError } = require('../lib/open-firenet-error');
+const { commandEntries } = require('../lib/command-values');
+
+test('packed slots preserve exact valid boundaries and reject malformed times', () => {
+  for (const value of [0, 1, 2400, 23592400, 7590800, 102359]) {
+    assert.deepEqual(commandEntries({ heatTimeMon1: value }, true), [
+      ['heatTimeMon1', value],
+    ]);
+  }
+  for (const value of [
+    -1,
+    '7000800',
+    7000800.5,
+    Number.MAX_SAFE_INTEGER + 1,
+    24002401,
+    7600800,
+    7000860,
+    7002401,
+    7002500,
+    7000700,
+    8000700,
+    24010000,
+  ]) {
+    assert.throws(() => commandEntries({ heatTimeMon1: value }, true), {
+      code: 'invalid_command',
+    });
+  }
+});
 
 function setup(t, numeric = false) {
   const raw = numeric
@@ -88,8 +115,8 @@ test('preserves midnight and rejects overlapping edits before the entire transac
   );
 });
 
-test('numeric schedules expose and write a single range per day', async (t) => {
-  const { commands, client } = setup(t, true);
+test('numeric schedules expose one slot per day and preserve midnight writes', async (t) => {
+  const { commands, client, set } = setup(t, true);
   const { slots, slotsPerDay } = await commands.readSchedule();
   assert.equal(slotsPerDay, 1);
   assert.equal(Object.keys(slots).length, 7);
@@ -107,6 +134,10 @@ test('numeric schedules expose and write a single range per day', async (t) => {
     ).status,
     'bridge_reported',
   );
+  await set('Mon', '1', '23:59', '24:00');
+  assert.deepEqual(client.postSchedule.mock.calls.at(-1).arguments[0], {
+    heatTimeMon1: 23592400,
+  });
 });
 
 test('Flow sets and clears one slot without touching activation or unrelated slots', async (t) => {
@@ -142,7 +173,7 @@ test('Flow writes each selected group together and clears the selected group', a
   assert.equal(client.postSchedule.mock.callCount(), 6);
 });
 
-test('Flow rejects invalid times and rejects a whole group when one slot overlaps', async (t) => {
+test('Flow rejects invalid times and unsupported slots', async (t) => {
   const { set, clear, client } = setup(t, true);
   for (const [start, end] of [
     ['6:00', '09:00'],
@@ -156,12 +187,22 @@ test('Flow rejects invalid times and rejects a whole group when one slot overlap
   }
   await assert.rejects(clear('weekend', '2'), { code: 'schedule_slot' });
   assert.equal(client.postSchedule.mock.callCount(), 0);
-  const text = setup(t);
-  await assert.rejects(text.set('weekdays', '2', '10:00', '11:00'), {
-    code: 'schedule_overlap',
-  });
-  assert.equal(text.client.postSchedule.mock.callCount(), 0);
 });
+
+for (const [description, friday, code] of [
+  ['contains a malformed packed time', 23002401, 'invalid_command'],
+  ['overlaps the requested slot', 23002400, 'schedule_overlap'],
+]) {
+  test(`a grouped Flow edit changes no slots when one day ${description}`, async (t) => {
+    const { set, schedule, client } = setup(t);
+    schedule.slots.heatTimeFri1 = friday;
+    const before = globalThis.structuredClone(schedule);
+
+    await assert.rejects(set('weekdays', '2', '23:30', '24:00'), { code });
+    assert.equal(client.postSchedule.mock.callCount(), 0);
+    assert.deepEqual(schedule, before);
+  });
+}
 
 test('concurrent Flow edits re-read the latest week and preserve external edits', async (t) => {
   const { set, clear, schedule, client } = setup(t);

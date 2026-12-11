@@ -2,11 +2,7 @@
   "type": "boolean",
   "title": {
     "en": "External request",
-    "fr": "Demande externe",
-    "de": "Externe Anforderung",
-    "it": "Richiesta esterna",
-    "es": "Demanda externa",
-    "nl": "Externe vraag"
+    "fr": "Demande externe"
   },
   "getable": true,
   "setable": false,

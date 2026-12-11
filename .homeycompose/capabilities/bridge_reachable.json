@@ -2,11 +2,7 @@
   "type": "boolean",
   "title": {
     "en": "Bridge online",
-    "fr": "Passerelle en ligne",
-    "de": "Bridge erreichbar",
-    "it": "Bridge in linea",
-    "es": "Puente en línea",
-    "nl": "Bridge bereikbaar"
+    "fr": "Passerelle en ligne"
   },
   "getable": true,
   "setable": false,

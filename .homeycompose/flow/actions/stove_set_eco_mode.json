@@ -1,11 +1,7 @@
 {
   "title": {
     "en": "Set Eco mode",
-    "fr": "Régler le mode éco",
-    "de": "Eco-Modus einstellen",
-    "it": "Imposta modalità Eco",
-    "es": "Ajustar modo Eco",
-    "nl": "Ecomodus instellen"
+    "fr": "Régler le mode éco"
   },
   "args": [
     {
@@ -21,22 +17,14 @@
           "id": "true",
           "label": {
             "en": "Enabled",
-            "fr": "Activé",
-            "de": "Aktiviert",
-            "it": "Attivo",
-            "es": "Activado",
-            "nl": "Ingeschakeld"
+            "fr": "Activé"
           }
         },
         {
           "id": "false",
           "label": {
             "en": "Disabled",
-            "fr": "Désactivé",
-            "de": "Deaktiviert",
-            "it": "Disattivo",
-            "es": "Desactivado",
-            "nl": "Uitgeschakeld"
+            "fr": "Désactivé"
           }
         }
       ]
@@ -44,10 +32,6 @@
   ],
   "titleFormatted": {
     "en": "Set Eco mode [[value]]",
-    "fr": "Régler le mode éco [[value]]",
-    "de": "Eco-Modus einstellen [[value]]",
-    "it": "Imposta modalità Eco [[value]]",
-    "es": "Ajustar modo Eco [[value]]",
-    "nl": "Ecomodus instellen [[value]]"
+    "fr": "Régler le mode éco [[value]]"
   }
 }

@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Fan speed",
-    "fr": "Vitesse du ventilateur",
-    "de": "Lüfterdrehzahl",
-    "it": "Velocità ventola",
-    "es": "Velocidad del ventilador",
-    "nl": "Ventilatorsnelheid"
+    "fr": "Vitesse du ventilateur"
   },
   "units": {
     "en": "%"

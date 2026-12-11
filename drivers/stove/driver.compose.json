@@ -1,11 +1,7 @@
 {
   "name": {
     "en": "Open Firenet stove",
-    "fr": "Poêle Open Firenet",
-    "de": "Open Firenet Ofen",
-    "it": "Stufa Open Firenet",
-    "es": "Estufa Open Firenet",
-    "nl": "Open Firenet-kachel"
+    "fr": "Poêle Open Firenet"
   },
   "class": "thermostat",
   "platforms": ["local"],
@@ -58,31 +54,19 @@
     "measure_temperature.combustion": {
       "title": {
         "en": "Combustion temperature",
-        "fr": "Température de combustion",
-        "de": "Verbrennungstemperatur",
-        "it": "Temperatura di combustione",
-        "es": "Temperatura de combustión",
-        "nl": "Verbrandingstemperatuur"
+        "fr": "Température de combustion"
       }
     },
     "measure_temperature.board": {
       "title": {
         "en": "Mainboard temperature",
-        "fr": "Température de la carte",
-        "de": "Platinentemperatur",
-        "it": "Temperatura della scheda",
-        "es": "Temperatura de la placa",
-        "nl": "Temperatuur hoofdprint"
+        "fr": "Température de la carte"
       }
     },
     "alarm_contact": {
       "title": {
         "en": "Hopper lid",
-        "fr": "Couvercle du réservoir",
-        "de": "Behälterdeckel",
-        "it": "Coperchio serbatoio",
-        "es": "Tapa de la tolva",
-        "nl": "Deksel pelletreservoir"
+        "fr": "Couvercle du réservoir"
       },
       "zoneActivity": false
     },

@@ -1,11 +1,7 @@
 {
   "name": {
     "en": "MultiAir fan",
-    "fr": "Ventilateur MultiAir",
-    "de": "MultiAir-Lüfter",
-    "it": "Ventola MultiAir",
-    "es": "Ventilador MultiAir",
-    "nl": "MultiAir-ventilator"
+    "fr": "Ventilateur MultiAir"
   },
   "class": "fan",
   "platforms": ["local"],

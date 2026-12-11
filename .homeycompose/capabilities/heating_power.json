@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Heating power",
-    "fr": "Puissance de chauffe",
-    "de": "Heizleistung",
-    "it": "Potenza termica",
-    "es": "Potencia térmica",
-    "nl": "Verwarmingsvermogen"
+    "fr": "Puissance de chauffe"
   },
   "getable": true,
   "setable": true,

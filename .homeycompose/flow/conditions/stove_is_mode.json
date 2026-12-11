@@ -1,11 +1,7 @@
 {
   "title": {
     "en": "Stove is in a mode",
-    "fr": "Le poêle utilise un mode",
-    "de": "Ofen ist in einem Modus",
-    "it": "La stufa è in una modalità",
-    "es": "La estufa está en un modo",
-    "nl": "Kachel staat in een modus"
+    "fr": "Le poêle utilise un mode"
   },
   "args": [
     {
@@ -21,33 +17,21 @@
           "id": "manual",
           "label": {
             "en": "Manual",
-            "fr": "Manuel",
-            "de": "Manuell",
-            "it": "Manuale",
-            "es": "Manual",
-            "nl": "Handmatig"
+            "fr": "Manuel"
           }
         },
         {
           "id": "auto",
           "label": {
             "en": "Auto",
-            "fr": "Auto",
-            "de": "Automatik",
-            "it": "Auto",
-            "es": "Auto",
-            "nl": "Automatisch"
+            "fr": "Auto"
           }
         },
         {
           "id": "comfort",
           "label": {
             "en": "Comfort",
-            "fr": "Confort",
-            "de": "Komfort",
-            "it": "Comfort",
-            "es": "Confort",
-            "nl": "Comfort"
+            "fr": "Confort"
           }
         }
       ]
@@ -55,10 +39,6 @@
   ],
   "titleFormatted": {
     "en": "Stove is in a mode [[selection]]",
-    "fr": "Le poêle utilise un mode [[selection]]",
-    "de": "Ofen ist in einem Modus [[selection]]",
-    "it": "La stufa è in una modalità [[selection]]",
-    "es": "La estufa está en un modo [[selection]]",
-    "nl": "Kachel staat in een modus [[selection]]"
+    "fr": "Le poêle utilise un mode [[selection]]"
   }
 }

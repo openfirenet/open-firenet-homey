@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Auger speed",
-    "fr": "Vitesse de vis",
-    "de": "Schneckendrehzahl",
-    "it": "Velocità coclea",
-    "es": "Velocidad sinfín",
-    "nl": "Vijzelsnelheid"
+    "fr": "Vitesse de la vis sans fin"
   },
   "getable": true,
   "setable": false,

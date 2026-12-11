@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Air flap target",
-    "fr": "Cible du volet",
-    "de": "Luftklappensollwert",
-    "it": "Obiettivo serranda",
-    "es": "Objetivo de compuerta",
-    "nl": "Doelstand luchtklep"
+    "fr": "Cible du volet"
   },
   "getable": true,
   "setable": false,

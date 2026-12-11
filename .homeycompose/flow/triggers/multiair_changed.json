@@ -1,19 +1,11 @@
 {
   "title": {
     "en": "MultiAir setting changed",
-    "fr": "Réglage MultiAir modifié",
-    "de": "MultiAir-Einstellung geändert",
-    "it": "Impostazione MultiAir cambiata",
-    "es": "Ajuste MultiAir modificado",
-    "nl": "MultiAir-instelling gewijzigd"
+    "fr": "Réglage MultiAir modifié"
   },
   "titleFormatted": {
     "en": "MultiAir setting changed [[field]]",
-    "fr": "Réglage MultiAir modifié [[field]]",
-    "de": "MultiAir-Einstellung geändert [[field]]",
-    "it": "Impostazione MultiAir cambiata [[field]]",
-    "es": "Ajuste MultiAir modificado [[field]]",
-    "nl": "MultiAir-instelling gewijzigd [[field]]"
+    "fr": "Réglage MultiAir modifié [[field]]"
   },
   "args": [
     {
@@ -29,33 +21,21 @@
           "id": "active",
           "label": {
             "en": "Power",
-            "fr": "Marche arrêt",
-            "de": "Ein/Aus",
-            "it": "Accensione",
-            "es": "Encendido",
-            "nl": "Aan/uit"
+            "fr": "Marche/arrêt"
           }
         },
         {
           "id": "level",
           "label": {
             "en": "Speed or mode",
-            "fr": "Vitesse ou mode",
-            "de": "Drehzahl oder Modus",
-            "it": "Velocità o modalità",
-            "es": "Velocidad o modo",
-            "nl": "Snelheid of modus"
+            "fr": "Vitesse ou mode"
           }
         },
         {
           "id": "trimPercent",
           "label": {
             "en": "Trim",
-            "fr": "Ajustement",
-            "de": "Korrektur",
-            "it": "Correzione",
-            "es": "Corrección",
-            "nl": "Correctie"
+            "fr": "Ajustement"
           }
         }
       ]

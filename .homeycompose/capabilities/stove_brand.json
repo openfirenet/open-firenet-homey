@@ -2,11 +2,7 @@
   "type": "string",
   "title": {
     "en": "Stove brand",
-    "fr": "Marque du poêle",
-    "de": "Ofenmarke",
-    "it": "Marca della stufa",
-    "es": "Marca de estufa",
-    "nl": "Kachelmerk"
+    "fr": "Marque du poêle"
   },
   "getable": true,
   "setable": false,

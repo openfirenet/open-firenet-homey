@@ -1,11 +1,7 @@
 {
   "title": {
     "en": "Set operating mode",
-    "fr": "Régler le mode",
-    "de": "Betriebsmodus einstellen",
-    "it": "Imposta modalità",
-    "es": "Ajustar modo",
-    "nl": "Bedrijfsmodus instellen"
+    "fr": "Régler le mode"
   },
   "args": [
     {
@@ -21,33 +17,21 @@
           "id": "manual",
           "label": {
             "en": "Manual",
-            "fr": "Manuel",
-            "de": "Manuell",
-            "it": "Manuale",
-            "es": "Manual",
-            "nl": "Handmatig"
+            "fr": "Manuel"
           }
         },
         {
           "id": "auto",
           "label": {
             "en": "Auto",
-            "fr": "Auto",
-            "de": "Automatik",
-            "it": "Auto",
-            "es": "Auto",
-            "nl": "Automatisch"
+            "fr": "Auto"
           }
         },
         {
           "id": "comfort",
           "label": {
             "en": "Comfort",
-            "fr": "Confort",
-            "de": "Komfort",
-            "it": "Comfort",
-            "es": "Confort",
-            "nl": "Comfort"
+            "fr": "Confort"
           }
         }
       ]
@@ -55,10 +39,6 @@
   ],
   "titleFormatted": {
     "en": "Set operating mode [[value]]",
-    "fr": "Régler le mode [[value]]",
-    "de": "Betriebsmodus einstellen [[value]]",
-    "it": "Imposta modalità [[value]]",
-    "es": "Ajustar modo [[value]]",
-    "nl": "Bedrijfsmodus instellen [[value]]"
+    "fr": "Régler le mode [[value]]"
   }
 }

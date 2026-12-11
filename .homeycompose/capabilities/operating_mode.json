@@ -2,11 +2,7 @@
   "type": "enum",
   "title": {
     "en": "Operating mode",
-    "fr": "Mode de fonctionnement",
-    "de": "Betriebsmodus",
-    "it": "Modalità operativa",
-    "es": "Modo de funcionamiento",
-    "nl": "Bedrijfsmodus"
+    "fr": "Mode de fonctionnement"
   },
   "getable": true,
   "setable": true,
@@ -15,33 +11,21 @@
       "id": "manual",
       "title": {
         "en": "Manual",
-        "fr": "Manuel",
-        "de": "Manuell",
-        "it": "Manuale",
-        "es": "Manual",
-        "nl": "Handmatig"
+        "fr": "Manuel"
       }
     },
     {
       "id": "auto",
       "title": {
         "en": "Auto",
-        "fr": "Auto",
-        "de": "Automatik",
-        "it": "Auto",
-        "es": "Auto",
-        "nl": "Automatisch"
+        "fr": "Auto"
       }
     },
     {
       "id": "comfort",
       "title": {
         "en": "Comfort",
-        "fr": "Confort",
-        "de": "Komfort",
-        "it": "Comfort",
-        "es": "Confort",
-        "nl": "Comfort"
+        "fr": "Confort"
       }
     }
   ],

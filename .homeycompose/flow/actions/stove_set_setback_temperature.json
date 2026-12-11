@@ -1,11 +1,7 @@
 {
   "title": {
     "en": "Set setback temperature",
-    "fr": "Régler la température réduite",
-    "de": "Absenktemperatur einstellen",
-    "it": "Imposta temperatura ridotta",
-    "es": "Ajustar temperatura reducida",
-    "nl": "Verlaagde temperatuur instellen"
+    "fr": "Régler la température réduite"
   },
   "args": [
     {
@@ -20,20 +16,12 @@
       "max": 25,
       "title": {
         "en": "Value",
-        "fr": "Valeur",
-        "de": "Wert",
-        "it": "Valore",
-        "es": "Valor",
-        "nl": "Waarde"
+        "fr": "Valeur"
       }
     }
   ],
   "titleFormatted": {
     "en": "Set setback temperature [[value]]",
-    "fr": "Régler la température réduite [[value]]",
-    "de": "Absenktemperatur einstellen [[value]]",
-    "it": "Imposta temperatura ridotta [[value]]",
-    "es": "Ajustar temperatura reducida [[value]]",
-    "nl": "Verlaagde temperatuur instellen [[value]]"
+    "fr": "Régler la température réduite [[value]]"
   }
 }

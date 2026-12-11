@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Insertion current",
-    "fr": "Courant d’insertion",
-    "de": "Einschubstrom",
-    "it": "Corrente di inserimento",
-    "es": "Corriente de inserción",
-    "nl": "Invoerstroom"
+    "fr": "Courant d’insertion"
   },
   "getable": true,
   "setable": false,

@@ -1,19 +1,11 @@
 {
   "title": {
     "en": "Set MultiAir speed",
-    "fr": "Régler la vitesse MultiAir",
-    "de": "MultiAir-Drehzahl einstellen",
-    "it": "Imposta velocità MultiAir",
-    "es": "Ajustar velocidad MultiAir",
-    "nl": "MultiAir-snelheid instellen"
+    "fr": "Régler la vitesse MultiAir"
   },
   "titleFormatted": {
     "en": "Set MultiAir speed [[value]]",
-    "fr": "Régler la vitesse MultiAir [[value]]",
-    "de": "MultiAir-Drehzahl einstellen [[value]]",
-    "it": "Imposta velocità MultiAir [[value]]",
-    "es": "Ajustar velocidad MultiAir [[value]]",
-    "nl": "MultiAir-snelheid instellen [[value]]"
+    "fr": "Régler la vitesse MultiAir [[value]]"
   },
   "args": [
     {

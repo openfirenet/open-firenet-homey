@@ -1,11 +1,7 @@
 {
   "title": {
     "en": "Stove is in a state",
-    "fr": "Le poêle est dans un état",
-    "de": "Ofen ist in einem Zustand",
-    "it": "La stufa è in uno stato",
-    "es": "La estufa está en un estado",
-    "nl": "Kachel heeft een status"
+    "fr": "Le poêle est dans un état"
   },
   "args": [
     {
@@ -21,132 +17,84 @@
           "id": "off",
           "label": {
             "en": "Off",
-            "fr": "ArrÃªt",
-            "de": "Aus",
-            "it": "Spenta",
-            "es": "Apagada",
-            "nl": "Uit"
+            "fr": "Arrêt"
           }
         },
         {
           "id": "standby",
           "label": {
             "en": "Standby",
-            "fr": "Veille",
-            "de": "Bereitschaft",
-            "it": "Standby",
-            "es": "En espera",
-            "nl": "Stand-by"
+            "fr": "Veille"
           }
         },
         {
           "id": "ignition",
           "label": {
             "en": "Ignition",
-            "fr": "Allumage",
-            "de": "ZÃ¼ndung",
-            "it": "Accensione",
-            "es": "Encendido",
-            "nl": "Ontsteking"
+            "fr": "Allumage"
           }
         },
         {
           "id": "flame_start",
           "label": {
             "en": "Flame start",
-            "fr": "DÃ©but de flamme",
-            "de": "Flammenstart",
-            "it": "Avvio fiamma",
-            "es": "Inicio de llama",
-            "nl": "Vlamstart"
+            "fr": "Début de flamme"
           }
         },
         {
           "id": "heating",
           "label": {
             "en": "Heating",
-            "fr": "Chauffage",
-            "de": "Heizen",
-            "it": "Riscaldamento",
-            "es": "CalefacciÃ³n",
-            "nl": "Verwarmen"
+            "fr": "Chauffage"
           }
         },
         {
           "id": "cleaning",
           "label": {
             "en": "Cleaning",
-            "fr": "Nettoyage",
-            "de": "Reinigung",
-            "it": "Pulizia",
-            "es": "Limpieza",
-            "nl": "Reinigen"
+            "fr": "Nettoyage"
           }
         },
         {
           "id": "burn_off",
           "label": {
             "en": "Burn-off",
-            "fr": "Fin de combustion",
-            "de": "Ausbrand",
-            "it": "Fine combustione",
-            "es": "Fin de combustiÃ³n",
-            "nl": "Uitbranden"
+            "fr": "Fin de combustion"
           }
         },
         {
           "id": "splitlog",
           "label": {
             "en": "Log burning",
-            "fr": "Combustion de bÃ»ches",
-            "de": "Scheitholzbetrieb",
-            "it": "Combustione legna",
-            "es": "CombustiÃ³n de leÃ±a",
-            "nl": "Houtverbranding"
+            "fr": "Combustion de bûches"
           }
         },
         {
           "id": "splitlog_check",
           "label": {
             "en": "Log check",
-            "fr": "ContrÃ´le des bÃ»ches",
-            "de": "ScheitholzprÃ¼fung",
-            "it": "Controllo legna",
-            "es": "ComprobaciÃ³n de leÃ±a",
-            "nl": "Houtcontrole"
+            "fr": "Contrôle des bûches"
           }
         },
         {
           "id": "splitlog_refuel",
           "label": {
             "en": "Add logs",
-            "fr": "Ajouter des bÃ»ches",
-            "de": "Holz nachlegen",
-            "it": "Aggiungere legna",
-            "es": "AÃ±adir leÃ±a",
-            "nl": "Hout bijvullen"
+            "fr": "Ajouter des bûches"
           }
         },
         {
           "id": "splitlog_no_refuel",
           "label": {
             "en": "Do not add logs",
-            "fr": "Ne pas ajouter de bÃ»ches",
-            "de": "Kein Holz nachlegen",
-            "it": "Non aggiungere legna",
-            "es": "No aÃ±adir leÃ±a",
-            "nl": "Geen hout bijvullen"
+            "fr": "Ne pas ajouter de bûches"
           }
         },
         {
           "id": "unknown",
           "label": {
             "en": "Unknown",
-            "fr": "Inconnu",
-            "de": "Unbekannt",
-            "it": "Sconosciuto",
-            "es": "Desconocido",
-            "nl": "Onbekend"
+            "fr": "Inconnu"
           }
         }
       ]
@@ -154,10 +102,6 @@
   ],
   "titleFormatted": {
     "en": "Stove is in a state [[selection]]",
-    "fr": "Le poêle est dans un état [[selection]]",
-    "de": "Ofen ist in einem Zustand [[selection]]",
-    "it": "La stufa è in uno stato [[selection]]",
-    "es": "La estufa está en un estado [[selection]]",
-    "nl": "Kachel heeft een status [[selection]]"
+    "fr": "Le poêle est dans un état [[selection]]"
   }
 }

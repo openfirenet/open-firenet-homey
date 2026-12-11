@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Draft fan speed",
-    "fr": "Vitesse extracteur",
-    "de": "Abgasgebläsedrehzahl",
-    "it": "Velocità estrattore",
-    "es": "Velocidad extractor",
-    "nl": "Rookgasventilatorsnelheid"
+    "fr": "Vitesse de l’extracteur de fumées"
   },
   "getable": true,
   "setable": false,

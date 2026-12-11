@@ -2,11 +2,7 @@
   "type": "string",
   "title": {
     "en": "Stove model",
-    "fr": "Modèle du poêle",
-    "de": "Ofenmodell",
-    "it": "Modello della stufa",
-    "es": "Modelo de estufa",
-    "nl": "Kachelmodel"
+    "fr": "Modèle du poêle"
   },
   "getable": true,
   "setable": false,

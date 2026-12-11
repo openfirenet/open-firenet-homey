@@ -1,11 +1,7 @@
 {
   "title": {
     "en": "Set baking temperature",
-    "fr": "Régler la température du four",
-    "de": "Backtemperatur einstellen",
-    "it": "Imposta temperatura del forno",
-    "es": "Ajustar temperatura del horno",
-    "nl": "Baktemperatuur instellen"
+    "fr": "Régler la température du four"
   },
   "args": [
     {
@@ -20,20 +16,12 @@
       "max": 340,
       "title": {
         "en": "Value",
-        "fr": "Valeur",
-        "de": "Wert",
-        "it": "Valore",
-        "es": "Valor",
-        "nl": "Waarde"
+        "fr": "Valeur"
       }
     }
   ],
   "titleFormatted": {
     "en": "Set baking temperature [[value]]",
-    "fr": "Régler la température du four [[value]]",
-    "de": "Backtemperatur einstellen [[value]]",
-    "it": "Imposta temperatura del forno [[value]]",
-    "es": "Ajustar temperatura del horno [[value]]",
-    "nl": "Baktemperatuur instellen [[value]]"
+    "fr": "Régler la température du four [[value]]"
   }
 }

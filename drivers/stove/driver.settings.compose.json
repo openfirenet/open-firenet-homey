@@ -4,11 +4,7 @@
     "type": "checkbox",
     "label": {
       "en": "MultiAir installed on another model",
-      "fr": "MultiAir installé sur un autre modèle",
-      "de": "MultiAir auf anderem Modell installiert",
-      "it": "MultiAir installato su un altro modello",
-      "es": "MultiAir instalado en otro modelo",
-      "nl": "MultiAir geïnstalleerd op een ander model"
+      "fr": "MultiAir installé sur un autre modèle"
     },
     "value": false
   },
@@ -17,11 +13,7 @@
     "type": "number",
     "label": {
       "en": "Polling interval (ms)",
-      "fr": "Intervalle de mesure (ms)",
-      "de": "Abfrageintervall (ms)",
-      "it": "Intervallo di lettura (ms)",
-      "es": "Intervalo de consulta (ms)",
-      "nl": "Peilinterval (ms)"
+      "fr": "Intervalle d’interrogation (ms)"
     },
     "value": 2000,
     "min": 1000,

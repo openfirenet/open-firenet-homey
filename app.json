@@ -13,11 +13,7 @@
   },
   "description": {
     "en": "Connects pellet stoves through an Open Firenet bridge over the local network.",
-    "fr": "Connecte les poêles à granulés au réseau local via une passerelle Open Firenet.",
-    "de": "Verbindet Pelletöfen über eine Open Firenet Bridge im lokalen Netzwerk.",
-    "it": "Collega le stufe a pellet alla rete locale tramite un bridge Open Firenet.",
-    "es": "Conecta estufas de pellets a la red local mediante un puente Open Firenet.",
-    "nl": "Verbindt pelletkachels via een Open Firenet-bridge op het lokale netwerk."
+    "fr": "Connecte les poêles à granulés au réseau local via une passerelle Open Firenet."
   },
   "category": "climate",
   "permissions": [],
@@ -29,19 +25,11 @@
       {
         "title": {
           "en": "MultiAir setting changed",
-          "fr": "Réglage MultiAir modifié",
-          "de": "MultiAir-Einstellung geändert",
-          "it": "Impostazione MultiAir cambiata",
-          "es": "Ajuste MultiAir modificado",
-          "nl": "MultiAir-instelling gewijzigd"
+          "fr": "Réglage MultiAir modifié"
         },
         "titleFormatted": {
           "en": "MultiAir setting changed [[field]]",
-          "fr": "Réglage MultiAir modifié [[field]]",
-          "de": "MultiAir-Einstellung geändert [[field]]",
-          "it": "Impostazione MultiAir cambiata [[field]]",
-          "es": "Ajuste MultiAir modificado [[field]]",
-          "nl": "MultiAir-instelling gewijzigd [[field]]"
+          "fr": "Réglage MultiAir modifié [[field]]"
         },
         "args": [
           {
@@ -57,33 +45,21 @@
                 "id": "active",
                 "label": {
                   "en": "Power",
-                  "fr": "Marche arrêt",
-                  "de": "Ein/Aus",
-                  "it": "Accensione",
-                  "es": "Encendido",
-                  "nl": "Aan/uit"
+                  "fr": "Marche/arrêt"
                 }
               },
               {
                 "id": "level",
                 "label": {
                   "en": "Speed or mode",
-                  "fr": "Vitesse ou mode",
-                  "de": "Drehzahl oder Modus",
-                  "it": "Velocità o modalità",
-                  "es": "Velocidad o modo",
-                  "nl": "Snelheid of modus"
+                  "fr": "Vitesse ou mode"
                 }
               },
               {
                 "id": "trimPercent",
                 "label": {
                   "en": "Trim",
-                  "fr": "Ajustement",
-                  "de": "Korrektur",
-                  "it": "Correzione",
-                  "es": "Corrección",
-                  "nl": "Correctie"
+                  "fr": "Ajustement"
                 }
               }
             ]
@@ -94,11 +70,7 @@
       {
         "title": {
           "en": "Reading crosses a threshold",
-          "fr": "Une mesure franchit un seuil",
-          "de": "Ein Messwert überschreitet eine Schwelle",
-          "it": "Un valore attraversa una soglia",
-          "es": "Una lectura cruza un umbral",
-          "nl": "Meting passeert een drempel"
+          "fr": "Une mesure franchit un seuil"
         },
         "args": [
           {
@@ -114,66 +86,42 @@
                 "id": "room",
                 "label": {
                   "en": "Room temperature",
-                  "fr": "Température ambiante",
-                  "de": "Raumtemperatur",
-                  "it": "Temperatura ambiente",
-                  "es": "Temperatura ambiente",
-                  "nl": "Kamertemperatuur"
+                  "fr": "Température ambiante"
                 }
               },
               {
                 "id": "target",
                 "label": {
                   "en": "Target temperature",
-                  "fr": "Température cible",
-                  "de": "Solltemperatur",
-                  "it": "Temperatura obiettivo",
-                  "es": "Temperatura objetivo",
-                  "nl": "Doeltemperatuur"
+                  "fr": "Température de consigne"
                 }
               },
               {
                 "id": "power",
                 "label": {
                   "en": "Heating power",
-                  "fr": "Puissance de chauffe",
-                  "de": "Heizleistung",
-                  "it": "Potenza termica",
-                  "es": "Potencia térmica",
-                  "nl": "Verwarmingsvermogen"
+                  "fr": "Puissance de chauffe"
                 }
               },
               {
                 "id": "actual",
                 "label": {
                   "en": "Actual heating power",
-                  "fr": "Puissance réelle",
-                  "de": "Aktuelle Heizleistung",
-                  "it": "Potenza effettiva",
-                  "es": "Potencia real",
-                  "nl": "Actueel vermogen"
+                  "fr": "Puissance de chauffe réelle"
                 }
               },
               {
                 "id": "pellets",
                 "label": {
                   "en": "Pellets consumed",
-                  "fr": "Granulés consommés",
-                  "de": "Pelletverbrauch",
-                  "it": "Pellet consumato",
-                  "es": "Pellets consumidos",
-                  "nl": "Verbruikte pellets"
+                  "fr": "Granulés consommés"
                 }
               },
               {
                 "id": "maintenance",
                 "label": {
                   "en": "Service countdown",
-                  "fr": "Avant entretien",
-                  "de": "Bis zur Wartung",
-                  "it": "Fino alla manutenzione",
-                  "es": "Hasta mantenimiento",
-                  "nl": "Tot onderhoud"
+                  "fr": "Temps restant avant entretien"
                 }
               }
             ]
@@ -186,22 +134,14 @@
                 "id": "above",
                 "label": {
                   "en": "Above",
-                  "fr": "Au-dessus",
-                  "de": "Über",
-                  "it": "Sopra",
-                  "es": "Por encima",
-                  "nl": "Boven"
+                  "fr": "Au-dessus"
                 }
               },
               {
                 "id": "below",
                 "label": {
                   "en": "Below",
-                  "fr": "En dessous",
-                  "de": "Unter",
-                  "it": "Sotto",
-                  "es": "Por debajo",
-                  "nl": "Onder"
+                  "fr": "En dessous"
                 }
               }
             ]
@@ -211,32 +151,20 @@
             "type": "number",
             "title": {
               "en": "Threshold",
-              "fr": "Seuil",
-              "de": "Schwelle",
-              "it": "Soglia",
-              "es": "Umbral",
-              "nl": "Drempel"
+              "fr": "Seuil"
             }
           }
         ],
         "titleFormatted": {
           "en": "Reading crosses a threshold [[reading]] [[direction]] [[threshold]]",
-          "fr": "Une mesure franchit un seuil [[reading]] [[direction]] [[threshold]]",
-          "de": "Ein Messwert überschreitet eine Schwelle [[reading]] [[direction]] [[threshold]]",
-          "it": "Un valore attraversa una soglia [[reading]] [[direction]] [[threshold]]",
-          "es": "Una lectura cruza un umbral [[reading]] [[direction]] [[threshold]]",
-          "nl": "Meting passeert een drempel [[reading]] [[direction]] [[threshold]]"
+          "fr": "Une mesure franchit un seuil [[reading]] [[direction]] [[threshold]]"
         },
         "id": "stove_crosses_threshold"
       },
       {
         "title": {
           "en": "Stove enters a state",
-          "fr": "Le poêle change d’état",
-          "de": "Ofen erreicht einen Zustand",
-          "it": "La stufa entra in uno stato",
-          "es": "La estufa entra en un estado",
-          "nl": "Kachel bereikt een status"
+          "fr": "Le poêle change d’état"
         },
         "tokens": [
           {
@@ -244,11 +172,7 @@
             "type": "string",
             "title": {
               "en": "Stove state",
-              "fr": "État du poêle",
-              "de": "Ofenzustand",
-              "it": "Stato della stufa",
-              "es": "Estado de la estufa",
-              "nl": "Kachelstatus"
+              "fr": "État du poêle"
             }
           }
         ],
@@ -266,132 +190,84 @@
                 "id": "off",
                 "label": {
                   "en": "Off",
-                  "fr": "ArrÃªt",
-                  "de": "Aus",
-                  "it": "Spenta",
-                  "es": "Apagada",
-                  "nl": "Uit"
+                  "fr": "Arrêt"
                 }
               },
               {
                 "id": "standby",
                 "label": {
                   "en": "Standby",
-                  "fr": "Veille",
-                  "de": "Bereitschaft",
-                  "it": "Standby",
-                  "es": "En espera",
-                  "nl": "Stand-by"
+                  "fr": "Veille"
                 }
               },
               {
                 "id": "ignition",
                 "label": {
                   "en": "Ignition",
-                  "fr": "Allumage",
-                  "de": "ZÃ¼ndung",
-                  "it": "Accensione",
-                  "es": "Encendido",
-                  "nl": "Ontsteking"
+                  "fr": "Allumage"
                 }
               },
               {
                 "id": "flame_start",
                 "label": {
                   "en": "Flame start",
-                  "fr": "DÃ©but de flamme",
-                  "de": "Flammenstart",
-                  "it": "Avvio fiamma",
-                  "es": "Inicio de llama",
-                  "nl": "Vlamstart"
+                  "fr": "Début de flamme"
                 }
               },
               {
                 "id": "heating",
                 "label": {
                   "en": "Heating",
-                  "fr": "Chauffage",
-                  "de": "Heizen",
-                  "it": "Riscaldamento",
-                  "es": "CalefacciÃ³n",
-                  "nl": "Verwarmen"
+                  "fr": "Chauffage"
                 }
               },
               {
                 "id": "cleaning",
                 "label": {
                   "en": "Cleaning",
-                  "fr": "Nettoyage",
-                  "de": "Reinigung",
-                  "it": "Pulizia",
-                  "es": "Limpieza",
-                  "nl": "Reinigen"
+                  "fr": "Nettoyage"
                 }
               },
               {
                 "id": "burn_off",
                 "label": {
                   "en": "Burn-off",
-                  "fr": "Fin de combustion",
-                  "de": "Ausbrand",
-                  "it": "Fine combustione",
-                  "es": "Fin de combustiÃ³n",
-                  "nl": "Uitbranden"
+                  "fr": "Fin de combustion"
                 }
               },
               {
                 "id": "splitlog",
                 "label": {
                   "en": "Log burning",
-                  "fr": "Combustion de bÃ»ches",
-                  "de": "Scheitholzbetrieb",
-                  "it": "Combustione legna",
-                  "es": "CombustiÃ³n de leÃ±a",
-                  "nl": "Houtverbranding"
+                  "fr": "Combustion de bûches"
                 }
               },
               {
                 "id": "splitlog_check",
                 "label": {
                   "en": "Log check",
-                  "fr": "ContrÃ´le des bÃ»ches",
-                  "de": "ScheitholzprÃ¼fung",
-                  "it": "Controllo legna",
-                  "es": "ComprobaciÃ³n de leÃ±a",
-                  "nl": "Houtcontrole"
+                  "fr": "Contrôle des bûches"
                 }
               },
               {
                 "id": "splitlog_refuel",
                 "label": {
                   "en": "Add logs",
-                  "fr": "Ajouter des bÃ»ches",
-                  "de": "Holz nachlegen",
-                  "it": "Aggiungere legna",
-                  "es": "AÃ±adir leÃ±a",
-                  "nl": "Hout bijvullen"
+                  "fr": "Ajouter des bûches"
                 }
               },
               {
                 "id": "splitlog_no_refuel",
                 "label": {
                   "en": "Do not add logs",
-                  "fr": "Ne pas ajouter de bÃ»ches",
-                  "de": "Kein Holz nachlegen",
-                  "it": "Non aggiungere legna",
-                  "es": "No aÃ±adir leÃ±a",
-                  "nl": "Geen hout bijvullen"
+                  "fr": "Ne pas ajouter de bûches"
                 }
               },
               {
                 "id": "unknown",
                 "label": {
                   "en": "Unknown",
-                  "fr": "Inconnu",
-                  "de": "Unbekannt",
-                  "it": "Sconosciuto",
-                  "es": "Desconocido",
-                  "nl": "Onbekend"
+                  "fr": "Inconnu"
                 }
               }
             ]
@@ -399,22 +275,14 @@
         ],
         "titleFormatted": {
           "en": "Stove enters a state [[selection]]",
-          "fr": "Le poêle change d’état [[selection]]",
-          "de": "Ofen erreicht einen Zustand [[selection]]",
-          "it": "La stufa entra in uno stato [[selection]]",
-          "es": "La estufa entra en un estado [[selection]]",
-          "nl": "Kachel bereikt een status [[selection]]"
+          "fr": "Le poêle change d’état [[selection]]"
         },
         "id": "stove_enters_state"
       },
       {
         "title": {
           "en": "Stove event",
-          "fr": "Événement du poêle",
-          "de": "Ofenereignis",
-          "it": "Evento stufa",
-          "es": "Evento de estufa",
-          "nl": "Kachelgebeurtenis"
+          "fr": "Événement du poêle"
         },
         "args": [
           {
@@ -430,264 +298,168 @@
                 "id": "requested",
                 "label": {
                   "en": "Requested power changed",
-                  "fr": "Demande marche arrêt modifiée",
-                  "de": "Einschaltanforderung geändert",
-                  "it": "Richiesta di accensione cambiata",
-                  "es": "Solicitud de encendido modificada",
-                  "nl": "Aan-uitverzoek gewijzigd"
+                  "fr": "Demande de marche/arrêt modifiée"
                 }
               },
               {
                 "id": "turned_on",
                 "label": {
                   "en": "On requested",
-                  "fr": "Marche demandée",
-                  "de": "Einschalten angefordert",
-                  "it": "Accensione richiesta",
-                  "es": "Encendido solicitado",
-                  "nl": "Inschakelen gevraagd"
+                  "fr": "Marche demandée"
                 }
               },
               {
                 "id": "turned_off",
                 "label": {
                   "en": "Off requested",
-                  "fr": "Arrêt demandé",
-                  "de": "Ausschalten angefordert",
-                  "it": "Spegnimento richiesto",
-                  "es": "Apagado solicitado",
-                  "nl": "Uitschakelen gevraagd"
+                  "fr": "Arrêt demandé"
                 }
               },
               {
                 "id": "mode",
                 "label": {
                   "en": "Mode changed",
-                  "fr": "Mode modifié",
-                  "de": "Modus geändert",
-                  "it": "Modalità cambiata",
-                  "es": "Modo modificado",
-                  "nl": "Modus gewijzigd"
+                  "fr": "Mode modifié"
                 }
               },
               {
                 "id": "power",
                 "label": {
                   "en": "Heating power changed",
-                  "fr": "Puissance modifiée",
-                  "de": "Heizleistung geändert",
-                  "it": "Potenza cambiata",
-                  "es": "Potencia modificada",
-                  "nl": "Verwarmingsvermogen gewijzigd"
+                  "fr": "Puissance modifiée"
                 }
               },
               {
                 "id": "eco",
                 "label": {
                   "en": "Eco changed",
-                  "fr": "Mode éco modifié",
-                  "de": "Eco geändert",
-                  "it": "Eco cambiato",
-                  "es": "Eco modificado",
-                  "nl": "Eco gewijzigd"
+                  "fr": "Mode éco modifié"
                 }
               },
               {
                 "id": "schedule",
                 "label": {
                   "en": "Schedule activation changed",
-                  "fr": "Activation du programme modifiée",
-                  "de": "Zeitplanaktivierung geändert",
-                  "it": "Attivazione programma cambiata",
-                  "es": "Activación del horario modificada",
-                  "nl": "Schema-activering gewijzigd"
+                  "fr": "Activation du programme de chauffage modifiée"
                 }
               },
               {
                 "id": "state",
                 "label": {
                   "en": "Stove state changed",
-                  "fr": "État du poêle modifié",
-                  "de": "Ofenzustand geändert",
-                  "it": "Stato della stufa cambiato",
-                  "es": "Estado de estufa modificado",
-                  "nl": "Kachelstatus gewijzigd"
+                  "fr": "État du poêle modifié"
                 }
               },
               {
                 "id": "ignition",
                 "label": {
                   "en": "Ignition started",
-                  "fr": "Allumage démarré",
-                  "de": "Zündung gestartet",
-                  "it": "Accensione iniziata",
-                  "es": "Encendido iniciado",
-                  "nl": "Ontsteking gestart"
+                  "fr": "Allumage démarré"
                 }
               },
               {
                 "id": "heating_started",
                 "label": {
                   "en": "Heating started",
-                  "fr": "Chauffage démarré",
-                  "de": "Heizen gestartet",
-                  "it": "Riscaldamento iniziato",
-                  "es": "Calefacción iniciada",
-                  "nl": "Verwarmen gestart"
+                  "fr": "Chauffage démarré"
                 }
               },
               {
                 "id": "heating_stopped",
                 "label": {
                   "en": "Heating stopped",
-                  "fr": "Chauffage arrêté",
-                  "de": "Heizen beendet",
-                  "it": "Riscaldamento terminato",
-                  "es": "Calefacción detenida",
-                  "nl": "Verwarmen gestopt"
+                  "fr": "Chauffage arrêté"
                 }
               },
               {
                 "id": "combustion_started",
                 "label": {
                   "en": "Combustion started",
-                  "fr": "Combustion démarrée",
-                  "de": "Verbrennung gestartet",
-                  "it": "Combustione iniziata",
-                  "es": "Combustión iniciada",
-                  "nl": "Verbranding gestart"
+                  "fr": "Combustion démarrée"
                 }
               },
               {
                 "id": "combustion_ended",
                 "label": {
                   "en": "Combustion ended",
-                  "fr": "Combustion terminée",
-                  "de": "Verbrennung beendet",
-                  "it": "Combustione terminata",
-                  "es": "Combustión terminada",
-                  "nl": "Verbranding beëindigd"
+                  "fr": "Combustion terminée"
                 }
               },
               {
                 "id": "error_appeared",
                 "label": {
                   "en": "Error appeared",
-                  "fr": "Erreur apparue",
-                  "de": "Fehler aufgetreten",
-                  "it": "Errore apparso",
-                  "es": "Error detectado",
-                  "nl": "Fout verschenen"
+                  "fr": "Erreur apparue"
                 }
               },
               {
                 "id": "error_cleared",
                 "label": {
                   "en": "Error cleared",
-                  "fr": "Erreur effacée",
-                  "de": "Fehler behoben",
-                  "it": "Errore risolto",
-                  "es": "Error resuelto",
-                  "nl": "Fout opgeheven"
+                  "fr": "Erreur effacée"
                 }
               },
               {
                 "id": "error_code",
                 "label": {
                   "en": "Error code changed",
-                  "fr": "Code erreur modifié",
-                  "de": "Fehlercode geändert",
-                  "it": "Codice errore cambiato",
-                  "es": "Código de error modificado",
-                  "nl": "Foutcode gewijzigd"
+                  "fr": "Code d’erreur modifié"
                 }
               },
               {
                 "id": "warning",
                 "label": {
                   "en": "Warning appeared or changed",
-                  "fr": "Avertissement apparu ou modifié",
-                  "de": "Warnung aufgetreten oder geändert",
-                  "it": "Avviso apparso o cambiato",
-                  "es": "Aviso detectado o modificado",
-                  "nl": "Waarschuwing verschenen of gewijzigd"
+                  "fr": "Avertissement apparu ou modifié"
                 }
               },
               {
                 "id": "lid_opened",
                 "label": {
                   "en": "Hopper lid opened",
-                  "fr": "Couvercle ouvert",
-                  "de": "Behälterdeckel geöffnet",
-                  "it": "Coperchio aperto",
-                  "es": "Tapa abierta",
-                  "nl": "Deksel geopend"
+                  "fr": "Couvercle ouvert"
                 }
               },
               {
                 "id": "lid_closed",
                 "label": {
                   "en": "Hopper lid closed",
-                  "fr": "Couvercle fermé",
-                  "de": "Behälterdeckel geschlossen",
-                  "it": "Coperchio chiuso",
-                  "es": "Tapa cerrada",
-                  "nl": "Deksel gesloten"
+                  "fr": "Couvercle fermé"
                 }
               },
               {
                 "id": "stove_lost",
                 "label": {
                   "en": "Stove disconnected",
-                  "fr": "Poêle déconnecté",
-                  "de": "Ofen getrennt",
-                  "it": "Stufa disconnessa",
-                  "es": "Estufa desconectada",
-                  "nl": "Kachelverbinding verbroken"
+                  "fr": "Poêle déconnecté"
                 }
               },
               {
                 "id": "stove_restored",
                 "label": {
                   "en": "Stove reconnected",
-                  "fr": "Poêle reconnecté",
-                  "de": "Ofen wieder verbunden",
-                  "it": "Stufa riconnessa",
-                  "es": "Estufa reconectada",
-                  "nl": "Kachel opnieuw verbonden"
+                  "fr": "Poêle reconnecté"
                 }
               },
               {
                 "id": "bridge_lost",
                 "label": {
                   "en": "Bridge unreachable",
-                  "fr": "Passerelle inaccessible",
-                  "de": "Bridge nicht erreichbar",
-                  "it": "Bridge irraggiungibile",
-                  "es": "Puente inaccesible",
-                  "nl": "Bridge onbereikbaar"
+                  "fr": "Passerelle inaccessible"
                 }
               },
               {
                 "id": "bridge_restored",
                 "label": {
                   "en": "Bridge reachable again",
-                  "fr": "Passerelle à nouveau accessible",
-                  "de": "Bridge wieder erreichbar",
-                  "it": "Bridge nuovamente raggiungibile",
-                  "es": "Puente accesible de nuevo",
-                  "nl": "Bridge weer bereikbaar"
+                  "fr": "Passerelle à nouveau accessible"
                 }
               },
               {
                 "id": "target_reached",
                 "label": {
                   "en": "Target temperature reached",
-                  "fr": "Température cible atteinte",
-                  "de": "Solltemperatur erreicht",
-                  "it": "Temperatura obiettivo raggiunta",
-                  "es": "Temperatura objetivo alcanzada",
-                  "nl": "Doeltemperatuur bereikt"
+                  "fr": "Température de consigne atteinte"
                 }
               }
             ]
@@ -695,11 +467,7 @@
         ],
         "titleFormatted": {
           "en": "Stove event [[event]]",
-          "fr": "Événement du poêle [[event]]",
-          "de": "Ofenereignis [[event]]",
-          "it": "Evento stufa [[event]]",
-          "es": "Evento de estufa [[event]]",
-          "nl": "Kachelgebeurtenis [[event]]"
+          "fr": "Événement du poêle [[event]]"
         },
         "id": "stove_event"
       }
@@ -708,19 +476,11 @@
       {
         "title": {
           "en": "MultiAir status matches",
-          "fr": "État MultiAir correspondant",
-          "de": "MultiAir-Zustand prüfen",
-          "it": "Verifica stato MultiAir",
-          "es": "Comprobar estado MultiAir",
-          "nl": "MultiAir-status controleren"
+          "fr": "État MultiAir correspondant"
         },
         "titleFormatted": {
           "en": "MultiAir status matches [[selection]]",
-          "fr": "État MultiAir correspondant [[selection]]",
-          "de": "MultiAir-Zustand prüfen [[selection]]",
-          "it": "Verifica stato MultiAir [[selection]]",
-          "es": "Comprobar estado MultiAir [[selection]]",
-          "nl": "MultiAir-status controleren [[selection]]"
+          "fr": "État MultiAir correspondant [[selection]]"
         },
         "args": [
           {
@@ -736,33 +496,21 @@
                 "id": "on",
                 "label": {
                   "en": "On",
-                  "fr": "Marche",
-                  "de": "Ein",
-                  "it": "Accesa",
-                  "es": "Encendido",
-                  "nl": "Aan"
+                  "fr": "Marche"
                 }
               },
               {
                 "id": "auto",
                 "label": {
                   "en": "Automatic",
-                  "fr": "Automatique",
-                  "de": "Automatisch",
-                  "it": "Automatica",
-                  "es": "Automático",
-                  "nl": "Automatisch"
+                  "fr": "Automatique"
                 }
               },
               {
                 "id": "manual",
                 "label": {
                   "en": "Manual",
-                  "fr": "Manuel",
-                  "de": "Manuell",
-                  "it": "Manuale",
-                  "es": "Manual",
-                  "nl": "Handmatig"
+                  "fr": "Manuel"
                 }
               }
             ]
@@ -773,11 +521,7 @@
       {
         "title": {
           "en": "Compare a reading",
-          "fr": "Comparer une mesure",
-          "de": "Messwert vergleichen",
-          "it": "Confrontare un valore",
-          "es": "Comparar una lectura",
-          "nl": "Meting vergelijken"
+          "fr": "Comparer une mesure"
         },
         "args": [
           {
@@ -793,66 +537,42 @@
                 "id": "room",
                 "label": {
                   "en": "Room temperature",
-                  "fr": "Température ambiante",
-                  "de": "Raumtemperatur",
-                  "it": "Temperatura ambiente",
-                  "es": "Temperatura ambiente",
-                  "nl": "Kamertemperatuur"
+                  "fr": "Température ambiante"
                 }
               },
               {
                 "id": "target",
                 "label": {
                   "en": "Target temperature",
-                  "fr": "Température cible",
-                  "de": "Solltemperatur",
-                  "it": "Temperatura obiettivo",
-                  "es": "Temperatura objetivo",
-                  "nl": "Doeltemperatuur"
+                  "fr": "Température de consigne"
                 }
               },
               {
                 "id": "power",
                 "label": {
                   "en": "Heating power",
-                  "fr": "Puissance de chauffe",
-                  "de": "Heizleistung",
-                  "it": "Potenza termica",
-                  "es": "Potencia térmica",
-                  "nl": "Verwarmingsvermogen"
+                  "fr": "Puissance de chauffe"
                 }
               },
               {
                 "id": "actual",
                 "label": {
                   "en": "Actual heating power",
-                  "fr": "Puissance réelle",
-                  "de": "Aktuelle Heizleistung",
-                  "it": "Potenza effettiva",
-                  "es": "Potencia real",
-                  "nl": "Actueel vermogen"
+                  "fr": "Puissance de chauffe réelle"
                 }
               },
               {
                 "id": "pellets",
                 "label": {
                   "en": "Pellets consumed",
-                  "fr": "Granulés consommés",
-                  "de": "Pelletverbrauch",
-                  "it": "Pellet consumato",
-                  "es": "Pellets consumidos",
-                  "nl": "Verbruikte pellets"
+                  "fr": "Granulés consommés"
                 }
               },
               {
                 "id": "maintenance",
                 "label": {
                   "en": "Service countdown",
-                  "fr": "Avant entretien",
-                  "de": "Bis zur Wartung",
-                  "it": "Fino alla manutenzione",
-                  "es": "Hasta mantenimiento",
-                  "nl": "Tot onderhoud"
+                  "fr": "Temps restant avant entretien"
                 }
               }
             ]
@@ -865,22 +585,14 @@
                 "id": "above",
                 "label": {
                   "en": "Above",
-                  "fr": "Au-dessus",
-                  "de": "Über",
-                  "it": "Sopra",
-                  "es": "Por encima",
-                  "nl": "Boven"
+                  "fr": "Au-dessus"
                 }
               },
               {
                 "id": "below",
                 "label": {
                   "en": "Below",
-                  "fr": "En dessous",
-                  "de": "Unter",
-                  "it": "Sotto",
-                  "es": "Por debajo",
-                  "nl": "Onder"
+                  "fr": "En dessous"
                 }
               }
             ]
@@ -890,32 +602,20 @@
             "type": "number",
             "title": {
               "en": "Threshold",
-              "fr": "Seuil",
-              "de": "Schwelle",
-              "it": "Soglia",
-              "es": "Umbral",
-              "nl": "Drempel"
+              "fr": "Seuil"
             }
           }
         ],
         "titleFormatted": {
           "en": "Compare a reading [[reading]] [[direction]] [[threshold]]",
-          "fr": "Comparer une mesure [[reading]] [[direction]] [[threshold]]",
-          "de": "Messwert vergleichen [[reading]] [[direction]] [[threshold]]",
-          "it": "Confrontare un valore [[reading]] [[direction]] [[threshold]]",
-          "es": "Comparar una lectura [[reading]] [[direction]] [[threshold]]",
-          "nl": "Meting vergelijken [[reading]] [[direction]] [[threshold]]"
+          "fr": "Comparer une mesure [[reading]] [[direction]] [[threshold]]"
         },
         "id": "stove_compare_reading"
       },
       {
         "title": {
           "en": "Stove is in a mode",
-          "fr": "Le poêle utilise un mode",
-          "de": "Ofen ist in einem Modus",
-          "it": "La stufa è in una modalità",
-          "es": "La estufa está en un modo",
-          "nl": "Kachel staat in een modus"
+          "fr": "Le poêle utilise un mode"
         },
         "args": [
           {
@@ -931,33 +631,21 @@
                 "id": "manual",
                 "label": {
                   "en": "Manual",
-                  "fr": "Manuel",
-                  "de": "Manuell",
-                  "it": "Manuale",
-                  "es": "Manual",
-                  "nl": "Handmatig"
+                  "fr": "Manuel"
                 }
               },
               {
                 "id": "auto",
                 "label": {
                   "en": "Auto",
-                  "fr": "Auto",
-                  "de": "Automatik",
-                  "it": "Auto",
-                  "es": "Auto",
-                  "nl": "Automatisch"
+                  "fr": "Auto"
                 }
               },
               {
                 "id": "comfort",
                 "label": {
                   "en": "Comfort",
-                  "fr": "Confort",
-                  "de": "Komfort",
-                  "it": "Comfort",
-                  "es": "Confort",
-                  "nl": "Comfort"
+                  "fr": "Confort"
                 }
               }
             ]
@@ -965,22 +653,14 @@
         ],
         "titleFormatted": {
           "en": "Stove is in a mode [[selection]]",
-          "fr": "Le poêle utilise un mode [[selection]]",
-          "de": "Ofen ist in einem Modus [[selection]]",
-          "it": "La stufa è in una modalità [[selection]]",
-          "es": "La estufa está en un modo [[selection]]",
-          "nl": "Kachel staat in een modus [[selection]]"
+          "fr": "Le poêle utilise un mode [[selection]]"
         },
         "id": "stove_is_mode"
       },
       {
         "title": {
           "en": "Stove is in a state",
-          "fr": "Le poêle est dans un état",
-          "de": "Ofen ist in einem Zustand",
-          "it": "La stufa è in uno stato",
-          "es": "La estufa está en un estado",
-          "nl": "Kachel heeft een status"
+          "fr": "Le poêle est dans un état"
         },
         "args": [
           {
@@ -996,132 +676,84 @@
                 "id": "off",
                 "label": {
                   "en": "Off",
-                  "fr": "ArrÃªt",
-                  "de": "Aus",
-                  "it": "Spenta",
-                  "es": "Apagada",
-                  "nl": "Uit"
+                  "fr": "Arrêt"
                 }
               },
               {
                 "id": "standby",
                 "label": {
                   "en": "Standby",
-                  "fr": "Veille",
-                  "de": "Bereitschaft",
-                  "it": "Standby",
-                  "es": "En espera",
-                  "nl": "Stand-by"
+                  "fr": "Veille"
                 }
               },
               {
                 "id": "ignition",
                 "label": {
                   "en": "Ignition",
-                  "fr": "Allumage",
-                  "de": "ZÃ¼ndung",
-                  "it": "Accensione",
-                  "es": "Encendido",
-                  "nl": "Ontsteking"
+                  "fr": "Allumage"
                 }
               },
               {
                 "id": "flame_start",
                 "label": {
                   "en": "Flame start",
-                  "fr": "DÃ©but de flamme",
-                  "de": "Flammenstart",
-                  "it": "Avvio fiamma",
-                  "es": "Inicio de llama",
-                  "nl": "Vlamstart"
+                  "fr": "Début de flamme"
                 }
               },
               {
                 "id": "heating",
                 "label": {
                   "en": "Heating",
-                  "fr": "Chauffage",
-                  "de": "Heizen",
-                  "it": "Riscaldamento",
-                  "es": "CalefacciÃ³n",
-                  "nl": "Verwarmen"
+                  "fr": "Chauffage"
                 }
               },
               {
                 "id": "cleaning",
                 "label": {
                   "en": "Cleaning",
-                  "fr": "Nettoyage",
-                  "de": "Reinigung",
-                  "it": "Pulizia",
-                  "es": "Limpieza",
-                  "nl": "Reinigen"
+                  "fr": "Nettoyage"
                 }
               },
               {
                 "id": "burn_off",
                 "label": {
                   "en": "Burn-off",
-                  "fr": "Fin de combustion",
-                  "de": "Ausbrand",
-                  "it": "Fine combustione",
-                  "es": "Fin de combustiÃ³n",
-                  "nl": "Uitbranden"
+                  "fr": "Fin de combustion"
                 }
               },
               {
                 "id": "splitlog",
                 "label": {
                   "en": "Log burning",
-                  "fr": "Combustion de bÃ»ches",
-                  "de": "Scheitholzbetrieb",
-                  "it": "Combustione legna",
-                  "es": "CombustiÃ³n de leÃ±a",
-                  "nl": "Houtverbranding"
+                  "fr": "Combustion de bûches"
                 }
               },
               {
                 "id": "splitlog_check",
                 "label": {
                   "en": "Log check",
-                  "fr": "ContrÃ´le des bÃ»ches",
-                  "de": "ScheitholzprÃ¼fung",
-                  "it": "Controllo legna",
-                  "es": "ComprobaciÃ³n de leÃ±a",
-                  "nl": "Houtcontrole"
+                  "fr": "Contrôle des bûches"
                 }
               },
               {
                 "id": "splitlog_refuel",
                 "label": {
                   "en": "Add logs",
-                  "fr": "Ajouter des bÃ»ches",
-                  "de": "Holz nachlegen",
-                  "it": "Aggiungere legna",
-                  "es": "AÃ±adir leÃ±a",
-                  "nl": "Hout bijvullen"
+                  "fr": "Ajouter des bûches"
                 }
               },
               {
                 "id": "splitlog_no_refuel",
                 "label": {
                   "en": "Do not add logs",
-                  "fr": "Ne pas ajouter de bÃ»ches",
-                  "de": "Kein Holz nachlegen",
-                  "it": "Non aggiungere legna",
-                  "es": "No aÃ±adir leÃ±a",
-                  "nl": "Geen hout bijvullen"
+                  "fr": "Ne pas ajouter de bûches"
                 }
               },
               {
                 "id": "unknown",
                 "label": {
                   "en": "Unknown",
-                  "fr": "Inconnu",
-                  "de": "Unbekannt",
-                  "it": "Sconosciuto",
-                  "es": "Desconocido",
-                  "nl": "Onbekend"
+                  "fr": "Inconnu"
                 }
               }
             ]
@@ -1129,22 +761,14 @@
         ],
         "titleFormatted": {
           "en": "Stove is in a state [[selection]]",
-          "fr": "Le poêle est dans un état [[selection]]",
-          "de": "Ofen ist in einem Zustand [[selection]]",
-          "it": "La stufa è in uno stato [[selection]]",
-          "es": "La estufa está en un estado [[selection]]",
-          "nl": "Kachel heeft een status [[selection]]"
+          "fr": "Le poêle est dans un état [[selection]]"
         },
         "id": "stove_is_state"
       },
       {
         "title": {
           "en": "Stove status matches",
-          "fr": "Le poêle remplit une condition",
-          "de": "Ofen erfüllt eine Bedingung",
-          "it": "La stufa soddisfa una condizione",
-          "es": "La estufa cumple una condición",
-          "nl": "Kachel voldoet aan een voorwaarde"
+          "fr": "Le poêle remplit une condition"
         },
         "args": [
           {
@@ -1160,143 +784,91 @@
                 "id": "on",
                 "label": {
                   "en": "On requested",
-                  "fr": "Marche demandée",
-                  "de": "Einschalten angefordert",
-                  "it": "Accensione richiesta",
-                  "es": "Encendido solicitado",
-                  "nl": "Inschakelen gevraagd"
+                  "fr": "Marche demandée"
                 }
               },
               {
                 "id": "off",
                 "label": {
                   "en": "Off requested",
-                  "fr": "Arrêt demandé",
-                  "de": "Ausschalten angefordert",
-                  "it": "Spegnimento richiesto",
-                  "es": "Apagado solicitado",
-                  "nl": "Uitschakelen gevraagd"
+                  "fr": "Arrêt demandé"
                 }
               },
               {
                 "id": "heating",
                 "label": {
                   "en": "Heating",
-                  "fr": "Chauffage",
-                  "de": "Heizen",
-                  "it": "Riscaldamento",
-                  "es": "Calefacción",
-                  "nl": "Verwarmen"
+                  "fr": "Chauffage"
                 }
               },
               {
                 "id": "combustion",
                 "label": {
                   "en": "Combustion active",
-                  "fr": "Combustion active",
-                  "de": "Verbrennung aktiv",
-                  "it": "Combustione attiva",
-                  "es": "Combustión activa",
-                  "nl": "Verbranding actief"
+                  "fr": "Combustion active"
                 }
               },
               {
                 "id": "error",
                 "label": {
                   "en": "Error active",
-                  "fr": "Erreur active",
-                  "de": "Fehler aktiv",
-                  "it": "Errore attivo",
-                  "es": "Error activo",
-                  "nl": "Fout actief"
+                  "fr": "Erreur active"
                 }
               },
               {
                 "id": "warning",
                 "label": {
                   "en": "Warning active",
-                  "fr": "Avertissement actif",
-                  "de": "Warnung aktiv",
-                  "it": "Avviso attivo",
-                  "es": "Aviso activo",
-                  "nl": "Waarschuwing actief"
+                  "fr": "Avertissement actif"
                 }
               },
               {
                 "id": "lid_open",
                 "label": {
                   "en": "Hopper lid open",
-                  "fr": "Couvercle ouvert",
-                  "de": "Behälterdeckel offen",
-                  "it": "Coperchio aperto",
-                  "es": "Tapa abierta",
-                  "nl": "Deksel open"
+                  "fr": "Couvercle ouvert"
                 }
               },
               {
                 "id": "lid_closed",
                 "label": {
                   "en": "Hopper lid closed",
-                  "fr": "Couvercle fermé",
-                  "de": "Behälterdeckel geschlossen",
-                  "it": "Coperchio chiuso",
-                  "es": "Tapa cerrada",
-                  "nl": "Deksel dicht"
+                  "fr": "Couvercle fermé"
                 }
               },
               {
                 "id": "schedule",
                 "label": {
                   "en": "Schedule enabled",
-                  "fr": "Programme activé",
-                  "de": "Zeitplan aktiv",
-                  "it": "Programma attivo",
-                  "es": "Horario activo",
-                  "nl": "Schema actief"
+                  "fr": "Programme de chauffage activé"
                 }
               },
               {
                 "id": "eco",
                 "label": {
                   "en": "Eco enabled",
-                  "fr": "Éco activé",
-                  "de": "Eco aktiv",
-                  "it": "Eco attivo",
-                  "es": "Eco activo",
-                  "nl": "Eco actief"
+                  "fr": "Éco activé"
                 }
               },
               {
                 "id": "frost",
                 "label": {
                   "en": "Frost protection enabled",
-                  "fr": "Protection antigel activée",
-                  "de": "Frostschutz aktiv",
-                  "it": "Protezione antigelo attiva",
-                  "es": "Protección antihielo activa",
-                  "nl": "Vorstbeveiliging actief"
+                  "fr": "Protection antigel activée"
                 }
               },
               {
                 "id": "bridge",
                 "label": {
                   "en": "Bridge reachable",
-                  "fr": "Passerelle accessible",
-                  "de": "Bridge erreichbar",
-                  "it": "Bridge raggiungibile",
-                  "es": "Puente accesible",
-                  "nl": "Bridge bereikbaar"
+                  "fr": "Passerelle accessible"
                 }
               },
               {
                 "id": "stove",
                 "label": {
                   "en": "Stove connected",
-                  "fr": "Poêle connecté",
-                  "de": "Ofen verbunden",
-                  "it": "Stufa connessa",
-                  "es": "Estufa conectada",
-                  "nl": "Kachel verbonden"
+                  "fr": "Poêle connecté"
                 }
               }
             ]
@@ -1304,11 +876,7 @@
         ],
         "titleFormatted": {
           "en": "Stove status matches [[selection]]",
-          "fr": "Le poêle remplit une condition [[selection]]",
-          "de": "Ofen erfüllt eine Bedingung [[selection]]",
-          "it": "La stufa soddisfa una condizione [[selection]]",
-          "es": "La estufa cumple una condición [[selection]]",
-          "nl": "Kachel voldoet aan een voorwaarde [[selection]]"
+          "fr": "Le poêle remplit une condition [[selection]]"
         },
         "id": "stove_status"
       }
@@ -1317,19 +885,11 @@
       {
         "title": {
           "en": "Set MultiAir mode",
-          "fr": "Régler le mode MultiAir",
-          "de": "MultiAir-Modus einstellen",
-          "it": "Imposta modalità MultiAir",
-          "es": "Ajustar modo MultiAir",
-          "nl": "MultiAir-modus instellen"
+          "fr": "Régler le mode MultiAir"
         },
         "titleFormatted": {
           "en": "Set MultiAir mode [[value]]",
-          "fr": "Régler le mode MultiAir [[value]]",
-          "de": "MultiAir-Modus einstellen [[value]]",
-          "it": "Imposta modalità MultiAir [[value]]",
-          "es": "Ajustar modo MultiAir [[value]]",
-          "nl": "MultiAir-modus instellen [[value]]"
+          "fr": "Régler le mode MultiAir [[value]]"
         },
         "args": [
           {
@@ -1345,22 +905,14 @@
                 "id": "auto",
                 "label": {
                   "en": "Automatic",
-                  "fr": "Automatique",
-                  "de": "Automatisch",
-                  "it": "Automatica",
-                  "es": "Automático",
-                  "nl": "Automatisch"
+                  "fr": "Automatique"
                 }
               },
               {
                 "id": "manual",
                 "label": {
                   "en": "Manual",
-                  "fr": "Manuel",
-                  "de": "Manuell",
-                  "it": "Manuale",
-                  "es": "Manual",
-                  "nl": "Handmatig"
+                  "fr": "Manuel"
                 }
               }
             ]
@@ -1371,19 +923,11 @@
       {
         "title": {
           "en": "Set MultiAir speed",
-          "fr": "Régler la vitesse MultiAir",
-          "de": "MultiAir-Drehzahl einstellen",
-          "it": "Imposta velocità MultiAir",
-          "es": "Ajustar velocidad MultiAir",
-          "nl": "MultiAir-snelheid instellen"
+          "fr": "Régler la vitesse MultiAir"
         },
         "titleFormatted": {
           "en": "Set MultiAir speed [[value]]",
-          "fr": "Régler la vitesse MultiAir [[value]]",
-          "de": "MultiAir-Drehzahl einstellen [[value]]",
-          "it": "Imposta velocità MultiAir [[value]]",
-          "es": "Ajustar velocidad MultiAir [[value]]",
-          "nl": "MultiAir-snelheid instellen [[value]]"
+          "fr": "Régler la vitesse MultiAir [[value]]"
         },
         "args": [
           {
@@ -1403,19 +947,11 @@
       {
         "title": {
           "en": "Set MultiAir trim",
-          "fr": "Régler la correction MultiAir",
-          "de": "MultiAir-Korrektur einstellen",
-          "it": "Imposta correzione MultiAir",
-          "es": "Ajustar corrección MultiAir",
-          "nl": "MultiAir-correctie instellen"
+          "fr": "Régler la correction MultiAir"
         },
         "titleFormatted": {
           "en": "Set MultiAir trim [[value]]",
-          "fr": "Régler la correction MultiAir [[value]]",
-          "de": "MultiAir-Korrektur einstellen [[value]]",
-          "it": "Imposta correzione MultiAir [[value]]",
-          "es": "Ajustar corrección MultiAir [[value]]",
-          "nl": "MultiAir-correctie instellen [[value]]"
+          "fr": "Régler la correction MultiAir [[value]]"
         },
         "args": [
           {
@@ -1435,19 +971,11 @@
       {
         "title": {
           "en": "Clear heating slot",
-          "fr": "Effacer une plage de chauffage",
-          "de": "Heizzeit löschen",
-          "it": "Cancella fascia di riscaldamento",
-          "es": "Borrar franja de calefacción",
-          "nl": "Verwarmingsperiode wissen"
+          "fr": "Effacer une plage de chauffage"
         },
         "titleFormatted": {
           "en": "Clear [[slot]] on [[day]]",
-          "fr": "Effacer [[slot]] pour [[day]]",
-          "de": "[[slot]] für [[day]] löschen",
-          "it": "Cancella [[slot]] per [[day]]",
-          "es": "Borrar [[slot]] para [[day]]",
-          "nl": "[[slot]] op [[day]] wissen"
+          "fr": "Effacer [[slot]] pour [[day]]"
         },
         "args": [
           {
@@ -1460,121 +988,77 @@
             "type": "dropdown",
             "title": {
               "en": "Day or group",
-              "fr": "Jour ou groupe",
-              "de": "Tag oder Gruppe",
-              "it": "Giorno o gruppo",
-              "es": "Día o grupo",
-              "nl": "Dag of groep"
+              "fr": "Jour ou groupe"
             },
             "values": [
               {
                 "id": "Mon",
                 "label": {
                   "en": "Monday",
-                  "fr": "Lundi",
-                  "de": "Montag",
-                  "it": "Lunedì",
-                  "es": "Lunes",
-                  "nl": "Maandag"
+                  "fr": "Lundi"
                 }
               },
               {
                 "id": "Tue",
                 "label": {
                   "en": "Tuesday",
-                  "fr": "Mardi",
-                  "de": "Dienstag",
-                  "it": "Martedì",
-                  "es": "Martes",
-                  "nl": "Dinsdag"
+                  "fr": "Mardi"
                 }
               },
               {
                 "id": "Wed",
                 "label": {
                   "en": "Wednesday",
-                  "fr": "Mercredi",
-                  "de": "Mittwoch",
-                  "it": "Mercoledì",
-                  "es": "Miércoles",
-                  "nl": "Woensdag"
+                  "fr": "Mercredi"
                 }
               },
               {
                 "id": "Thu",
                 "label": {
                   "en": "Thursday",
-                  "fr": "Jeudi",
-                  "de": "Donnerstag",
-                  "it": "Giovedì",
-                  "es": "Jueves",
-                  "nl": "Donderdag"
+                  "fr": "Jeudi"
                 }
               },
               {
                 "id": "Fri",
                 "label": {
                   "en": "Friday",
-                  "fr": "Vendredi",
-                  "de": "Freitag",
-                  "it": "Venerdì",
-                  "es": "Viernes",
-                  "nl": "Vrijdag"
+                  "fr": "Vendredi"
                 }
               },
               {
                 "id": "Sat",
                 "label": {
                   "en": "Saturday",
-                  "fr": "Samedi",
-                  "de": "Samstag",
-                  "it": "Sabato",
-                  "es": "Sábado",
-                  "nl": "Zaterdag"
+                  "fr": "Samedi"
                 }
               },
               {
                 "id": "Sun",
                 "label": {
                   "en": "Sunday",
-                  "fr": "Dimanche",
-                  "de": "Sonntag",
-                  "it": "Domenica",
-                  "es": "Domingo",
-                  "nl": "Zondag"
+                  "fr": "Dimanche"
                 }
               },
               {
                 "id": "weekdays",
                 "label": {
                   "en": "Weekdays",
-                  "fr": "Jours ouvrés",
-                  "de": "Werktage (Mo–Fr)",
-                  "it": "Giorni feriali (lun–ven)",
-                  "es": "Entre semana",
-                  "nl": "Weekdagen"
+                  "fr": "Du lundi au vendredi"
                 }
               },
               {
                 "id": "weekend",
                 "label": {
                   "en": "Weekend",
-                  "fr": "Week-end",
-                  "de": "Wochenende",
-                  "it": "Fine settimana",
-                  "es": "Fin de semana",
-                  "nl": "Weekend"
+                  "fr": "Week-end"
                 }
               },
               {
                 "id": "every_day",
                 "label": {
                   "en": "Every day",
-                  "fr": "Tous les jours",
-                  "de": "Jeden Tag",
-                  "it": "Tutti i giorni",
-                  "es": "Todos los días",
-                  "nl": "Elke dag"
+                  "fr": "Tous les jours"
                 }
               }
             ]
@@ -1584,33 +1068,21 @@
             "type": "dropdown",
             "title": {
               "en": "Heating slot",
-              "fr": "Plage de chauffage",
-              "de": "Heizzeit",
-              "it": "Fascia di riscaldamento",
-              "es": "Franja de calefacción",
-              "nl": "Verwarmingsperiode"
+              "fr": "Plage de chauffage"
             },
             "values": [
               {
                 "id": "1",
                 "label": {
                   "en": "Slot 1",
-                  "fr": "Plage 1",
-                  "de": "Heizzeit 1",
-                  "it": "Fascia 1",
-                  "es": "Franja 1",
-                  "nl": "Periode 1"
+                  "fr": "Plage 1"
                 }
               },
               {
                 "id": "2",
                 "label": {
                   "en": "Slot 2",
-                  "fr": "Plage 2",
-                  "de": "Heizzeit 2",
-                  "it": "Fascia 2",
-                  "es": "Franja 2",
-                  "nl": "Periode 2"
+                  "fr": "Plage 2"
                 }
               }
             ]
@@ -1621,11 +1093,7 @@
       {
         "title": {
           "en": "Set baking temperature",
-          "fr": "Régler la température du four",
-          "de": "Backtemperatur einstellen",
-          "it": "Imposta temperatura del forno",
-          "es": "Ajustar temperatura del horno",
-          "nl": "Baktemperatuur instellen"
+          "fr": "Régler la température du four"
         },
         "args": [
           {
@@ -1640,32 +1108,20 @@
             "max": 340,
             "title": {
               "en": "Value",
-              "fr": "Valeur",
-              "de": "Wert",
-              "it": "Valore",
-              "es": "Valor",
-              "nl": "Waarde"
+              "fr": "Valeur"
             }
           }
         ],
         "titleFormatted": {
           "en": "Set baking temperature [[value]]",
-          "fr": "Régler la température du four [[value]]",
-          "de": "Backtemperatur einstellen [[value]]",
-          "it": "Imposta temperatura del forno [[value]]",
-          "es": "Ajustar temperatura del horno [[value]]",
-          "nl": "Baktemperatuur instellen [[value]]"
+          "fr": "Régler la température du four [[value]]"
         },
         "id": "stove_set_bake_target_temperature"
       },
       {
         "title": {
           "en": "Set Eco mode",
-          "fr": "Régler le mode éco",
-          "de": "Eco-Modus einstellen",
-          "it": "Imposta modalità Eco",
-          "es": "Ajustar modo Eco",
-          "nl": "Ecomodus instellen"
+          "fr": "Régler le mode éco"
         },
         "args": [
           {
@@ -1681,22 +1137,14 @@
                 "id": "true",
                 "label": {
                   "en": "Enabled",
-                  "fr": "Activé",
-                  "de": "Aktiviert",
-                  "it": "Attivo",
-                  "es": "Activado",
-                  "nl": "Ingeschakeld"
+                  "fr": "Activé"
                 }
               },
               {
                 "id": "false",
                 "label": {
                   "en": "Disabled",
-                  "fr": "Désactivé",
-                  "de": "Deaktiviert",
-                  "it": "Disattivo",
-                  "es": "Desactivado",
-                  "nl": "Uitgeschakeld"
+                  "fr": "Désactivé"
                 }
               }
             ]
@@ -1704,22 +1152,14 @@
         ],
         "titleFormatted": {
           "en": "Set Eco mode [[value]]",
-          "fr": "Régler le mode éco [[value]]",
-          "de": "Eco-Modus einstellen [[value]]",
-          "it": "Imposta modalità Eco [[value]]",
-          "es": "Ajustar modo Eco [[value]]",
-          "nl": "Ecomodus instellen [[value]]"
+          "fr": "Régler le mode éco [[value]]"
         },
         "id": "stove_set_eco_mode"
       },
       {
         "title": {
           "en": "Set frost protection",
-          "fr": "Régler la protection antigel",
-          "de": "Frostschutz einstellen",
-          "it": "Imposta protezione antigelo",
-          "es": "Ajustar protección antihielo",
-          "nl": "Vorstbeveiliging instellen"
+          "fr": "Régler la protection antigel"
         },
         "args": [
           {
@@ -1735,22 +1175,14 @@
                 "id": "true",
                 "label": {
                   "en": "Enabled",
-                  "fr": "Activé",
-                  "de": "Aktiviert",
-                  "it": "Attivo",
-                  "es": "Activado",
-                  "nl": "Ingeschakeld"
+                  "fr": "Activé"
                 }
               },
               {
                 "id": "false",
                 "label": {
                   "en": "Disabled",
-                  "fr": "Désactivé",
-                  "de": "Deaktiviert",
-                  "it": "Disattivo",
-                  "es": "Desactivado",
-                  "nl": "Uitgeschakeld"
+                  "fr": "Désactivé"
                 }
               }
             ]
@@ -1758,22 +1190,14 @@
         ],
         "titleFormatted": {
           "en": "Set frost protection [[value]]",
-          "fr": "Régler la protection antigel [[value]]",
-          "de": "Frostschutz einstellen [[value]]",
-          "it": "Imposta protezione antigelo [[value]]",
-          "es": "Ajustar protección antihielo [[value]]",
-          "nl": "Vorstbeveiliging instellen [[value]]"
+          "fr": "Régler la protection antigel [[value]]"
         },
         "id": "stove_set_frost_protection_active"
       },
       {
         "title": {
           "en": "Set frost temperature",
-          "fr": "Régler la température antigel",
-          "de": "Frostschutztemperatur einstellen",
-          "it": "Imposta temperatura antigelo",
-          "es": "Ajustar temperatura antihielo",
-          "nl": "Vorsttemperatuur instellen"
+          "fr": "Régler la température antigel"
         },
         "args": [
           {
@@ -1788,32 +1212,20 @@
             "max": 10,
             "title": {
               "en": "Value",
-              "fr": "Valeur",
-              "de": "Wert",
-              "it": "Valore",
-              "es": "Valor",
-              "nl": "Waarde"
+              "fr": "Valeur"
             }
           }
         ],
         "titleFormatted": {
           "en": "Set frost temperature [[value]]",
-          "fr": "Régler la température antigel [[value]]",
-          "de": "Frostschutztemperatur einstellen [[value]]",
-          "it": "Imposta temperatura antigelo [[value]]",
-          "es": "Ajustar temperatura antihielo [[value]]",
-          "nl": "Vorsttemperatuur instellen [[value]]"
+          "fr": "Régler la température antigel [[value]]"
         },
         "id": "stove_set_frost_protection_temperature"
       },
       {
         "title": {
           "en": "Set schedule activation",
-          "fr": "Activer ou désactiver le programme",
-          "de": "Zeitplan ein- oder ausschalten",
-          "it": "Attiva o disattiva programma",
-          "es": "Activar o desactivar horario",
-          "nl": "Schema in- of uitschakelen"
+          "fr": "Activer ou désactiver le programme de chauffage"
         },
         "args": [
           {
@@ -1829,22 +1241,14 @@
                 "id": "true",
                 "label": {
                   "en": "Enabled",
-                  "fr": "Activé",
-                  "de": "Aktiviert",
-                  "it": "Attivo",
-                  "es": "Activado",
-                  "nl": "Ingeschakeld"
+                  "fr": "Activé"
                 }
               },
               {
                 "id": "false",
                 "label": {
                   "en": "Disabled",
-                  "fr": "Désactivé",
-                  "de": "Deaktiviert",
-                  "it": "Disattivo",
-                  "es": "Desactivado",
-                  "nl": "Uitgeschakeld"
+                  "fr": "Désactivé"
                 }
               }
             ]
@@ -1852,22 +1256,14 @@
         ],
         "titleFormatted": {
           "en": "Set schedule activation [[value]]",
-          "fr": "Activer ou désactiver le programme [[value]]",
-          "de": "Zeitplan ein- oder ausschalten [[value]]",
-          "it": "Attiva o disattiva programma [[value]]",
-          "es": "Activar o desactivar horario [[value]]",
-          "nl": "Schema in- of uitschakelen [[value]]"
+          "fr": "Activer ou désactiver le programme de chauffage [[value]]"
         },
         "id": "stove_set_heating_times_active"
       },
       {
         "title": {
           "en": "Set operating mode",
-          "fr": "Régler le mode",
-          "de": "Betriebsmodus einstellen",
-          "it": "Imposta modalità",
-          "es": "Ajustar modo",
-          "nl": "Bedrijfsmodus instellen"
+          "fr": "Régler le mode"
         },
         "args": [
           {
@@ -1883,33 +1279,21 @@
                 "id": "manual",
                 "label": {
                   "en": "Manual",
-                  "fr": "Manuel",
-                  "de": "Manuell",
-                  "it": "Manuale",
-                  "es": "Manual",
-                  "nl": "Handmatig"
+                  "fr": "Manuel"
                 }
               },
               {
                 "id": "auto",
                 "label": {
                   "en": "Auto",
-                  "fr": "Auto",
-                  "de": "Automatik",
-                  "it": "Auto",
-                  "es": "Auto",
-                  "nl": "Automatisch"
+                  "fr": "Auto"
                 }
               },
               {
                 "id": "comfort",
                 "label": {
                   "en": "Comfort",
-                  "fr": "Confort",
-                  "de": "Komfort",
-                  "it": "Comfort",
-                  "es": "Confort",
-                  "nl": "Comfort"
+                  "fr": "Confort"
                 }
               }
             ]
@@ -1917,22 +1301,14 @@
         ],
         "titleFormatted": {
           "en": "Set operating mode [[value]]",
-          "fr": "Régler le mode [[value]]",
-          "de": "Betriebsmodus einstellen [[value]]",
-          "it": "Imposta modalità [[value]]",
-          "es": "Ajustar modo [[value]]",
-          "nl": "Bedrijfsmodus instellen [[value]]"
+          "fr": "Régler le mode [[value]]"
         },
         "id": "stove_set_mode"
       },
       {
         "title": {
           "en": "Set heating power",
-          "fr": "Régler la puissance",
-          "de": "Heizleistung einstellen",
-          "it": "Imposta potenza termica",
-          "es": "Ajustar potencia térmica",
-          "nl": "Verwarmingsvermogen instellen"
+          "fr": "Régler la puissance"
         },
         "args": [
           {
@@ -1947,32 +1323,20 @@
             "max": 100,
             "title": {
               "en": "Value",
-              "fr": "Valeur",
-              "de": "Wert",
-              "it": "Valore",
-              "es": "Valor",
-              "nl": "Waarde"
+              "fr": "Valeur"
             }
           }
         ],
         "titleFormatted": {
           "en": "Set heating power [[value]]",
-          "fr": "Régler la puissance [[value]]",
-          "de": "Heizleistung einstellen [[value]]",
-          "it": "Imposta potenza termica [[value]]",
-          "es": "Ajustar potencia térmica [[value]]",
-          "nl": "Verwarmingsvermogen instellen [[value]]"
+          "fr": "Régler la puissance [[value]]"
         },
         "id": "stove_set_power_percent"
       },
       {
         "title": {
           "en": "Set room temperature offset",
-          "fr": "Régler la correction de température",
-          "de": "Raumtemperaturkorrektur einstellen",
-          "it": "Imposta correzione temperatura",
-          "es": "Ajustar corrección de temperatura",
-          "nl": "Kamertemperatuurcorrectie instellen"
+          "fr": "Régler la correction de température"
         },
         "args": [
           {
@@ -1987,40 +1351,24 @@
             "max": 4,
             "title": {
               "en": "Value",
-              "fr": "Valeur",
-              "de": "Wert",
-              "it": "Valore",
-              "es": "Valor",
-              "nl": "Waarde"
+              "fr": "Valeur"
             }
           }
         ],
         "titleFormatted": {
           "en": "Set room temperature offset [[value]]",
-          "fr": "Régler la correction de température [[value]]",
-          "de": "Raumtemperaturkorrektur einstellen [[value]]",
-          "it": "Imposta correzione temperatura [[value]]",
-          "es": "Ajustar corrección de temperatura [[value]]",
-          "nl": "Kamertemperatuurcorrectie instellen [[value]]"
+          "fr": "Régler la correction de température [[value]]"
         },
         "id": "stove_set_room_temperature_offset"
       },
       {
         "title": {
           "en": "Set heating slot",
-          "fr": "Régler une plage de chauffage",
-          "de": "Heizzeit einstellen",
-          "it": "Imposta fascia di riscaldamento",
-          "es": "Configurar franja de calefacción",
-          "nl": "Verwarmingsperiode instellen"
+          "fr": "Régler une plage de chauffage"
         },
         "titleFormatted": {
           "en": "Set [[slot]] on [[day]] from [[start]] to [[end]]",
-          "fr": "Régler [[slot]] pour [[day]] de [[start]] à [[end]]",
-          "de": "[[slot]] für [[day]] von [[start]] bis [[end]] einstellen",
-          "it": "Imposta [[slot]] per [[day]] dalle [[start]] alle [[end]]",
-          "es": "Configurar [[slot]] para [[day]] de [[start]] a [[end]]",
-          "nl": "[[slot]] op [[day]] instellen van [[start]] tot [[end]]"
+          "fr": "Régler [[slot]] pour [[day]] de [[start]] à [[end]]"
         },
         "args": [
           {
@@ -2033,121 +1381,77 @@
             "type": "dropdown",
             "title": {
               "en": "Day or group",
-              "fr": "Jour ou groupe",
-              "de": "Tag oder Gruppe",
-              "it": "Giorno o gruppo",
-              "es": "Día o grupo",
-              "nl": "Dag of groep"
+              "fr": "Jour ou groupe"
             },
             "values": [
               {
                 "id": "Mon",
                 "label": {
                   "en": "Monday",
-                  "fr": "Lundi",
-                  "de": "Montag",
-                  "it": "Lunedì",
-                  "es": "Lunes",
-                  "nl": "Maandag"
+                  "fr": "Lundi"
                 }
               },
               {
                 "id": "Tue",
                 "label": {
                   "en": "Tuesday",
-                  "fr": "Mardi",
-                  "de": "Dienstag",
-                  "it": "Martedì",
-                  "es": "Martes",
-                  "nl": "Dinsdag"
+                  "fr": "Mardi"
                 }
               },
               {
                 "id": "Wed",
                 "label": {
                   "en": "Wednesday",
-                  "fr": "Mercredi",
-                  "de": "Mittwoch",
-                  "it": "Mercoledì",
-                  "es": "Miércoles",
-                  "nl": "Woensdag"
+                  "fr": "Mercredi"
                 }
               },
               {
                 "id": "Thu",
                 "label": {
                   "en": "Thursday",
-                  "fr": "Jeudi",
-                  "de": "Donnerstag",
-                  "it": "Giovedì",
-                  "es": "Jueves",
-                  "nl": "Donderdag"
+                  "fr": "Jeudi"
                 }
               },
               {
                 "id": "Fri",
                 "label": {
                   "en": "Friday",
-                  "fr": "Vendredi",
-                  "de": "Freitag",
-                  "it": "Venerdì",
-                  "es": "Viernes",
-                  "nl": "Vrijdag"
+                  "fr": "Vendredi"
                 }
               },
               {
                 "id": "Sat",
                 "label": {
                   "en": "Saturday",
-                  "fr": "Samedi",
-                  "de": "Samstag",
-                  "it": "Sabato",
-                  "es": "Sábado",
-                  "nl": "Zaterdag"
+                  "fr": "Samedi"
                 }
               },
               {
                 "id": "Sun",
                 "label": {
                   "en": "Sunday",
-                  "fr": "Dimanche",
-                  "de": "Sonntag",
-                  "it": "Domenica",
-                  "es": "Domingo",
-                  "nl": "Zondag"
+                  "fr": "Dimanche"
                 }
               },
               {
                 "id": "weekdays",
                 "label": {
                   "en": "Weekdays",
-                  "fr": "Jours ouvrés",
-                  "de": "Werktage (Mo–Fr)",
-                  "it": "Giorni feriali (lun–ven)",
-                  "es": "Entre semana",
-                  "nl": "Weekdagen"
+                  "fr": "Du lundi au vendredi"
                 }
               },
               {
                 "id": "weekend",
                 "label": {
                   "en": "Weekend",
-                  "fr": "Week-end",
-                  "de": "Wochenende",
-                  "it": "Fine settimana",
-                  "es": "Fin de semana",
-                  "nl": "Weekend"
+                  "fr": "Week-end"
                 }
               },
               {
                 "id": "every_day",
                 "label": {
                   "en": "Every day",
-                  "fr": "Tous les jours",
-                  "de": "Jeden Tag",
-                  "it": "Tutti i giorni",
-                  "es": "Todos los días",
-                  "nl": "Elke dag"
+                  "fr": "Tous les jours"
                 }
               }
             ]
@@ -2157,33 +1461,21 @@
             "type": "dropdown",
             "title": {
               "en": "Heating slot",
-              "fr": "Plage de chauffage",
-              "de": "Heizzeit",
-              "it": "Fascia di riscaldamento",
-              "es": "Franja de calefacción",
-              "nl": "Verwarmingsperiode"
+              "fr": "Plage de chauffage"
             },
             "values": [
               {
                 "id": "1",
                 "label": {
                   "en": "Slot 1",
-                  "fr": "Plage 1",
-                  "de": "Heizzeit 1",
-                  "it": "Fascia 1",
-                  "es": "Franja 1",
-                  "nl": "Periode 1"
+                  "fr": "Plage 1"
                 }
               },
               {
                 "id": "2",
                 "label": {
                   "en": "Slot 2",
-                  "fr": "Plage 2",
-                  "de": "Heizzeit 2",
-                  "it": "Fascia 2",
-                  "es": "Franja 2",
-                  "nl": "Periode 2"
+                  "fr": "Plage 2"
                 }
               }
             ]
@@ -2193,19 +1485,11 @@
             "type": "text",
             "title": {
               "en": "Start (HH:mm)",
-              "fr": "Début (HH:mm)",
-              "de": "Start (HH:mm)",
-              "it": "Inizio (HH:mm)",
-              "es": "Inicio (HH:mm)",
-              "nl": "Begin (HH:mm)"
+              "fr": "Début (HH:mm)"
             },
             "placeholder": {
               "en": "06:00",
-              "fr": "06:00",
-              "de": "06:00",
-              "it": "06:00",
-              "es": "06:00",
-              "nl": "06:00"
+              "fr": "06:00"
             }
           },
           {
@@ -2213,19 +1497,11 @@
             "type": "text",
             "title": {
               "en": "End (HH:mm)",
-              "fr": "Fin (HH:mm)",
-              "de": "Ende (HH:mm)",
-              "it": "Fine (HH:mm)",
-              "es": "Fin (HH:mm)",
-              "nl": "Einde (HH:mm)"
+              "fr": "Fin (HH:mm)"
             },
             "placeholder": {
               "en": "08:30",
-              "fr": "08:30",
-              "de": "08:30",
-              "it": "08:30",
-              "es": "08:30",
-              "nl": "08:30"
+              "fr": "08:30"
             }
           }
         ],
@@ -2234,11 +1510,7 @@
       {
         "title": {
           "en": "Set setback temperature",
-          "fr": "Régler la température réduite",
-          "de": "Absenktemperatur einstellen",
-          "it": "Imposta temperatura ridotta",
-          "es": "Ajustar temperatura reducida",
-          "nl": "Verlaagde temperatuur instellen"
+          "fr": "Régler la température réduite"
         },
         "args": [
           {
@@ -2253,32 +1525,20 @@
             "max": 25,
             "title": {
               "en": "Value",
-              "fr": "Valeur",
-              "de": "Wert",
-              "it": "Valore",
-              "es": "Valor",
-              "nl": "Waarde"
+              "fr": "Valeur"
             }
           }
         ],
         "titleFormatted": {
           "en": "Set setback temperature [[value]]",
-          "fr": "Régler la température réduite [[value]]",
-          "de": "Absenktemperatur einstellen [[value]]",
-          "it": "Imposta temperatura ridotta [[value]]",
-          "es": "Ajustar temperatura reducida [[value]]",
-          "nl": "Verlaagde temperatuur instellen [[value]]"
+          "fr": "Régler la température réduite [[value]]"
         },
         "id": "stove_set_setback_temperature"
       },
       {
         "title": {
           "en": "Set thermostat power level",
-          "fr": "Régler le niveau du thermostat",
-          "de": "Thermostatleistungsstufe einstellen",
-          "it": "Imposta livello termostato",
-          "es": "Ajustar nivel del termostato",
-          "nl": "Thermostaatvermogensniveau instellen"
+          "fr": "Régler le niveau du thermostat"
         },
         "args": [
           {
@@ -2293,21 +1553,13 @@
             "max": 4,
             "title": {
               "en": "Value",
-              "fr": "Valeur",
-              "de": "Wert",
-              "it": "Valore",
-              "es": "Valor",
-              "nl": "Waarde"
+              "fr": "Valeur"
             }
           }
         ],
         "titleFormatted": {
           "en": "Set thermostat power level [[value]]",
-          "fr": "Régler le niveau du thermostat [[value]]",
-          "de": "Thermostatleistungsstufe einstellen [[value]]",
-          "it": "Imposta livello termostato [[value]]",
-          "es": "Ajustar nivel del termostato [[value]]",
-          "nl": "Thermostaatvermogensniveau instellen [[value]]"
+          "fr": "Régler le niveau du thermostat [[value]]"
         },
         "id": "stove_set_thermostat_power_level"
       }
@@ -2317,11 +1569,7 @@
     {
       "name": {
         "en": "MultiAir fan",
-        "fr": "Ventilateur MultiAir",
-        "de": "MultiAir-Lüfter",
-        "it": "Ventola MultiAir",
-        "es": "Ventilador MultiAir",
-        "nl": "MultiAir-ventilator"
+        "fr": "Ventilateur MultiAir"
       },
       "class": "fan",
       "platforms": [
@@ -2360,11 +1608,7 @@
     {
       "name": {
         "en": "Open Firenet stove",
-        "fr": "Poêle Open Firenet",
-        "de": "Open Firenet Ofen",
-        "it": "Stufa Open Firenet",
-        "es": "Estufa Open Firenet",
-        "nl": "Open Firenet-kachel"
+        "fr": "Poêle Open Firenet"
       },
       "class": "thermostat",
       "platforms": [
@@ -2421,31 +1665,19 @@
         "measure_temperature.combustion": {
           "title": {
             "en": "Combustion temperature",
-            "fr": "Température de combustion",
-            "de": "Verbrennungstemperatur",
-            "it": "Temperatura di combustione",
-            "es": "Temperatura de combustión",
-            "nl": "Verbrandingstemperatuur"
+            "fr": "Température de combustion"
           }
         },
         "measure_temperature.board": {
           "title": {
             "en": "Mainboard temperature",
-            "fr": "Température de la carte",
-            "de": "Platinentemperatur",
-            "it": "Temperatura della scheda",
-            "es": "Temperatura de la placa",
-            "nl": "Temperatuur hoofdprint"
+            "fr": "Température de la carte"
           }
         },
         "alarm_contact": {
           "title": {
             "en": "Hopper lid",
-            "fr": "Couvercle du réservoir",
-            "de": "Behälterdeckel",
-            "it": "Coperchio serbatoio",
-            "es": "Tapa de la tolva",
-            "nl": "Deksel pelletreservoir"
+            "fr": "Couvercle du réservoir"
           },
           "zoneActivity": false
         },
@@ -2496,11 +1728,7 @@
           "type": "checkbox",
           "label": {
             "en": "MultiAir installed on another model",
-            "fr": "MultiAir installé sur un autre modèle",
-            "de": "MultiAir auf anderem Modell installiert",
-            "it": "MultiAir installato su un altro modello",
-            "es": "MultiAir instalado en otro modelo",
-            "nl": "MultiAir geïnstalleerd op een ander model"
+            "fr": "MultiAir installé sur un autre modèle"
           },
           "value": false
         },
@@ -2509,11 +1737,7 @@
           "type": "number",
           "label": {
             "en": "Polling interval (ms)",
-            "fr": "Intervalle de mesure (ms)",
-            "de": "Abfrageintervall (ms)",
-            "it": "Intervallo di lettura (ms)",
-            "es": "Intervalo de consulta (ms)",
-            "nl": "Peilinterval (ms)"
+            "fr": "Intervalle d’interrogation (ms)"
           },
           "value": 2000,
           "min": 1000,
@@ -2528,11 +1752,7 @@
       "type": "number",
       "title": {
         "en": "Actual heating power",
-        "fr": "Puissance réelle",
-        "de": "Aktuelle Heizleistung",
-        "it": "Potenza effettiva",
-        "es": "Potencia real",
-        "nl": "Actueel vermogen"
+        "fr": "Puissance de chauffe réelle"
       },
       "getable": true,
       "setable": false,
@@ -2545,11 +1765,7 @@
       "type": "number",
       "title": {
         "en": "Air flap position",
-        "fr": "Position du volet",
-        "de": "Luftklappenstellung",
-        "it": "Posizione serranda",
-        "es": "Posición de compuerta",
-        "nl": "Luchtklepstand"
+        "fr": "Position du volet"
       },
       "getable": true,
       "setable": false,
@@ -2562,11 +1778,7 @@
       "type": "number",
       "title": {
         "en": "Air flap target",
-        "fr": "Cible du volet",
-        "de": "Luftklappensollwert",
-        "it": "Obiettivo serranda",
-        "es": "Objetivo de compuerta",
-        "nl": "Doelstand luchtklep"
+        "fr": "Cible du volet"
       },
       "getable": true,
       "setable": false,
@@ -2579,11 +1791,7 @@
       "type": "number",
       "title": {
         "en": "Auger speed",
-        "fr": "Vitesse de vis",
-        "de": "Schneckendrehzahl",
-        "it": "Velocità coclea",
-        "es": "Velocidad sinfín",
-        "nl": "Vijzelsnelheid"
+        "fr": "Vitesse de la vis sans fin"
       },
       "getable": true,
       "setable": false,
@@ -2596,11 +1804,7 @@
       "type": "string",
       "title": {
         "en": "Bridge firmware",
-        "fr": "Micrologiciel passerelle",
-        "de": "Bridge-Firmware",
-        "it": "Firmware bridge",
-        "es": "Firmware del puente",
-        "nl": "Bridgefirmware"
+        "fr": "Micrologiciel de la passerelle"
       },
       "getable": true,
       "setable": false,
@@ -2610,11 +1814,7 @@
       "type": "boolean",
       "title": {
         "en": "Bridge online",
-        "fr": "Passerelle en ligne",
-        "de": "Bridge erreichbar",
-        "it": "Bridge in linea",
-        "es": "Puente en línea",
-        "nl": "Bridge bereikbaar"
+        "fr": "Passerelle en ligne"
       },
       "getable": true,
       "setable": false,
@@ -2624,11 +1824,7 @@
       "type": "number",
       "title": {
         "en": "Bridge uptime",
-        "fr": "Durée de fonctionnement",
-        "de": "Bridge-Laufzeit",
-        "it": "Tempo di attività bridge",
-        "es": "Tiempo activo del puente",
-        "nl": "Bedrijfstijd bridge"
+        "fr": "Durée de fonctionnement"
       },
       "getable": true,
       "setable": false,
@@ -2641,11 +1837,7 @@
       "type": "boolean",
       "title": {
         "en": "Combustion",
-        "fr": "Combustion",
-        "de": "Verbrennung",
-        "it": "Combustione",
-        "es": "Combustión",
-        "nl": "Verbranding"
+        "fr": "Combustion"
       },
       "getable": true,
       "setable": false,
@@ -2655,11 +1847,7 @@
       "type": "number",
       "title": {
         "en": "Power cycles",
-        "fr": "Cycles marche arrêt",
-        "de": "Schaltzyklen",
-        "it": "Cicli accensione spegnimento",
-        "es": "Ciclos de encendido",
-        "nl": "Schakelcycli"
+        "fr": "Cycles marche/arrêt"
       },
       "getable": true,
       "setable": false,
@@ -2669,11 +1857,7 @@
       "type": "number",
       "title": {
         "en": "Draft fan speed",
-        "fr": "Vitesse extracteur",
-        "de": "Abgasgebläsedrehzahl",
-        "it": "Velocità estrattore",
-        "es": "Velocidad extractor",
-        "nl": "Rookgasventilatorsnelheid"
+        "fr": "Vitesse de l’extracteur de fumées"
       },
       "getable": true,
       "setable": false,
@@ -2686,11 +1870,7 @@
       "type": "boolean",
       "title": {
         "en": "Eco available",
-        "fr": "Mode éco disponible",
-        "de": "Eco verfügbar",
-        "it": "Eco disponibile",
-        "es": "Eco disponible",
-        "nl": "Eco beschikbaar"
+        "fr": "Mode éco disponible"
       },
       "getable": true,
       "setable": false,
@@ -2700,11 +1880,7 @@
       "type": "number",
       "title": {
         "en": "Error code",
-        "fr": "Code erreur",
-        "de": "Fehlercode",
-        "it": "Codice errore",
-        "es": "Código de error",
-        "nl": "Foutcode"
+        "fr": "Code d’erreur"
       },
       "getable": true,
       "setable": false,
@@ -2714,11 +1890,7 @@
       "type": "number",
       "title": {
         "en": "Error subcode",
-        "fr": "Sous-code erreur",
-        "de": "Fehleruntercode",
-        "it": "Sottocodice errore",
-        "es": "Subcódigo de error",
-        "nl": "Foutsubcode"
+        "fr": "Sous-code d’erreur"
       },
       "getable": true,
       "setable": false,
@@ -2728,11 +1900,7 @@
       "type": "boolean",
       "title": {
         "en": "External request",
-        "fr": "Demande externe",
-        "de": "Externe Anforderung",
-        "it": "Richiesta esterna",
-        "es": "Demanda externa",
-        "nl": "Externe vraag"
+        "fr": "Demande externe"
       },
       "getable": true,
       "setable": false,
@@ -2742,11 +1910,7 @@
       "type": "number",
       "title": {
         "en": "Heating power",
-        "fr": "Puissance de chauffe",
-        "de": "Heizleistung",
-        "it": "Potenza termica",
-        "es": "Potencia térmica",
-        "nl": "Verwarmingsvermogen"
+        "fr": "Puissance de chauffe"
       },
       "getable": true,
       "setable": true,
@@ -2762,11 +1926,7 @@
       "type": "number",
       "title": {
         "en": "Ignitions",
-        "fr": "Allumages",
-        "de": "Zündungen",
-        "it": "Accensioni",
-        "es": "Encendidos",
-        "nl": "Ontstekingen"
+        "fr": "Allumages"
       },
       "getable": true,
       "setable": false,
@@ -2776,11 +1936,7 @@
       "type": "number",
       "title": {
         "en": "Insertion current",
-        "fr": "Courant d’insertion",
-        "de": "Einschubstrom",
-        "it": "Corrente di inserimento",
-        "es": "Corriente de inserción",
-        "nl": "Invoerstroom"
+        "fr": "Courant d’insertion"
       },
       "getable": true,
       "setable": false,
@@ -2790,11 +1946,7 @@
       "type": "number",
       "title": {
         "en": "Insertion motor",
-        "fr": "Moteur d’insertion",
-        "de": "Einschubmotor",
-        "it": "Motore di inserimento",
-        "es": "Motor de inserción",
-        "nl": "Invoermotor"
+        "fr": "Moteur d’insertion"
       },
       "getable": true,
       "setable": false,
@@ -2807,11 +1959,7 @@
       "type": "number",
       "title": {
         "en": "Log runtime",
-        "fr": "Durée sur bûches",
-        "de": "Scheitholzlaufzeit",
-        "it": "Tempo a legna",
-        "es": "Tiempo con leña",
-        "nl": "Bedrijfstijd hout"
+        "fr": "Durée sur bûches"
       },
       "getable": true,
       "setable": false,
@@ -2824,11 +1972,7 @@
       "type": "boolean",
       "title": {
         "en": "Automatic speed",
-        "fr": "Vitesse automatique",
-        "de": "Automatische Drehzahl",
-        "it": "Velocità automatica",
-        "es": "Velocidad automática",
-        "nl": "Automatische snelheid"
+        "fr": "Vitesse automatique"
       },
       "uiComponent": null,
       "getable": true,
@@ -2838,11 +1982,7 @@
       "type": "enum",
       "title": {
         "en": "Fan speed",
-        "fr": "Vitesse du ventilateur",
-        "de": "Lüfterdrehzahl",
-        "it": "Velocità ventola",
-        "es": "Velocidad del ventilador",
-        "nl": "Ventilatorsnelheid"
+        "fr": "Vitesse du ventilateur"
       },
       "uiComponent": "picker",
       "getable": true,
@@ -2852,66 +1992,42 @@
           "id": "auto",
           "title": {
             "en": "Auto",
-            "fr": "Auto",
-            "de": "Automatik",
-            "it": "Auto",
-            "es": "Auto",
-            "nl": "Automatisch"
+            "fr": "Auto"
           }
         },
         {
           "id": "1",
           "title": {
             "en": "1",
-            "fr": "1",
-            "de": "1",
-            "it": "1",
-            "es": "1",
-            "nl": "1"
+            "fr": "1"
           }
         },
         {
           "id": "2",
           "title": {
             "en": "2",
-            "fr": "2",
-            "de": "2",
-            "it": "2",
-            "es": "2",
-            "nl": "2"
+            "fr": "2"
           }
         },
         {
           "id": "3",
           "title": {
             "en": "3",
-            "fr": "3",
-            "de": "3",
-            "it": "3",
-            "es": "3",
-            "nl": "3"
+            "fr": "3"
           }
         },
         {
           "id": "4",
           "title": {
             "en": "4",
-            "fr": "4",
-            "de": "4",
-            "it": "4",
-            "es": "4",
-            "nl": "4"
+            "fr": "4"
           }
         },
         {
           "id": "5",
           "title": {
             "en": "5",
-            "fr": "5",
-            "de": "5",
-            "it": "5",
-            "es": "5",
-            "nl": "5"
+            "fr": "5"
           }
         }
       ]
@@ -2920,11 +2036,7 @@
       "type": "number",
       "title": {
         "en": "Fan speed",
-        "fr": "Vitesse du ventilateur",
-        "de": "Lüfterdrehzahl",
-        "it": "Velocità ventola",
-        "es": "Velocidad del ventilador",
-        "nl": "Ventilatorsnelheid"
+        "fr": "Vitesse du ventilateur"
       },
       "units": {
         "en": "%"
@@ -2940,11 +2052,7 @@
       "type": "number",
       "title": {
         "en": "Convection trim",
-        "fr": "Ajustement de convection",
-        "de": "Konvektionskorrektur",
-        "it": "Correzione convezione",
-        "es": "Corrección de convección",
-        "nl": "Convectiecorrectie"
+        "fr": "Ajustement de convection"
       },
       "units": {
         "en": "%"
@@ -2960,11 +2068,7 @@
       "type": "enum",
       "title": {
         "en": "Operating mode",
-        "fr": "Mode de fonctionnement",
-        "de": "Betriebsmodus",
-        "it": "Modalità operativa",
-        "es": "Modo de funcionamiento",
-        "nl": "Bedrijfsmodus"
+        "fr": "Mode de fonctionnement"
       },
       "getable": true,
       "setable": true,
@@ -2973,33 +2077,21 @@
           "id": "manual",
           "title": {
             "en": "Manual",
-            "fr": "Manuel",
-            "de": "Manuell",
-            "it": "Manuale",
-            "es": "Manual",
-            "nl": "Handmatig"
+            "fr": "Manuel"
           }
         },
         {
           "id": "auto",
           "title": {
             "en": "Auto",
-            "fr": "Auto",
-            "de": "Automatik",
-            "it": "Auto",
-            "es": "Auto",
-            "nl": "Automatisch"
+            "fr": "Auto"
           }
         },
         {
           "id": "comfort",
           "title": {
             "en": "Comfort",
-            "fr": "Confort",
-            "de": "Komfort",
-            "it": "Comfort",
-            "es": "Confort",
-            "nl": "Comfort"
+            "fr": "Confort"
           }
         }
       ],
@@ -3009,11 +2101,7 @@
       "type": "number",
       "title": {
         "en": "Pellet runtime",
-        "fr": "Durée sur granulés",
-        "de": "Pelletlaufzeit",
-        "it": "Ore a pellet",
-        "es": "Horas con pellets",
-        "nl": "Bedrijfsuren pellets"
+        "fr": "Durée sur granulés"
       },
       "getable": true,
       "setable": false,
@@ -3026,11 +2114,7 @@
       "type": "number",
       "title": {
         "en": "Pellets consumed",
-        "fr": "Granulés consommés",
-        "de": "Pelletverbrauch",
-        "it": "Pellet consumato",
-        "es": "Pellets consumidos",
-        "nl": "Verbruikte pellets"
+        "fr": "Granulés consommés"
       },
       "getable": true,
       "setable": false,
@@ -3043,11 +2127,7 @@
       "type": "number",
       "title": {
         "en": "Service countdown",
-        "fr": "Avant entretien",
-        "de": "Bis zur Wartung",
-        "it": "Fino alla manutenzione",
-        "es": "Hasta mantenimiento",
-        "nl": "Tot onderhoud"
+        "fr": "Granulés avant entretien"
       },
       "getable": true,
       "setable": false,
@@ -3060,11 +2140,7 @@
       "type": "string",
       "title": {
         "en": "Stove brand",
-        "fr": "Marque du poêle",
-        "de": "Ofenmarke",
-        "it": "Marca della stufa",
-        "es": "Marca de estufa",
-        "nl": "Kachelmerk"
+        "fr": "Marque du poêle"
       },
       "getable": true,
       "setable": false,
@@ -3074,11 +2150,7 @@
       "type": "boolean",
       "title": {
         "en": "Stove connected",
-        "fr": "Poêle connecté",
-        "de": "Ofen verbunden",
-        "it": "Stufa connessa",
-        "es": "Estufa conectada",
-        "nl": "Kachel verbonden"
+        "fr": "Poêle connecté"
       },
       "getable": true,
       "setable": false,
@@ -3088,11 +2160,7 @@
       "type": "string",
       "title": {
         "en": "Stove firmware",
-        "fr": "Micrologiciel poêle",
-        "de": "Ofen-Firmware",
-        "it": "Firmware stufa",
-        "es": "Firmware de estufa",
-        "nl": "Kachelfirmware"
+        "fr": "Micrologiciel du poêle"
       },
       "getable": true,
       "setable": false,
@@ -3102,11 +2170,7 @@
       "type": "string",
       "title": {
         "en": "Stove model",
-        "fr": "Modèle du poêle",
-        "de": "Ofenmodell",
-        "it": "Modello della stufa",
-        "es": "Modelo de estufa",
-        "nl": "Kachelmodel"
+        "fr": "Modèle du poêle"
       },
       "getable": true,
       "setable": false,
@@ -3116,11 +2180,7 @@
       "type": "enum",
       "title": {
         "en": "Stove state",
-        "fr": "État du poêle",
-        "de": "Ofenzustand",
-        "it": "Stato della stufa",
-        "es": "Estado de la estufa",
-        "nl": "Kachelstatus"
+        "fr": "État du poêle"
       },
       "getable": true,
       "setable": false,
@@ -3129,132 +2189,84 @@
           "id": "off",
           "title": {
             "en": "Off",
-            "fr": "Arrêt",
-            "de": "Aus",
-            "it": "Spenta",
-            "es": "Apagada",
-            "nl": "Uit"
+            "fr": "Arrêt"
           }
         },
         {
           "id": "standby",
           "title": {
             "en": "Standby",
-            "fr": "Veille",
-            "de": "Bereitschaft",
-            "it": "Standby",
-            "es": "En espera",
-            "nl": "Stand-by"
+            "fr": "Veille"
           }
         },
         {
           "id": "ignition",
           "title": {
             "en": "Ignition",
-            "fr": "Allumage",
-            "de": "Zündung",
-            "it": "Accensione",
-            "es": "Encendido",
-            "nl": "Ontsteking"
+            "fr": "Allumage"
           }
         },
         {
           "id": "flame_start",
           "title": {
             "en": "Flame start",
-            "fr": "Début de flamme",
-            "de": "Flammenstart",
-            "it": "Avvio fiamma",
-            "es": "Inicio de llama",
-            "nl": "Vlamstart"
+            "fr": "Début de flamme"
           }
         },
         {
           "id": "heating",
           "title": {
             "en": "Heating",
-            "fr": "Chauffage",
-            "de": "Heizen",
-            "it": "Riscaldamento",
-            "es": "Calefacción",
-            "nl": "Verwarmen"
+            "fr": "Chauffage"
           }
         },
         {
           "id": "cleaning",
           "title": {
             "en": "Cleaning",
-            "fr": "Nettoyage",
-            "de": "Reinigung",
-            "it": "Pulizia",
-            "es": "Limpieza",
-            "nl": "Reinigen"
+            "fr": "Nettoyage"
           }
         },
         {
           "id": "burn_off",
           "title": {
             "en": "Burn-off",
-            "fr": "Fin de combustion",
-            "de": "Ausbrand",
-            "it": "Fine combustione",
-            "es": "Fin de combustión",
-            "nl": "Uitbranden"
+            "fr": "Fin de combustion"
           }
         },
         {
           "id": "splitlog",
           "title": {
             "en": "Log burning",
-            "fr": "Combustion de bûches",
-            "de": "Scheitholzbetrieb",
-            "it": "Combustione legna",
-            "es": "Combustión de leña",
-            "nl": "Houtverbranding"
+            "fr": "Combustion de bûches"
           }
         },
         {
           "id": "splitlog_check",
           "title": {
             "en": "Log check",
-            "fr": "Contrôle des bûches",
-            "de": "Scheitholzprüfung",
-            "it": "Controllo legna",
-            "es": "Comprobación de leña",
-            "nl": "Houtcontrole"
+            "fr": "Contrôle des bûches"
           }
         },
         {
           "id": "splitlog_refuel",
           "title": {
             "en": "Add logs",
-            "fr": "Ajouter des bûches",
-            "de": "Holz nachlegen",
-            "it": "Aggiungere legna",
-            "es": "Añadir leña",
-            "nl": "Hout bijvullen"
+            "fr": "Ajouter des bûches"
           }
         },
         {
           "id": "splitlog_no_refuel",
           "title": {
             "en": "Do not add logs",
-            "fr": "Ne pas ajouter de bûches",
-            "de": "Kein Holz nachlegen",
-            "it": "Non aggiungere legna",
-            "es": "No añadir leña",
-            "nl": "Geen hout bijvullen"
+            "fr": "Ne pas ajouter de bûches"
           }
         },
         {
           "id": "unknown",
           "title": {
             "en": "Unknown",
-            "fr": "Inconnu",
-            "de": "Unbekannt",
-            "it": "Sconosciuto",
-            "es": "Desconocido",
-            "nl": "Onbekend"
+            "fr": "Inconnu"
           }
         }
       ],
@@ -3264,11 +2276,7 @@
       "type": "number",
       "title": {
         "en": "Warning code",
-        "fr": "Code avertissement",
-        "de": "Warncode",
-        "it": "Codice avviso",
-        "es": "Código de aviso",
-        "nl": "Waarschuwingscode"
+        "fr": "Code d’avertissement"
       },
       "getable": true,
       "setable": false,

@@ -1,11 +1,7 @@
 {
   "title": {
     "en": "Stove event",
-    "fr": "Événement du poêle",
-    "de": "Ofenereignis",
-    "it": "Evento stufa",
-    "es": "Evento de estufa",
-    "nl": "Kachelgebeurtenis"
+    "fr": "Événement du poêle"
   },
   "args": [
     {
@@ -21,264 +17,168 @@
           "id": "requested",
           "label": {
             "en": "Requested power changed",
-            "fr": "Demande marche arrêt modifiée",
-            "de": "Einschaltanforderung geändert",
-            "it": "Richiesta di accensione cambiata",
-            "es": "Solicitud de encendido modificada",
-            "nl": "Aan-uitverzoek gewijzigd"
+            "fr": "Demande de marche/arrêt modifiée"
           }
         },
         {
           "id": "turned_on",
           "label": {
             "en": "On requested",
-            "fr": "Marche demandée",
-            "de": "Einschalten angefordert",
-            "it": "Accensione richiesta",
-            "es": "Encendido solicitado",
-            "nl": "Inschakelen gevraagd"
+            "fr": "Marche demandée"
           }
         },
         {
           "id": "turned_off",
           "label": {
             "en": "Off requested",
-            "fr": "Arrêt demandé",
-            "de": "Ausschalten angefordert",
-            "it": "Spegnimento richiesto",
-            "es": "Apagado solicitado",
-            "nl": "Uitschakelen gevraagd"
+            "fr": "Arrêt demandé"
           }
         },
         {
           "id": "mode",
           "label": {
             "en": "Mode changed",
-            "fr": "Mode modifié",
-            "de": "Modus geändert",
-            "it": "Modalità cambiata",
-            "es": "Modo modificado",
-            "nl": "Modus gewijzigd"
+            "fr": "Mode modifié"
           }
         },
         {
           "id": "power",
           "label": {
             "en": "Heating power changed",
-            "fr": "Puissance modifiée",
-            "de": "Heizleistung geändert",
-            "it": "Potenza cambiata",
-            "es": "Potencia modificada",
-            "nl": "Verwarmingsvermogen gewijzigd"
+            "fr": "Puissance modifiée"
           }
         },
         {
           "id": "eco",
           "label": {
             "en": "Eco changed",
-            "fr": "Mode éco modifié",
-            "de": "Eco geändert",
-            "it": "Eco cambiato",
-            "es": "Eco modificado",
-            "nl": "Eco gewijzigd"
+            "fr": "Mode éco modifié"
           }
         },
         {
           "id": "schedule",
           "label": {
             "en": "Schedule activation changed",
-            "fr": "Activation du programme modifiée",
-            "de": "Zeitplanaktivierung geändert",
-            "it": "Attivazione programma cambiata",
-            "es": "Activación del horario modificada",
-            "nl": "Schema-activering gewijzigd"
+            "fr": "Activation du programme de chauffage modifiée"
           }
         },
         {
           "id": "state",
           "label": {
             "en": "Stove state changed",
-            "fr": "État du poêle modifié",
-            "de": "Ofenzustand geändert",
-            "it": "Stato della stufa cambiato",
-            "es": "Estado de estufa modificado",
-            "nl": "Kachelstatus gewijzigd"
+            "fr": "État du poêle modifié"
           }
         },
         {
           "id": "ignition",
           "label": {
             "en": "Ignition started",
-            "fr": "Allumage démarré",
-            "de": "Zündung gestartet",
-            "it": "Accensione iniziata",
-            "es": "Encendido iniciado",
-            "nl": "Ontsteking gestart"
+            "fr": "Allumage démarré"
           }
         },
         {
           "id": "heating_started",
           "label": {
             "en": "Heating started",
-            "fr": "Chauffage démarré",
-            "de": "Heizen gestartet",
-            "it": "Riscaldamento iniziato",
-            "es": "Calefacción iniciada",
-            "nl": "Verwarmen gestart"
+            "fr": "Chauffage démarré"
           }
         },
         {
           "id": "heating_stopped",
           "label": {
             "en": "Heating stopped",
-            "fr": "Chauffage arrêté",
-            "de": "Heizen beendet",
-            "it": "Riscaldamento terminato",
-            "es": "Calefacción detenida",
-            "nl": "Verwarmen gestopt"
+            "fr": "Chauffage arrêté"
           }
         },
         {
           "id": "combustion_started",
           "label": {
             "en": "Combustion started",
-            "fr": "Combustion démarrée",
-            "de": "Verbrennung gestartet",
-            "it": "Combustione iniziata",
-            "es": "Combustión iniciada",
-            "nl": "Verbranding gestart"
+            "fr": "Combustion démarrée"
           }
         },
         {
           "id": "combustion_ended",
           "label": {
             "en": "Combustion ended",
-            "fr": "Combustion terminée",
-            "de": "Verbrennung beendet",
-            "it": "Combustione terminata",
-            "es": "Combustión terminada",
-            "nl": "Verbranding beëindigd"
+            "fr": "Combustion terminée"
           }
         },
         {
           "id": "error_appeared",
           "label": {
             "en": "Error appeared",
-            "fr": "Erreur apparue",
-            "de": "Fehler aufgetreten",
-            "it": "Errore apparso",
-            "es": "Error detectado",
-            "nl": "Fout verschenen"
+            "fr": "Erreur apparue"
           }
         },
         {
           "id": "error_cleared",
           "label": {
             "en": "Error cleared",
-            "fr": "Erreur effacée",
-            "de": "Fehler behoben",
-            "it": "Errore risolto",
-            "es": "Error resuelto",
-            "nl": "Fout opgeheven"
+            "fr": "Erreur effacée"
           }
         },
         {
           "id": "error_code",
           "label": {
             "en": "Error code changed",
-            "fr": "Code erreur modifié",
-            "de": "Fehlercode geändert",
-            "it": "Codice errore cambiato",
-            "es": "Código de error modificado",
-            "nl": "Foutcode gewijzigd"
+            "fr": "Code d’erreur modifié"
           }
         },
         {
           "id": "warning",
           "label": {
             "en": "Warning appeared or changed",
-            "fr": "Avertissement apparu ou modifié",
-            "de": "Warnung aufgetreten oder geändert",
-            "it": "Avviso apparso o cambiato",
-            "es": "Aviso detectado o modificado",
-            "nl": "Waarschuwing verschenen of gewijzigd"
+            "fr": "Avertissement apparu ou modifié"
           }
         },
         {
           "id": "lid_opened",
           "label": {
             "en": "Hopper lid opened",
-            "fr": "Couvercle ouvert",
-            "de": "Behälterdeckel geöffnet",
-            "it": "Coperchio aperto",
-            "es": "Tapa abierta",
-            "nl": "Deksel geopend"
+            "fr": "Couvercle ouvert"
           }
         },
         {
           "id": "lid_closed",
           "label": {
             "en": "Hopper lid closed",
-            "fr": "Couvercle fermé",
-            "de": "Behälterdeckel geschlossen",
-            "it": "Coperchio chiuso",
-            "es": "Tapa cerrada",
-            "nl": "Deksel gesloten"
+            "fr": "Couvercle fermé"
           }
         },
         {
           "id": "stove_lost",
           "label": {
             "en": "Stove disconnected",
-            "fr": "Poêle déconnecté",
-            "de": "Ofen getrennt",
-            "it": "Stufa disconnessa",
-            "es": "Estufa desconectada",
-            "nl": "Kachelverbinding verbroken"
+            "fr": "Poêle déconnecté"
           }
         },
         {
           "id": "stove_restored",
           "label": {
             "en": "Stove reconnected",
-            "fr": "Poêle reconnecté",
-            "de": "Ofen wieder verbunden",
-            "it": "Stufa riconnessa",
-            "es": "Estufa reconectada",
-            "nl": "Kachel opnieuw verbonden"
+            "fr": "Poêle reconnecté"
           }
         },
         {
           "id": "bridge_lost",
           "label": {
             "en": "Bridge unreachable",
-            "fr": "Passerelle inaccessible",
-            "de": "Bridge nicht erreichbar",
-            "it": "Bridge irraggiungibile",
-            "es": "Puente inaccesible",
-            "nl": "Bridge onbereikbaar"
+            "fr": "Passerelle inaccessible"
           }
         },
         {
           "id": "bridge_restored",
           "label": {
             "en": "Bridge reachable again",
-            "fr": "Passerelle à nouveau accessible",
-            "de": "Bridge wieder erreichbar",
-            "it": "Bridge nuovamente raggiungibile",
-            "es": "Puente accesible de nuevo",
-            "nl": "Bridge weer bereikbaar"
+            "fr": "Passerelle à nouveau accessible"
           }
         },
         {
           "id": "target_reached",
           "label": {
             "en": "Target temperature reached",
-            "fr": "Température cible atteinte",
-            "de": "Solltemperatur erreicht",
-            "it": "Temperatura obiettivo raggiunta",
-            "es": "Temperatura objetivo alcanzada",
-            "nl": "Doeltemperatuur bereikt"
+            "fr": "Température de consigne atteinte"
           }
         }
       ]
@@ -286,10 +186,6 @@
   ],
   "titleFormatted": {
     "en": "Stove event [[event]]",
-    "fr": "Événement du poêle [[event]]",
-    "de": "Ofenereignis [[event]]",
-    "it": "Evento stufa [[event]]",
-    "es": "Evento de estufa [[event]]",
-    "nl": "Kachelgebeurtenis [[event]]"
+    "fr": "Événement du poêle [[event]]"
   }
 }

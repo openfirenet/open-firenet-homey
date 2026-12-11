@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Limit V1 to English and French. Homey falls back to English for other languages.
+
 - Remove custom dashboard widgets from V1. Native device tiles, Flow, Advanced Flow and Insights remain available.
 
 - Remove the dedicated Homey weekly schedule editor. Schedule Flow and Advanced Flow actions remain available, and the stove and Open Firenet web interface provide manual whole-week configuration.
@@ -14,5 +16,5 @@
 - Require a recognized bridge product label, cap REST response bodies, and suppress stove readings without a confirmed link.
 - Share completion-based polling and bounded command execution across devices, with explicit acknowledgement and bridge readback outcomes.
 - Pair and repair a thermostat-style stove by verified MAC, with configurable polling and optional separate MultiAir fan devices.
-- Add device-scoped Flow cards, weekly schedules and Insights in six languages.
+- Add device-scoped Flow cards, weekly schedules and Insights.
 - Validate the application with two simulated bridges and provide a supervised hardware test plan.

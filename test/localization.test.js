@@ -1,8 +1,10 @@
 const assert = require('node:assert/strict');
+const { readdirSync } = require('node:fs');
+const { dirname } = require('node:path');
 const { test } = require('node:test');
 const manifest = require('../app.json');
 
-const languages = ['en', 'fr', 'de', 'it', 'es', 'nl'];
+const languages = ['en', 'fr'];
 
 function leaves(object, prefix = '') {
   return Object.entries(object).flatMap(([key, value]) => {
@@ -20,6 +22,7 @@ function placeholders(value) {
 }
 
 function checkTranslations(translations, name) {
+  assert.deepEqual(Object.keys(translations).sort(), languages, name);
   for (const language of languages) {
     const value = translations[language];
     assert.ok(
@@ -34,7 +37,11 @@ function checkTranslations(translations, name) {
   }
 }
 
-test('all six locale dictionaries have matching keys and placeholders', () => {
+test('only English and French locale dictionaries ship with matching keys and placeholders', () => {
+  assert.deepEqual(
+    readdirSync(dirname(require.resolve('../locales/en.json'))).sort(),
+    languages.map((language) => `${language}.json`),
+  );
   const dictionaries = languages.map(
     (language) => new Map(leaves(require(`../locales/${language}.json`))),
   );
@@ -56,7 +63,8 @@ test('all six locale dictionaries have matching keys and placeholders', () => {
   }
 });
 
-test('Compose exposes translated device, capability and Flow labels', () => {
+test('Compose exposes complete English and French app, device, capability and Flow metadata', () => {
+  checkTranslations(manifest.description, 'app description');
   for (const driver of manifest.drivers) {
     checkTranslations(driver.name, driver.id);
     for (const setting of driver.settings ?? [])
@@ -76,6 +84,7 @@ test('Compose exposes translated device, capability and Flow labels', () => {
     for (const card of group) {
       checkTranslations(card.title, card.id);
       checkTranslations(card.titleFormatted, `${card.id}.titleFormatted`);
+      if (card.hint) checkTranslations(card.hint, `${card.id}.hint`);
       for (const token of card.tokens ?? [])
         checkTranslations(token.title, `${card.id}.${token.name}`);
       for (const arg of card.args) {
@@ -90,4 +99,22 @@ test('Compose exposes translated device, capability and Flow labels', () => {
       }
     }
   }
+});
+
+test('all shipped manifest translation objects use only English and French', () => {
+  function checkMetadata(value, path) {
+    if (!value || typeof value !== 'object') return;
+    if (typeof value.en === 'string' || typeof value.fr === 'string') {
+      if (path === 'app.name' || path.endsWith('.units')) {
+        assert.deepEqual(Object.keys(value), ['en'], path);
+        return;
+      }
+      checkTranslations(value, path);
+      return;
+    }
+    for (const [key, child] of Object.entries(value))
+      checkMetadata(child, `${path}.${key}`);
+  }
+
+  checkMetadata(manifest, 'app');
 });

@@ -9,7 +9,7 @@
   },
   "errors": {
     "schedule_slot": "Cette plage est indisponible pour ce poêle.",
-    "schedule_time": "Saisissez des heures au format HH:mm avec un début avant la fin. Utilisez 24:00 uniquement comme fin.",
+    "schedule_time": "Saisissez des heures au format HH:mm. L’heure de fin doit être postérieure à l’heure de début. 24:00 est réservé à la fin d’une plage.",
     "schedule_overlap": "Les plages de chauffage se chevauchent.",
     "schedule_partial": "La passerelle n’a signalé qu’une partie des plages demandées.",
     "invalid_command": "Réglage du poêle invalide.",
@@ -25,6 +25,6 @@
     "hostname_refused": "La passerelle refuse ce nom d’hôte. Vérifiez ses paramètres d’accès.",
     "busy": "Une requête est déjà en cours.",
     "connection": "Impossible de joindre la passerelle ou le poêle.",
-    "poll_interval": "Saisissez un intervalle compris entre 1000 et 60000 millisecondes."
+    "poll_interval": "Saisissez un intervalle compris entre 1 000 et 60 000 millisecondes."
   }
 }

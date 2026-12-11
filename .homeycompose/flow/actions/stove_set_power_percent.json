@@ -1,11 +1,7 @@
 {
   "title": {
     "en": "Set heating power",
-    "fr": "Régler la puissance",
-    "de": "Heizleistung einstellen",
-    "it": "Imposta potenza termica",
-    "es": "Ajustar potencia térmica",
-    "nl": "Verwarmingsvermogen instellen"
+    "fr": "Régler la puissance"
   },
   "args": [
     {
@@ -20,20 +16,12 @@
       "max": 100,
       "title": {
         "en": "Value",
-        "fr": "Valeur",
-        "de": "Wert",
-        "it": "Valore",
-        "es": "Valor",
-        "nl": "Waarde"
+        "fr": "Valeur"
       }
     }
   ],
   "titleFormatted": {
     "en": "Set heating power [[value]]",
-    "fr": "Régler la puissance [[value]]",
-    "de": "Heizleistung einstellen [[value]]",
-    "it": "Imposta potenza termica [[value]]",
-    "es": "Ajustar potencia térmica [[value]]",
-    "nl": "Verwarmingsvermogen instellen [[value]]"
+    "fr": "Régler la puissance [[value]]"
   }
 }

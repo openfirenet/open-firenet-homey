@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Actual heating power",
-    "fr": "Puissance réelle",
-    "de": "Aktuelle Heizleistung",
-    "it": "Potenza effettiva",
-    "es": "Potencia real",
-    "nl": "Actueel vermogen"
+    "fr": "Puissance de chauffe réelle"
   },
   "getable": true,
   "setable": false,

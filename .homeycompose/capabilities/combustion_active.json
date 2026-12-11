@@ -2,11 +2,7 @@
   "type": "boolean",
   "title": {
     "en": "Combustion",
-    "fr": "Combustion",
-    "de": "Verbrennung",
-    "it": "Combustione",
-    "es": "Combustión",
-    "nl": "Verbranding"
+    "fr": "Combustion"
   },
   "getable": true,
   "setable": false,

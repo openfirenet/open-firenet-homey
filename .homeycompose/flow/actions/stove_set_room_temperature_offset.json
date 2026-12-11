@@ -1,11 +1,7 @@
 {
   "title": {
     "en": "Set room temperature offset",
-    "fr": "Régler la correction de température",
-    "de": "Raumtemperaturkorrektur einstellen",
-    "it": "Imposta correzione temperatura",
-    "es": "Ajustar corrección de temperatura",
-    "nl": "Kamertemperatuurcorrectie instellen"
+    "fr": "Régler la correction de température"
   },
   "args": [
     {
@@ -20,20 +16,12 @@
       "max": 4,
       "title": {
         "en": "Value",
-        "fr": "Valeur",
-        "de": "Wert",
-        "it": "Valore",
-        "es": "Valor",
-        "nl": "Waarde"
+        "fr": "Valeur"
       }
     }
   ],
   "titleFormatted": {
     "en": "Set room temperature offset [[value]]",
-    "fr": "Régler la correction de température [[value]]",
-    "de": "Raumtemperaturkorrektur einstellen [[value]]",
-    "it": "Imposta correzione temperatura [[value]]",
-    "es": "Ajustar corrección de temperatura [[value]]",
-    "nl": "Kamertemperatuurcorrectie instellen [[value]]"
+    "fr": "Régler la correction de température [[value]]"
   }
 }

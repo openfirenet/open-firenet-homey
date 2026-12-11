@@ -1,11 +1,7 @@
 {
   "title": {
     "en": "Reading crosses a threshold",
-    "fr": "Une mesure franchit un seuil",
-    "de": "Ein Messwert überschreitet eine Schwelle",
-    "it": "Un valore attraversa una soglia",
-    "es": "Una lectura cruza un umbral",
-    "nl": "Meting passeert een drempel"
+    "fr": "Une mesure franchit un seuil"
   },
   "args": [
     {
@@ -21,66 +17,42 @@
           "id": "room",
           "label": {
             "en": "Room temperature",
-            "fr": "Température ambiante",
-            "de": "Raumtemperatur",
-            "it": "Temperatura ambiente",
-            "es": "Temperatura ambiente",
-            "nl": "Kamertemperatuur"
+            "fr": "Température ambiante"
           }
         },
         {
           "id": "target",
           "label": {
             "en": "Target temperature",
-            "fr": "Température cible",
-            "de": "Solltemperatur",
-            "it": "Temperatura obiettivo",
-            "es": "Temperatura objetivo",
-            "nl": "Doeltemperatuur"
+            "fr": "Température de consigne"
           }
         },
         {
           "id": "power",
           "label": {
             "en": "Heating power",
-            "fr": "Puissance de chauffe",
-            "de": "Heizleistung",
-            "it": "Potenza termica",
-            "es": "Potencia térmica",
-            "nl": "Verwarmingsvermogen"
+            "fr": "Puissance de chauffe"
           }
         },
         {
           "id": "actual",
           "label": {
             "en": "Actual heating power",
-            "fr": "Puissance réelle",
-            "de": "Aktuelle Heizleistung",
-            "it": "Potenza effettiva",
-            "es": "Potencia real",
-            "nl": "Actueel vermogen"
+            "fr": "Puissance de chauffe réelle"
           }
         },
         {
           "id": "pellets",
           "label": {
             "en": "Pellets consumed",
-            "fr": "Granulés consommés",
-            "de": "Pelletverbrauch",
-            "it": "Pellet consumato",
-            "es": "Pellets consumidos",
-            "nl": "Verbruikte pellets"
+            "fr": "Granulés consommés"
           }
         },
         {
           "id": "maintenance",
           "label": {
             "en": "Service countdown",
-            "fr": "Avant entretien",
-            "de": "Bis zur Wartung",
-            "it": "Fino alla manutenzione",
-            "es": "Hasta mantenimiento",
-            "nl": "Tot onderhoud"
+            "fr": "Temps restant avant entretien"
           }
         }
       ]
@@ -93,22 +65,14 @@
           "id": "above",
           "label": {
             "en": "Above",
-            "fr": "Au-dessus",
-            "de": "Über",
-            "it": "Sopra",
-            "es": "Por encima",
-            "nl": "Boven"
+            "fr": "Au-dessus"
           }
         },
         {
           "id": "below",
           "label": {
             "en": "Below",
-            "fr": "En dessous",
-            "de": "Unter",
-            "it": "Sotto",
-            "es": "Por debajo",
-            "nl": "Onder"
+            "fr": "En dessous"
           }
         }
       ]
@@ -118,20 +82,12 @@
       "type": "number",
       "title": {
         "en": "Threshold",
-        "fr": "Seuil",
-        "de": "Schwelle",
-        "it": "Soglia",
-        "es": "Umbral",
-        "nl": "Drempel"
+        "fr": "Seuil"
       }
     }
   ],
   "titleFormatted": {
     "en": "Reading crosses a threshold [[reading]] [[direction]] [[threshold]]",
-    "fr": "Une mesure franchit un seuil [[reading]] [[direction]] [[threshold]]",
-    "de": "Ein Messwert überschreitet eine Schwelle [[reading]] [[direction]] [[threshold]]",
-    "it": "Un valore attraversa una soglia [[reading]] [[direction]] [[threshold]]",
-    "es": "Una lectura cruza un umbral [[reading]] [[direction]] [[threshold]]",
-    "nl": "Meting passeert een drempel [[reading]] [[direction]] [[threshold]]"
+    "fr": "Une mesure franchit un seuil [[reading]] [[direction]] [[threshold]]"
   }
 }

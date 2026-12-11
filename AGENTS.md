@@ -8,7 +8,7 @@ Open Firenet for Homey is a local-first Homey Apps SDK v3 integration. Keep V1 R
 - Apply SOLID, DRY, KISS and YAGNI where they improve the code. Prefer composition and avoid speculative abstractions, premature optimization, needless dependencies and generic managers or helpers.
 - Separate protocol communication, domain logic and Homey-specific code. Replace unexplained values with named constants and remove unused imports and dead code.
 - Use modern JavaScript supported by the target Homey runtime and the project’s CommonJS convention. Prefer async/await. Validate data at system boundaries, handle errors explicitly, surface unexpected exceptions and minimize mutable state.
-- Keep identifiers, source, technical documentation, commits and necessary comments in English. Localize user-facing strings for English, French, German, Italian, Spanish and Dutch.
+- Keep identifiers, source, technical documentation, commits and necessary comments in English. Localize user-facing strings for English and French.
 
 ## Comments
 

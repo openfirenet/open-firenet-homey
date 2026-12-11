@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Ignitions",
-    "fr": "Allumages",
-    "de": "Zündungen",
-    "it": "Accensioni",
-    "es": "Encendidos",
-    "nl": "Ontstekingen"
+    "fr": "Allumages"
   },
   "getable": true,
   "setable": false,

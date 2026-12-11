@@ -1,19 +1,11 @@
 {
   "title": {
     "en": "Clear heating slot",
-    "fr": "Effacer une plage de chauffage",
-    "de": "Heizzeit löschen",
-    "it": "Cancella fascia di riscaldamento",
-    "es": "Borrar franja de calefacción",
-    "nl": "Verwarmingsperiode wissen"
+    "fr": "Effacer une plage de chauffage"
   },
   "titleFormatted": {
     "en": "Clear [[slot]] on [[day]]",
-    "fr": "Effacer [[slot]] pour [[day]]",
-    "de": "[[slot]] für [[day]] löschen",
-    "it": "Cancella [[slot]] per [[day]]",
-    "es": "Borrar [[slot]] para [[day]]",
-    "nl": "[[slot]] op [[day]] wissen"
+    "fr": "Effacer [[slot]] pour [[day]]"
   },
   "args": [
     {
@@ -26,121 +18,77 @@
       "type": "dropdown",
       "title": {
         "en": "Day or group",
-        "fr": "Jour ou groupe",
-        "de": "Tag oder Gruppe",
-        "it": "Giorno o gruppo",
-        "es": "Día o grupo",
-        "nl": "Dag of groep"
+        "fr": "Jour ou groupe"
       },
       "values": [
         {
           "id": "Mon",
           "label": {
             "en": "Monday",
-            "fr": "Lundi",
-            "de": "Montag",
-            "it": "Lunedì",
-            "es": "Lunes",
-            "nl": "Maandag"
+            "fr": "Lundi"
           }
         },
         {
           "id": "Tue",
           "label": {
             "en": "Tuesday",
-            "fr": "Mardi",
-            "de": "Dienstag",
-            "it": "Martedì",
-            "es": "Martes",
-            "nl": "Dinsdag"
+            "fr": "Mardi"
           }
         },
         {
           "id": "Wed",
           "label": {
             "en": "Wednesday",
-            "fr": "Mercredi",
-            "de": "Mittwoch",
-            "it": "Mercoledì",
-            "es": "Miércoles",
-            "nl": "Woensdag"
+            "fr": "Mercredi"
           }
         },
         {
           "id": "Thu",
           "label": {
             "en": "Thursday",
-            "fr": "Jeudi",
-            "de": "Donnerstag",
-            "it": "Giovedì",
-            "es": "Jueves",
-            "nl": "Donderdag"
+            "fr": "Jeudi"
           }
         },
         {
           "id": "Fri",
           "label": {
             "en": "Friday",
-            "fr": "Vendredi",
-            "de": "Freitag",
-            "it": "Venerdì",
-            "es": "Viernes",
-            "nl": "Vrijdag"
+            "fr": "Vendredi"
           }
         },
         {
           "id": "Sat",
           "label": {
             "en": "Saturday",
-            "fr": "Samedi",
-            "de": "Samstag",
-            "it": "Sabato",
-            "es": "Sábado",
-            "nl": "Zaterdag"
+            "fr": "Samedi"
           }
         },
         {
           "id": "Sun",
           "label": {
             "en": "Sunday",
-            "fr": "Dimanche",
-            "de": "Sonntag",
-            "it": "Domenica",
-            "es": "Domingo",
-            "nl": "Zondag"
+            "fr": "Dimanche"
           }
         },
         {
           "id": "weekdays",
           "label": {
             "en": "Weekdays",
-            "fr": "Jours ouvrés",
-            "de": "Werktage (Mo–Fr)",
-            "it": "Giorni feriali (lun–ven)",
-            "es": "Entre semana",
-            "nl": "Weekdagen"
+            "fr": "Du lundi au vendredi"
           }
         },
         {
           "id": "weekend",
           "label": {
             "en": "Weekend",
-            "fr": "Week-end",
-            "de": "Wochenende",
-            "it": "Fine settimana",
-            "es": "Fin de semana",
-            "nl": "Weekend"
+            "fr": "Week-end"
           }
         },
         {
           "id": "every_day",
           "label": {
             "en": "Every day",
-            "fr": "Tous les jours",
-            "de": "Jeden Tag",
-            "it": "Tutti i giorni",
-            "es": "Todos los días",
-            "nl": "Elke dag"
+            "fr": "Tous les jours"
           }
         }
       ]
@@ -150,33 +98,21 @@
       "type": "dropdown",
       "title": {
         "en": "Heating slot",
-        "fr": "Plage de chauffage",
-        "de": "Heizzeit",
-        "it": "Fascia di riscaldamento",
-        "es": "Franja de calefacción",
-        "nl": "Verwarmingsperiode"
+        "fr": "Plage de chauffage"
       },
       "values": [
         {
           "id": "1",
           "label": {
             "en": "Slot 1",
-            "fr": "Plage 1",
-            "de": "Heizzeit 1",
-            "it": "Fascia 1",
-            "es": "Franja 1",
-            "nl": "Periode 1"
+            "fr": "Plage 1"
           }
         },
         {
           "id": "2",
           "label": {
             "en": "Slot 2",
-            "fr": "Plage 2",
-            "de": "Heizzeit 2",
-            "it": "Fascia 2",
-            "es": "Franja 2",
-            "nl": "Periode 2"
+            "fr": "Plage 2"
           }
         }
       ]

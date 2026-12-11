@@ -8,7 +8,7 @@
 | One stove device, optional MultiAir devices, multiple bridges | Share one state coordinator per physical bridge. Maintain separate lifecycles and command ordering per bridge.                                                                                  |
 | Discovery and manual fallback                                 | Support discovery where firmware allows, and IP/hostname pairing and repair. Detect stove model, mainboard version, bridge firmware and model-dependent capabilities.                           |
 | Configurable polling with immediate refresh                   | Refresh after successful writes. Two seconds is a provisional default until measured.                                                                                                           |
-| Homey-native user experience                                  | Use native capabilities where appropriate, comprehensive Flow cards including Advanced Flow, Insights and weekly scheduling through Flow. Cover en/fr/de/it/es/nl.                              |
+| Homey-native user experience                                  | Use native capabilities where appropriate, comprehensive Flow cards including Advanced Flow, Insights and weekly scheduling through Flow. Cover English and French.                             |
 | Release boundary                                              | Exclude MQTT, firmware updates, OTA, release checks, bridge restart/reset, pellet stock, heating costs and additional stove management. Display installed firmware and check API compatibility. |
 
 ## Provisional implementation choices
@@ -52,10 +52,16 @@ Existing fan devices add the picker once on startup through `hasCapability` and 
 
 ## Localization and measurement history
 
-The app supplies English, French, German, Italian, Spanish and Dutch strings. Native-speaker review is pending for all non-English translations, especially stove state terminology, Flow dropdowns and layout on smaller screens. Measurement history uses Homey's capability Insights. Local counters, temperatures, heating percentages and MultiAir readings use their reported units. Diagnostic codes, uptime and metadata skip history. Capability updates publish observed value changes and clear missing or stale values. On-device validation must confirm graph availability and gaps during disconnection. [Homey capability options](https://apps.developer.homey.app/the-basics/devices/capabilities#capability-options)
+Measurement history uses Homey's capability Insights. Local counters, temperatures, heating percentages and MultiAir readings use their reported units. Diagnostic codes, uptime and metadata skip history. Capability updates publish observed value changes and clear missing or stale values. The owner verified the Phase 8 histories on the reference setup. Verify history gaps during disconnection separately. [Homey capability options](https://apps.developer.homey.app/the-basics/devices/capabilities#capability-options)
 
 ## Dashboard scope and runtime
 
 Custom dashboard widgets are excluded from V1 to keep the integration focused on native devices, automation and telemetry. The previous implementation is available in [the widget redesign commit](https://github.com/openfirenet/open-firenet-homey/commit/c6931d79e95e0af7fe72f0992950d49bbbb3f192).
 
 The widget SDK had its own Homey 12.3.0 minimum. The app retains its provisional Homey 12.9.0 minimum for Node.js 22 because the coordinator uses `Promise.withResolvers()`. Native device and automation features continue to use the local SDK v3 platform. [Widget requirements](https://apps.developer.homey.app/the-basics/widgets) · [App runtime](https://apps.developer.homey.app/the-basics/app#nodejs)
+
+## V1 languages
+
+English is canonical and French is the second V1 language. Homey falls back to English for both locale keys and manifest text. The operating-state Flow token looks up the active language and uses its English value if unavailable. The owner withdrew German, Italian, Spanish and Dutch after Phase 8 translation review. Additional languages may be added through reviewed contributions. [Homey internationalization](https://apps.developer.homey.app/the-basics/app/internationalization)
+
+French still needs native-speaker and on-device review. Compare the PARO labels for flame start, burn-off, log check and reloading with the stove display. Confirm manufacturer terms for insertion motor/current on ANIMO models, MultiAir trim and thermostat power level. Review the visibility of Flow arguments and the distinction between requested on/off, ignition and actual combustion. [RIKA PARO terminology](https://www.rika.fr/paro)

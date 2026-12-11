@@ -6,20 +6,31 @@ Start with the owner's Homey Self-Hosted Server, RIKA PARO, bridge 5.3.0, mainbo
 
 ## Owner-reported physical results
 
-| Phase                                        | Checks passed           |
-| -------------------------------------------- | ----------------------- |
-| 1. Installation, pairing and monitoring      | 13/13                   |
-| 2. Bidirectional stove controls              | 9/9                     |
-| 3. Supervised ignition, heating and shutdown | 7/7                     |
-| 4. MultiAir pairing and independent control  | 15/15                   |
-| 5A. MultiAir UX and migration                | 12/12                   |
-| 5B. Heating schedule Flows                   | 12/12                   |
-| 5C. General Flow and Advanced Flow           | 18/18                   |
-| 6. Dedicated Homey schedule editor           | Withdrawn from V1 scope |
-| 7. Custom dashboard widgets                  | Withdrawn from V1 scope |
-| **Total completed**                          | **86/86**               |
+| Phase                                        | Checks passed                       |
+| -------------------------------------------- | ----------------------------------- |
+| 1. Installation, pairing and monitoring      | 13/13                               |
+| 2. Bidirectional stove controls              | 9/9                                 |
+| 3. Supervised ignition, heating and shutdown | 7/7                                 |
+| 4. MultiAir pairing and independent control  | 15/15                               |
+| 5A. MultiAir UX and migration                | 12/12                               |
+| 5B. Heating schedule Flows                   | 12/12                               |
+| 5C. General Flow and Advanced Flow           | 18/18                               |
+| 6. Dedicated Homey schedule editor           | Withdrawn from V1 scope             |
+| 7. Custom dashboard widgets                  | Withdrawn from V1 scope             |
+| 8. Upgrade, Insights and translation review  | 11 passed, 4 failed, 1 untested     |
+| **Combined historical results**              | **97 passed, 4 failed, 1 untested** |
 
-The owner reported zero functional failures on the reference installation. Phases 5A–5C were performed on development commit `93eb638e54caf3c8cf436fcbe48c75686528a7d0`. These are owner-reported physical results for the reference hardware. Automated tests run separately against mocks and loopback bridges.
+The owner reported zero functional failures on the reference installation. The Phase 8 failures were translation checks. Phases 5A–5C were performed on development commit `93eb638e54caf3c8cf436fcbe48c75686528a7d0`. These are owner-reported physical results for the reference hardware. Automated tests run separately against mocks and loopback bridges.
+
+### Phase 8 on b7320063efea52bc6585de50711b77e164d2ed8f
+
+| Result       | Owner-reported checks                                                                                                                                                                                                                                                                            |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Passed (11)  | Existing devices preserved, existing Flows preserved, room temperature history, target temperature history, heating power history, combustion temperature history, pellet consumption history, operating hours history, service countdown history, MultiAir fan history and English translation. |
+| Failed (4)   | German, Italian, Spanish and Dutch translation reviews.                                                                                                                                                                                                                                          |
+| Untested (1) | French translation.                                                                                                                                                                                                                                                                              |
+
+The four failed languages were subsequently withdrawn from V1 by the owner. The historical results above describe the build tested in Phase 8. English and French are the current V1 scope. Verify French and English fallback on the updated build during technical review.
 
 ## Install and collect logs on Homey Pro
 
@@ -64,7 +75,7 @@ npx --yes --package=homey@4.6.4 -- homey app run --remote
 8. Create Flow and Advanced Flow examples for a state change, connection, threshold crossing and supported action. Verify no startup or duplicate heating event after reconnecting. Check the native on/off and setpoint cards.
 9. Pair only installed MultiAir fan positions. Compare on/off, Auto, all five manual speeds and trim against the bridge and stove. Change a fan's zone and verify it still follows only the original bridge.
 10. Use Flow or Advanced Flow to set and clear heating slots. Check activation separately, exercise supported slot capacity, adjacent and overlapping times, and verify `24:00` end readback. Record any differences between bridge readback and the physical stove display. Restore the original schedule on the stove or through the Open Firenet web interface.
-11. Check English, French, German, Italian, Spanish and Dutch where supported by the client. Look for clipped Flow arguments, mistranslated states, missing keys and broken placeholders.
+11. Check English and French. Switch to another Homey language and confirm app-provided text falls back to English. Look for clipped Flow arguments, mistranslated states, missing keys and broken placeholders.
 12. Verify Insights graphs for temperature, setpoint, heating percentages, fuel, operating time, maintenance and applicable fan values. Confirm disconnections produce gaps without synthetic zeros.
 13. With the stove in a safe state, disconnect and reconnect the bridge's network. Check backoff, stale indication and recovery events.
 14. If the hardware manual permits, simulate loss of the bridge-to-stove link while leaving the network up. Verify the bridge remains reachable and command attempts are refused.

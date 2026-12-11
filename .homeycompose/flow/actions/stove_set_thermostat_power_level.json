@@ -1,11 +1,7 @@
 {
   "title": {
     "en": "Set thermostat power level",
-    "fr": "Régler le niveau du thermostat",
-    "de": "Thermostatleistungsstufe einstellen",
-    "it": "Imposta livello termostato",
-    "es": "Ajustar nivel del termostato",
-    "nl": "Thermostaatvermogensniveau instellen"
+    "fr": "Régler le niveau du thermostat"
   },
   "args": [
     {
@@ -20,20 +16,12 @@
       "max": 4,
       "title": {
         "en": "Value",
-        "fr": "Valeur",
-        "de": "Wert",
-        "it": "Valore",
-        "es": "Valor",
-        "nl": "Waarde"
+        "fr": "Valeur"
       }
     }
   ],
   "titleFormatted": {
     "en": "Set thermostat power level [[value]]",
-    "fr": "Régler le niveau du thermostat [[value]]",
-    "de": "Thermostatleistungsstufe einstellen [[value]]",
-    "it": "Imposta livello termostato [[value]]",
-    "es": "Ajustar nivel del termostato [[value]]",
-    "nl": "Thermostaatvermogensniveau instellen [[value]]"
+    "fr": "Régler le niveau du thermostat [[value]]"
   }
 }

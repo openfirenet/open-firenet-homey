@@ -1,11 +1,7 @@
 {
   "title": {
     "en": "Stove status matches",
-    "fr": "Le poêle remplit une condition",
-    "de": "Ofen erfüllt eine Bedingung",
-    "it": "La stufa soddisfa una condizione",
-    "es": "La estufa cumple una condición",
-    "nl": "Kachel voldoet aan een voorwaarde"
+    "fr": "Le poêle remplit une condition"
   },
   "args": [
     {
@@ -21,143 +17,91 @@
           "id": "on",
           "label": {
             "en": "On requested",
-            "fr": "Marche demandée",
-            "de": "Einschalten angefordert",
-            "it": "Accensione richiesta",
-            "es": "Encendido solicitado",
-            "nl": "Inschakelen gevraagd"
+            "fr": "Marche demandée"
           }
         },
         {
           "id": "off",
           "label": {
             "en": "Off requested",
-            "fr": "Arrêt demandé",
-            "de": "Ausschalten angefordert",
-            "it": "Spegnimento richiesto",
-            "es": "Apagado solicitado",
-            "nl": "Uitschakelen gevraagd"
+            "fr": "Arrêt demandé"
           }
         },
         {
           "id": "heating",
           "label": {
             "en": "Heating",
-            "fr": "Chauffage",
-            "de": "Heizen",
-            "it": "Riscaldamento",
-            "es": "Calefacción",
-            "nl": "Verwarmen"
+            "fr": "Chauffage"
           }
         },
         {
           "id": "combustion",
           "label": {
             "en": "Combustion active",
-            "fr": "Combustion active",
-            "de": "Verbrennung aktiv",
-            "it": "Combustione attiva",
-            "es": "Combustión activa",
-            "nl": "Verbranding actief"
+            "fr": "Combustion active"
           }
         },
         {
           "id": "error",
           "label": {
             "en": "Error active",
-            "fr": "Erreur active",
-            "de": "Fehler aktiv",
-            "it": "Errore attivo",
-            "es": "Error activo",
-            "nl": "Fout actief"
+            "fr": "Erreur active"
           }
         },
         {
           "id": "warning",
           "label": {
             "en": "Warning active",
-            "fr": "Avertissement actif",
-            "de": "Warnung aktiv",
-            "it": "Avviso attivo",
-            "es": "Aviso activo",
-            "nl": "Waarschuwing actief"
+            "fr": "Avertissement actif"
           }
         },
         {
           "id": "lid_open",
           "label": {
             "en": "Hopper lid open",
-            "fr": "Couvercle ouvert",
-            "de": "Behälterdeckel offen",
-            "it": "Coperchio aperto",
-            "es": "Tapa abierta",
-            "nl": "Deksel open"
+            "fr": "Couvercle ouvert"
           }
         },
         {
           "id": "lid_closed",
           "label": {
             "en": "Hopper lid closed",
-            "fr": "Couvercle fermé",
-            "de": "Behälterdeckel geschlossen",
-            "it": "Coperchio chiuso",
-            "es": "Tapa cerrada",
-            "nl": "Deksel dicht"
+            "fr": "Couvercle fermé"
           }
         },
         {
           "id": "schedule",
           "label": {
             "en": "Schedule enabled",
-            "fr": "Programme activé",
-            "de": "Zeitplan aktiv",
-            "it": "Programma attivo",
-            "es": "Horario activo",
-            "nl": "Schema actief"
+            "fr": "Programme de chauffage activé"
           }
         },
         {
           "id": "eco",
           "label": {
             "en": "Eco enabled",
-            "fr": "Éco activé",
-            "de": "Eco aktiv",
-            "it": "Eco attivo",
-            "es": "Eco activo",
-            "nl": "Eco actief"
+            "fr": "Éco activé"
           }
         },
         {
           "id": "frost",
           "label": {
             "en": "Frost protection enabled",
-            "fr": "Protection antigel activée",
-            "de": "Frostschutz aktiv",
-            "it": "Protezione antigelo attiva",
-            "es": "Protección antihielo activa",
-            "nl": "Vorstbeveiliging actief"
+            "fr": "Protection antigel activée"
           }
         },
         {
           "id": "bridge",
           "label": {
             "en": "Bridge reachable",
-            "fr": "Passerelle accessible",
-            "de": "Bridge erreichbar",
-            "it": "Bridge raggiungibile",
-            "es": "Puente accesible",
-            "nl": "Bridge bereikbaar"
+            "fr": "Passerelle accessible"
           }
         },
         {
           "id": "stove",
           "label": {
             "en": "Stove connected",
-            "fr": "Poêle connecté",
-            "de": "Ofen verbunden",
-            "it": "Stufa connessa",
-            "es": "Estufa conectada",
-            "nl": "Kachel verbonden"
+            "fr": "Poêle connecté"
           }
         }
       ]
@@ -165,10 +109,6 @@
   ],
   "titleFormatted": {
     "en": "Stove status matches [[selection]]",
-    "fr": "Le poêle remplit une condition [[selection]]",
-    "de": "Ofen erfüllt eine Bedingung [[selection]]",
-    "it": "La stufa soddisfa una condizione [[selection]]",
-    "es": "La estufa cumple una condición [[selection]]",
-    "nl": "Kachel voldoet aan een voorwaarde [[selection]]"
+    "fr": "Le poêle remplit une condition [[selection]]"
   }
 }

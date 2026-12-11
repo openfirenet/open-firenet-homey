@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Insertion motor",
-    "fr": "Moteur d’insertion",
-    "de": "Einschubmotor",
-    "it": "Motore di inserimento",
-    "es": "Motor de inserción",
-    "nl": "Invoermotor"
+    "fr": "Moteur d’insertion"
   },
   "getable": true,
   "setable": false,

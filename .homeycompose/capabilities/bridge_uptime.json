@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Bridge uptime",
-    "fr": "Durée de fonctionnement",
-    "de": "Bridge-Laufzeit",
-    "it": "Tempo di attività bridge",
-    "es": "Tiempo activo del puente",
-    "nl": "Bedrijfstijd bridge"
+    "fr": "Durée de fonctionnement"
   },
   "getable": true,
   "setable": false,

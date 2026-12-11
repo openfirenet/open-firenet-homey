@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Log runtime",
-    "fr": "Durée sur bûches",
-    "de": "Scheitholzlaufzeit",
-    "it": "Tempo a legna",
-    "es": "Tiempo con leña",
-    "nl": "Bedrijfstijd hout"
+    "fr": "Durée sur bûches"
   },
   "getable": true,
   "setable": false,

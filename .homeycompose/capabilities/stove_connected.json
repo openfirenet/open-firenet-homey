@@ -2,11 +2,7 @@
   "type": "boolean",
   "title": {
     "en": "Stove connected",
-    "fr": "Poêle connecté",
-    "de": "Ofen verbunden",
-    "it": "Stufa connessa",
-    "es": "Estufa conectada",
-    "nl": "Kachel verbonden"
+    "fr": "Poêle connecté"
   },
   "getable": true,
   "setable": false,

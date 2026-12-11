@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pellets consumed",
-    "fr": "Granulés consommés",
-    "de": "Pelletverbrauch",
-    "it": "Pellet consumato",
-    "es": "Pellets consumidos",
-    "nl": "Verbruikte pellets"
+    "fr": "Granulés consommés"
   },
   "getable": true,
   "setable": false,

@@ -1,19 +1,11 @@
 {
   "title": {
     "en": "Set MultiAir trim",
-    "fr": "Régler la correction MultiAir",
-    "de": "MultiAir-Korrektur einstellen",
-    "it": "Imposta correzione MultiAir",
-    "es": "Ajustar corrección MultiAir",
-    "nl": "MultiAir-correctie instellen"
+    "fr": "Régler la correction MultiAir"
   },
   "titleFormatted": {
     "en": "Set MultiAir trim [[value]]",
-    "fr": "Régler la correction MultiAir [[value]]",
-    "de": "MultiAir-Korrektur einstellen [[value]]",
-    "it": "Imposta correzione MultiAir [[value]]",
-    "es": "Ajustar corrección MultiAir [[value]]",
-    "nl": "MultiAir-correctie instellen [[value]]"
+    "fr": "Régler la correction MultiAir [[value]]"
   },
   "args": [
     {

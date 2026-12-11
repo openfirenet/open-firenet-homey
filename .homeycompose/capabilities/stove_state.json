@@ -2,11 +2,7 @@
   "type": "enum",
   "title": {
     "en": "Stove state",
-    "fr": "État du poêle",
-    "de": "Ofenzustand",
-    "it": "Stato della stufa",
-    "es": "Estado de la estufa",
-    "nl": "Kachelstatus"
+    "fr": "État du poêle"
   },
   "getable": true,
   "setable": false,
@@ -15,132 +11,84 @@
       "id": "off",
       "title": {
         "en": "Off",
-        "fr": "Arrêt",
-        "de": "Aus",
-        "it": "Spenta",
-        "es": "Apagada",
-        "nl": "Uit"
+        "fr": "Arrêt"
       }
     },
     {
       "id": "standby",
       "title": {
         "en": "Standby",
-        "fr": "Veille",
-        "de": "Bereitschaft",
-        "it": "Standby",
-        "es": "En espera",
-        "nl": "Stand-by"
+        "fr": "Veille"
       }
     },
     {
       "id": "ignition",
       "title": {
         "en": "Ignition",
-        "fr": "Allumage",
-        "de": "Zündung",
-        "it": "Accensione",
-        "es": "Encendido",
-        "nl": "Ontsteking"
+        "fr": "Allumage"
       }
     },
     {
       "id": "flame_start",
       "title": {
         "en": "Flame start",
-        "fr": "Début de flamme",
-        "de": "Flammenstart",
-        "it": "Avvio fiamma",
-        "es": "Inicio de llama",
-        "nl": "Vlamstart"
+        "fr": "Début de flamme"
       }
     },
     {
       "id": "heating",
       "title": {
         "en": "Heating",
-        "fr": "Chauffage",
-        "de": "Heizen",
-        "it": "Riscaldamento",
-        "es": "Calefacción",
-        "nl": "Verwarmen"
+        "fr": "Chauffage"
       }
     },
     {
       "id": "cleaning",
       "title": {
         "en": "Cleaning",
-        "fr": "Nettoyage",
-        "de": "Reinigung",
-        "it": "Pulizia",
-        "es": "Limpieza",
-        "nl": "Reinigen"
+        "fr": "Nettoyage"
       }
     },
     {
       "id": "burn_off",
       "title": {
         "en": "Burn-off",
-        "fr": "Fin de combustion",
-        "de": "Ausbrand",
-        "it": "Fine combustione",
-        "es": "Fin de combustión",
-        "nl": "Uitbranden"
+        "fr": "Fin de combustion"
       }
     },
     {
       "id": "splitlog",
       "title": {
         "en": "Log burning",
-        "fr": "Combustion de bûches",
-        "de": "Scheitholzbetrieb",
-        "it": "Combustione legna",
-        "es": "Combustión de leña",
-        "nl": "Houtverbranding"
+        "fr": "Combustion de bûches"
       }
     },
     {
       "id": "splitlog_check",
       "title": {
         "en": "Log check",
-        "fr": "Contrôle des bûches",
-        "de": "Scheitholzprüfung",
-        "it": "Controllo legna",
-        "es": "Comprobación de leña",
-        "nl": "Houtcontrole"
+        "fr": "Contrôle des bûches"
       }
     },
     {
       "id": "splitlog_refuel",
       "title": {
         "en": "Add logs",
-        "fr": "Ajouter des bûches",
-        "de": "Holz nachlegen",
-        "it": "Aggiungere legna",
-        "es": "Añadir leña",
-        "nl": "Hout bijvullen"
+        "fr": "Ajouter des bûches"
       }
     },
     {
       "id": "splitlog_no_refuel",
       "title": {
         "en": "Do not add logs",
-        "fr": "Ne pas ajouter de bûches",
-        "de": "Kein Holz nachlegen",
-        "it": "Non aggiungere legna",
-        "es": "No añadir leña",
-        "nl": "Geen hout bijvullen"
+        "fr": "Ne pas ajouter de bûches"
       }
     },
     {
       "id": "unknown",
       "title": {
         "en": "Unknown",
-        "fr": "Inconnu",
-        "de": "Unbekannt",
-        "it": "Sconosciuto",
-        "es": "Desconocido",
-        "nl": "Onbekend"
+        "fr": "Inconnu"
       }
     }
   ],

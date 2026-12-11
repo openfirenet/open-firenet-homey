@@ -1,11 +1,7 @@
 {
   "title": {
     "en": "Set schedule activation",
-    "fr": "Activer ou désactiver le programme",
-    "de": "Zeitplan ein- oder ausschalten",
-    "it": "Attiva o disattiva programma",
-    "es": "Activar o desactivar horario",
-    "nl": "Schema in- of uitschakelen"
+    "fr": "Activer ou désactiver le programme de chauffage"
   },
   "args": [
     {
@@ -21,22 +17,14 @@
           "id": "true",
           "label": {
             "en": "Enabled",
-            "fr": "Activé",
-            "de": "Aktiviert",
-            "it": "Attivo",
-            "es": "Activado",
-            "nl": "Ingeschakeld"
+            "fr": "Activé"
           }
         },
         {
           "id": "false",
           "label": {
             "en": "Disabled",
-            "fr": "Désactivé",
-            "de": "Deaktiviert",
-            "it": "Disattivo",
-            "es": "Desactivado",
-            "nl": "Uitgeschakeld"
+            "fr": "Désactivé"
           }
         }
       ]
@@ -44,10 +32,6 @@
   ],
   "titleFormatted": {
     "en": "Set schedule activation [[value]]",
-    "fr": "Activer ou désactiver le programme [[value]]",
-    "de": "Zeitplan ein- oder ausschalten [[value]]",
-    "it": "Attiva o disattiva programma [[value]]",
-    "es": "Activar o desactivar horario [[value]]",
-    "nl": "Schema in- of uitschakelen [[value]]"
+    "fr": "Activer ou désactiver le programme de chauffage [[value]]"
   }
 }

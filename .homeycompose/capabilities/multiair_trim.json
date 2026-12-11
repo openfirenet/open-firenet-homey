@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Convection trim",
-    "fr": "Ajustement de convection",
-    "de": "Konvektionskorrektur",
-    "it": "Correzione convezione",
-    "es": "Corrección de convección",
-    "nl": "Convectiecorrectie"
+    "fr": "Ajustement de convection"
   },
   "units": {
     "en": "%"

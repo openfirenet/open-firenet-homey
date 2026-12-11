@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Power cycles",
-    "fr": "Cycles marche arrêt",
-    "de": "Schaltzyklen",
-    "it": "Cicli accensione spegnimento",
-    "es": "Ciclos de encendido",
-    "nl": "Schakelcycli"
+    "fr": "Cycles marche/arrêt"
   },
   "getable": true,
   "setable": false,

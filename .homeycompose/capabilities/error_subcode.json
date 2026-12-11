@@ -2,11 +2,7 @@
   "type": "number",
   "title": {
     "en": "Error subcode",
-    "fr": "Sous-code erreur",
-    "de": "Fehleruntercode",
-    "it": "Sottocodice errore",
-    "es": "Subcódigo de error",
-    "nl": "Foutsubcode"
+    "fr": "Sous-code d’erreur"
   },
   "getable": true,
   "setable": false,

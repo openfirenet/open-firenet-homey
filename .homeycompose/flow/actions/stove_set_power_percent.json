@@ -27,5 +27,13 @@
         "nl": "Waarde"
       }
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Set heating power [[value]]",
+    "fr": "Régler la puissance [[value]]",
+    "de": "Heizleistung einstellen [[value]]",
+    "it": "Imposta potenza termica [[value]]",
+    "es": "Ajustar potencia térmica [[value]]",
+    "nl": "Verwarmingsvermogen instellen [[value]]"
+  }
 }

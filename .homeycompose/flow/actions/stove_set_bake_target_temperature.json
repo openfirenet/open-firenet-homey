@@ -27,5 +27,13 @@
         "nl": "Waarde"
       }
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Set baking temperature [[value]]",
+    "fr": "Régler la température du four [[value]]",
+    "de": "Backtemperatur einstellen [[value]]",
+    "it": "Imposta temperatura del forno [[value]]",
+    "es": "Ajustar temperatura del horno [[value]]",
+    "nl": "Baktemperatuur instellen [[value]]"
+  }
 }

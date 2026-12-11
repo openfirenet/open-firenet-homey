@@ -9,5 +9,6 @@
     "nl": "Kachel verbonden"
   },
   "getable": true,
-  "setable": false
+  "setable": false,
+  "uiComponent": "sensor"
 }

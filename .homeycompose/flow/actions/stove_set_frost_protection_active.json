@@ -41,5 +41,13 @@
         }
       ]
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Set frost protection [[value]]",
+    "fr": "Régler la protection antigel [[value]]",
+    "de": "Frostschutz einstellen [[value]]",
+    "it": "Imposta protezione antigelo [[value]]",
+    "es": "Ajustar protección antihielo [[value]]",
+    "nl": "Vorstbeveiliging instellen [[value]]"
+  }
 }

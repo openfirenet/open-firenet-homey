@@ -13,5 +13,5 @@
   "units": {
     "en": "s"
   },
-  "insights": false
+  "uiComponent": "sensor"
 }

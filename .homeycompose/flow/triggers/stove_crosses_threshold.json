@@ -125,5 +125,13 @@
         "nl": "Drempel"
       }
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Reading crosses a threshold [[reading]] [[direction]] [[threshold]]",
+    "fr": "Une mesure franchit un seuil [[reading]] [[direction]] [[threshold]]",
+    "de": "Ein Messwert überschreitet eine Schwelle [[reading]] [[direction]] [[threshold]]",
+    "it": "Un valore attraversa una soglia [[reading]] [[direction]] [[threshold]]",
+    "es": "Una lectura cruza un umbral [[reading]] [[direction]] [[threshold]]",
+    "nl": "Meting passeert een drempel [[reading]] [[direction]] [[threshold]]"
+  }
 }

@@ -125,5 +125,13 @@
         "nl": "Drempel"
       }
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Compare a reading [[reading]] [[direction]] [[threshold]]",
+    "fr": "Comparer une mesure [[reading]] [[direction]] [[threshold]]",
+    "de": "Messwert vergleichen [[reading]] [[direction]] [[threshold]]",
+    "it": "Confrontare un valore [[reading]] [[direction]] [[threshold]]",
+    "es": "Comparar una lectura [[reading]] [[direction]] [[threshold]]",
+    "nl": "Meting vergelijken [[reading]] [[direction]] [[threshold]]"
+  }
 }

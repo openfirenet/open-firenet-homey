@@ -52,5 +52,13 @@
         }
       ]
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Set operating mode [[value]]",
+    "fr": "Régler le mode [[value]]",
+    "de": "Betriebsmodus einstellen [[value]]",
+    "it": "Imposta modalità [[value]]",
+    "es": "Ajustar modo [[value]]",
+    "nl": "Bedrijfsmodus instellen [[value]]"
+  }
 }

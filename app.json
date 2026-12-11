@@ -237,6 +237,14 @@
             }
           }
         ],
+        "titleFormatted": {
+          "en": "Reading crosses a threshold [[reading]] [[direction]] [[threshold]]",
+          "fr": "Une mesure franchit un seuil [[reading]] [[direction]] [[threshold]]",
+          "de": "Ein Messwert überschreitet eine Schwelle [[reading]] [[direction]] [[threshold]]",
+          "it": "Un valore attraversa una soglia [[reading]] [[direction]] [[threshold]]",
+          "es": "Una lectura cruza un umbral [[reading]] [[direction]] [[threshold]]",
+          "nl": "Meting passeert een drempel [[reading]] [[direction]] [[threshold]]"
+        },
         "id": "stove_crosses_threshold"
       },
       {
@@ -393,6 +401,14 @@
             ]
           }
         ],
+        "titleFormatted": {
+          "en": "Stove enters a state [[selection]]",
+          "fr": "Le poêle change d’état [[selection]]",
+          "de": "Ofen erreicht einen Zustand [[selection]]",
+          "it": "La stufa entra in uno stato [[selection]]",
+          "es": "La estufa entra en un estado [[selection]]",
+          "nl": "Kachel bereikt een status [[selection]]"
+        },
         "id": "stove_enters_state"
       },
       {
@@ -681,6 +697,14 @@
             ]
           }
         ],
+        "titleFormatted": {
+          "en": "Stove event [[event]]",
+          "fr": "Événement du poêle [[event]]",
+          "de": "Ofenereignis [[event]]",
+          "it": "Evento stufa [[event]]",
+          "es": "Evento de estufa [[event]]",
+          "nl": "Kachelgebeurtenis [[event]]"
+        },
         "id": "stove_event"
       }
     ],
@@ -878,6 +902,14 @@
             }
           }
         ],
+        "titleFormatted": {
+          "en": "Compare a reading [[reading]] [[direction]] [[threshold]]",
+          "fr": "Comparer une mesure [[reading]] [[direction]] [[threshold]]",
+          "de": "Messwert vergleichen [[reading]] [[direction]] [[threshold]]",
+          "it": "Confrontare un valore [[reading]] [[direction]] [[threshold]]",
+          "es": "Comparar una lectura [[reading]] [[direction]] [[threshold]]",
+          "nl": "Meting vergelijken [[reading]] [[direction]] [[threshold]]"
+        },
         "id": "stove_compare_reading"
       },
       {
@@ -935,6 +967,14 @@
             ]
           }
         ],
+        "titleFormatted": {
+          "en": "Stove is in a mode [[selection]]",
+          "fr": "Le poêle utilise un mode [[selection]]",
+          "de": "Ofen ist in einem Modus [[selection]]",
+          "it": "La stufa è in una modalità [[selection]]",
+          "es": "La estufa está en un modo [[selection]]",
+          "nl": "Kachel staat in een modus [[selection]]"
+        },
         "id": "stove_is_mode"
       },
       {
@@ -1091,6 +1131,14 @@
             ]
           }
         ],
+        "titleFormatted": {
+          "en": "Stove is in a state [[selection]]",
+          "fr": "Le poêle est dans un état [[selection]]",
+          "de": "Ofen ist in einem Zustand [[selection]]",
+          "it": "La stufa è in uno stato [[selection]]",
+          "es": "La estufa está en un estado [[selection]]",
+          "nl": "Kachel heeft een status [[selection]]"
+        },
         "id": "stove_is_state"
       },
       {
@@ -1258,6 +1306,14 @@
             ]
           }
         ],
+        "titleFormatted": {
+          "en": "Stove status matches [[selection]]",
+          "fr": "Le poêle remplit une condition [[selection]]",
+          "de": "Ofen erfüllt eine Bedingung [[selection]]",
+          "it": "La stufa soddisfa una condizione [[selection]]",
+          "es": "La estufa cumple una condición [[selection]]",
+          "nl": "Kachel voldoet aan een voorwaarde [[selection]]"
+        },
         "id": "stove_status"
       }
     ],
@@ -1410,6 +1466,14 @@
             }
           }
         ],
+        "titleFormatted": {
+          "en": "Set baking temperature [[value]]",
+          "fr": "Régler la température du four [[value]]",
+          "de": "Backtemperatur einstellen [[value]]",
+          "it": "Imposta temperatura del forno [[value]]",
+          "es": "Ajustar temperatura del horno [[value]]",
+          "nl": "Baktemperatuur instellen [[value]]"
+        },
         "id": "stove_set_bake_target_temperature"
       },
       {
@@ -1456,6 +1520,14 @@
             ]
           }
         ],
+        "titleFormatted": {
+          "en": "Set Eco mode [[value]]",
+          "fr": "Régler le mode éco [[value]]",
+          "de": "Eco-Modus einstellen [[value]]",
+          "it": "Imposta modalità Eco [[value]]",
+          "es": "Ajustar modo Eco [[value]]",
+          "nl": "Ecomodus instellen [[value]]"
+        },
         "id": "stove_set_eco_mode"
       },
       {
@@ -1502,6 +1574,14 @@
             ]
           }
         ],
+        "titleFormatted": {
+          "en": "Set frost protection [[value]]",
+          "fr": "Régler la protection antigel [[value]]",
+          "de": "Frostschutz einstellen [[value]]",
+          "it": "Imposta protezione antigelo [[value]]",
+          "es": "Ajustar protección antihielo [[value]]",
+          "nl": "Vorstbeveiliging instellen [[value]]"
+        },
         "id": "stove_set_frost_protection_active"
       },
       {
@@ -1534,6 +1614,14 @@
             }
           }
         ],
+        "titleFormatted": {
+          "en": "Set frost temperature [[value]]",
+          "fr": "Régler la température antigel [[value]]",
+          "de": "Frostschutztemperatur einstellen [[value]]",
+          "it": "Imposta temperatura antigelo [[value]]",
+          "es": "Ajustar temperatura antihielo [[value]]",
+          "nl": "Vorsttemperatuur instellen [[value]]"
+        },
         "id": "stove_set_frost_protection_temperature"
       },
       {
@@ -1580,6 +1668,14 @@
             ]
           }
         ],
+        "titleFormatted": {
+          "en": "Set schedule activation [[value]]",
+          "fr": "Activer ou désactiver le programme [[value]]",
+          "de": "Zeitplan ein- oder ausschalten [[value]]",
+          "it": "Attiva o disattiva programma [[value]]",
+          "es": "Activar o desactivar horario [[value]]",
+          "nl": "Schema in- of uitschakelen [[value]]"
+        },
         "id": "stove_set_heating_times_active"
       },
       {
@@ -1637,6 +1733,14 @@
             ]
           }
         ],
+        "titleFormatted": {
+          "en": "Set operating mode [[value]]",
+          "fr": "Régler le mode [[value]]",
+          "de": "Betriebsmodus einstellen [[value]]",
+          "it": "Imposta modalità [[value]]",
+          "es": "Ajustar modo [[value]]",
+          "nl": "Bedrijfsmodus instellen [[value]]"
+        },
         "id": "stove_set_mode"
       },
       {
@@ -1669,6 +1773,14 @@
             }
           }
         ],
+        "titleFormatted": {
+          "en": "Set heating power [[value]]",
+          "fr": "Régler la puissance [[value]]",
+          "de": "Heizleistung einstellen [[value]]",
+          "it": "Imposta potenza termica [[value]]",
+          "es": "Ajustar potencia térmica [[value]]",
+          "nl": "Verwarmingsvermogen instellen [[value]]"
+        },
         "id": "stove_set_power_percent"
       },
       {
@@ -1701,6 +1813,14 @@
             }
           }
         ],
+        "titleFormatted": {
+          "en": "Set room temperature offset [[value]]",
+          "fr": "Régler la correction de température [[value]]",
+          "de": "Raumtemperaturkorrektur einstellen [[value]]",
+          "it": "Imposta correzione temperatura [[value]]",
+          "es": "Ajustar corrección de temperatura [[value]]",
+          "nl": "Kamertemperatuurcorrectie instellen [[value]]"
+        },
         "id": "stove_set_room_temperature_offset"
       },
       {
@@ -1733,6 +1853,14 @@
             }
           }
         ],
+        "titleFormatted": {
+          "en": "Set setback temperature [[value]]",
+          "fr": "Régler la température réduite [[value]]",
+          "de": "Absenktemperatur einstellen [[value]]",
+          "it": "Imposta temperatura ridotta [[value]]",
+          "es": "Ajustar temperatura reducida [[value]]",
+          "nl": "Verlaagde temperatuur instellen [[value]]"
+        },
         "id": "stove_set_setback_temperature"
       },
       {
@@ -1765,6 +1893,14 @@
             }
           }
         ],
+        "titleFormatted": {
+          "en": "Set thermostat power level [[value]]",
+          "fr": "Régler le niveau du thermostat [[value]]",
+          "de": "Thermostatleistungsstufe einstellen [[value]]",
+          "it": "Imposta livello termostato [[value]]",
+          "es": "Ajustar nivel del termostato [[value]]",
+          "nl": "Thermostaatvermogensniveau instellen [[value]]"
+        },
         "id": "stove_set_thermostat_power_level"
       }
     ]
@@ -1893,12 +2029,37 @@
             "it": "Coperchio serbatoio",
             "es": "Tapa de la tolva",
             "nl": "Deksel pelletreservoir"
-          }
+          },
+          "zoneActivity": false
         },
         "measure_signal_strength": {
           "units": {
             "en": "dBm"
           }
+        },
+        "bridge_uptime": {
+          "preventInsights": true
+        },
+        "error_code": {
+          "preventInsights": true
+        },
+        "error_subcode": {
+          "preventInsights": true
+        },
+        "warning_code": {
+          "preventInsights": true
+        },
+        "bridge_firmware": {
+          "preventInsights": true
+        },
+        "stove_firmware": {
+          "preventInsights": true
+        },
+        "stove_brand": {
+          "preventInsights": true
+        },
+        "stove_model": {
+          "preventInsights": true
         }
       },
       "pair": [
@@ -2062,7 +2223,8 @@
       "setable": false,
       "units": {
         "en": "%"
-      }
+      },
+      "uiComponent": "sensor"
     },
     "air_flaps": {
       "type": "number",
@@ -2078,7 +2240,8 @@
       "setable": false,
       "units": {
         "en": "%"
-      }
+      },
+      "uiComponent": "sensor"
     },
     "air_flaps_target": {
       "type": "number",
@@ -2094,7 +2257,8 @@
       "setable": false,
       "units": {
         "en": "%"
-      }
+      },
+      "uiComponent": "sensor"
     },
     "auger_speed": {
       "type": "number",
@@ -2110,7 +2274,8 @@
       "setable": false,
       "units": {
         "en": "rpm"
-      }
+      },
+      "uiComponent": "sensor"
     },
     "bridge_firmware": {
       "type": "string",
@@ -2137,7 +2302,8 @@
         "nl": "Bridge bereikbaar"
       },
       "getable": true,
-      "setable": false
+      "setable": false,
+      "uiComponent": "sensor"
     },
     "bridge_uptime": {
       "type": "number",
@@ -2154,7 +2320,7 @@
       "units": {
         "en": "s"
       },
-      "insights": false
+      "uiComponent": "sensor"
     },
     "combustion_active": {
       "type": "boolean",
@@ -2167,7 +2333,8 @@
         "nl": "Verbranding"
       },
       "getable": true,
-      "setable": false
+      "setable": false,
+      "uiComponent": "sensor"
     },
     "cycle_count": {
       "type": "number",
@@ -2180,7 +2347,8 @@
         "nl": "Schakelcycli"
       },
       "getable": true,
-      "setable": false
+      "setable": false,
+      "uiComponent": "sensor"
     },
     "draft_fan_speed": {
       "type": "number",
@@ -2196,7 +2364,8 @@
       "setable": false,
       "units": {
         "en": "rpm"
-      }
+      },
+      "uiComponent": "sensor"
     },
     "error_code": {
       "type": "number",
@@ -2210,7 +2379,7 @@
       },
       "getable": true,
       "setable": false,
-      "insights": false
+      "uiComponent": "sensor"
     },
     "error_subcode": {
       "type": "number",
@@ -2224,7 +2393,7 @@
       },
       "getable": true,
       "setable": false,
-      "insights": false
+      "uiComponent": "sensor"
     },
     "external_request": {
       "type": "boolean",
@@ -2237,7 +2406,8 @@
         "nl": "Externe vraag"
       },
       "getable": true,
-      "setable": false
+      "setable": false,
+      "uiComponent": "sensor"
     },
     "heating_power": {
       "type": "number",
@@ -2270,7 +2440,8 @@
         "nl": "Ontstekingen"
       },
       "getable": true,
-      "setable": false
+      "setable": false,
+      "uiComponent": "sensor"
     },
     "log_runtime": {
       "type": "number",
@@ -2286,7 +2457,8 @@
       "setable": false,
       "units": {
         "en": "min"
-      }
+      },
+      "uiComponent": "sensor"
     },
     "multiair_auto": {
       "type": "boolean",
@@ -2405,7 +2577,8 @@
       "setable": false,
       "units": {
         "en": "h"
-      }
+      },
+      "uiComponent": "sensor"
     },
     "pellets_consumed": {
       "type": "number",
@@ -2421,7 +2594,8 @@
       "setable": false,
       "units": {
         "en": "kg"
-      }
+      },
+      "uiComponent": "sensor"
     },
     "service_countdown": {
       "type": "number",
@@ -2437,7 +2611,8 @@
       "setable": false,
       "units": {
         "en": "kg"
-      }
+      },
+      "uiComponent": "sensor"
     },
     "stove_brand": {
       "type": "string",
@@ -2464,7 +2639,8 @@
         "nl": "Kachel verbonden"
       },
       "getable": true,
-      "setable": false
+      "setable": false,
+      "uiComponent": "sensor"
     },
     "stove_firmware": {
       "type": "string",
@@ -2639,7 +2815,8 @@
             "nl": "Onbekend"
           }
         }
-      ]
+      ],
+      "uiComponent": "sensor"
     },
     "warning_code": {
       "type": "number",
@@ -2653,7 +2830,7 @@
       },
       "getable": true,
       "setable": false,
-      "insights": false
+      "uiComponent": "sensor"
     }
   }
 }

@@ -27,5 +27,13 @@
         "nl": "Waarde"
       }
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Set setback temperature [[value]]",
+    "fr": "Régler la température réduite [[value]]",
+    "de": "Absenktemperatur einstellen [[value]]",
+    "it": "Imposta temperatura ridotta [[value]]",
+    "es": "Ajustar temperatura reducida [[value]]",
+    "nl": "Verlaagde temperatuur instellen [[value]]"
+  }
 }

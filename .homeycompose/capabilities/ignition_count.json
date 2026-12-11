@@ -9,5 +9,6 @@
     "nl": "Ontstekingen"
   },
   "getable": true,
-  "setable": false
+  "setable": false,
+  "uiComponent": "sensor"
 }

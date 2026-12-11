@@ -9,5 +9,6 @@
     "nl": "Externe vraag"
   },
   "getable": true,
-  "setable": false
+  "setable": false,
+  "uiComponent": "sensor"
 }

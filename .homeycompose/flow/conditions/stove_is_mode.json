@@ -52,5 +52,13 @@
         }
       ]
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Stove is in a mode [[selection]]",
+    "fr": "Le poêle utilise un mode [[selection]]",
+    "de": "Ofen ist in einem Modus [[selection]]",
+    "it": "La stufa è in una modalità [[selection]]",
+    "es": "La estufa está en un modo [[selection]]",
+    "nl": "Kachel staat in een modus [[selection]]"
+  }
 }

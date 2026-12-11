@@ -27,5 +27,13 @@
         "nl": "Waarde"
       }
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Set room temperature offset [[value]]",
+    "fr": "Régler la correction de température [[value]]",
+    "de": "Raumtemperaturkorrektur einstellen [[value]]",
+    "it": "Imposta correzione temperatura [[value]]",
+    "es": "Ajustar corrección de temperatura [[value]]",
+    "nl": "Kamertemperatuurcorrectie instellen [[value]]"
+  }
 }

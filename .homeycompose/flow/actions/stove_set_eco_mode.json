@@ -41,5 +41,13 @@
         }
       ]
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Set Eco mode [[value]]",
+    "fr": "Régler le mode éco [[value]]",
+    "de": "Eco-Modus einstellen [[value]]",
+    "it": "Imposta modalità Eco [[value]]",
+    "es": "Ajustar modo Eco [[value]]",
+    "nl": "Ecomodus instellen [[value]]"
+  }
 }

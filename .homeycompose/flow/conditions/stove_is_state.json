@@ -151,5 +151,13 @@
         }
       ]
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Stove is in a state [[selection]]",
+    "fr": "Le poêle est dans un état [[selection]]",
+    "de": "Ofen ist in einem Zustand [[selection]]",
+    "it": "La stufa è in uno stato [[selection]]",
+    "es": "La estufa está en un estado [[selection]]",
+    "nl": "Kachel heeft een status [[selection]]"
+  }
 }

@@ -41,3 +41,7 @@ Pairing uses manual address entry. The firmware advertises a generic HTTP servic
 ## MultiAir devices
 
 Owners select the installed fan positions while pairing. Supported brand/model combinations and an explicit stove setting enable the pairing choices. Fan fields alone provide no evidence of installed hardware. Fan writes provisionally require bridge 5.4.0 and text-link 2.29 V3. Removing the paired stove leaves its Homey fan entries unavailable and detaches them from monitoring. Remove those entries or restart the app after pairing the same bridge again to restore them.
+
+## Localization and measurement history
+
+The app supplies English, French, German, Italian, Spanish and Dutch strings. Native-speaker review is pending for all non-English translations, especially stove state terminology, Flow dropdowns and layout on smaller screens. Measurement history uses Homey's capability Insights. Local counters, temperatures, heating percentages and MultiAir readings use their reported units. Diagnostic codes, uptime and metadata skip history. Capability updates publish observed value changes and clear missing or stale values. On-device validation must confirm graph availability and gaps during disconnection. [Homey capability options](https://apps.developer.homey.app/the-basics/devices/capabilities#capability-options)

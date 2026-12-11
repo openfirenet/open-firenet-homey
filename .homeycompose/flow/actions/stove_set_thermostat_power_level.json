@@ -27,5 +27,13 @@
         "nl": "Waarde"
       }
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Set thermostat power level [[value]]",
+    "fr": "Régler le niveau du thermostat [[value]]",
+    "de": "Thermostatleistungsstufe einstellen [[value]]",
+    "it": "Imposta livello termostato [[value]]",
+    "es": "Ajustar nivel del termostato [[value]]",
+    "nl": "Thermostaatvermogensniveau instellen [[value]]"
+  }
 }

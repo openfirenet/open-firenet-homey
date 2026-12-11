@@ -151,5 +151,13 @@
         }
       ]
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Stove enters a state [[selection]]",
+    "fr": "Le poêle change d’état [[selection]]",
+    "de": "Ofen erreicht einen Zustand [[selection]]",
+    "it": "La stufa entra in uno stato [[selection]]",
+    "es": "La estufa entra en un estado [[selection]]",
+    "nl": "Kachel bereikt een status [[selection]]"
+  }
 }

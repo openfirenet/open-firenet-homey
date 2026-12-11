@@ -41,5 +41,13 @@
         }
       ]
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Set schedule activation [[value]]",
+    "fr": "Activer ou désactiver le programme [[value]]",
+    "de": "Zeitplan ein- oder ausschalten [[value]]",
+    "it": "Attiva o disattiva programma [[value]]",
+    "es": "Activar o desactivar horario [[value]]",
+    "nl": "Schema in- of uitschakelen [[value]]"
+  }
 }

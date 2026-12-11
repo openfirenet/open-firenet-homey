@@ -12,5 +12,6 @@
   "setable": false,
   "units": {
     "en": "min"
-  }
+  },
+  "uiComponent": "sensor"
 }

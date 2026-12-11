@@ -27,5 +27,13 @@
         "nl": "Waarde"
       }
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Set frost temperature [[value]]",
+    "fr": "Régler la température antigel [[value]]",
+    "de": "Frostschutztemperatur einstellen [[value]]",
+    "it": "Imposta temperatura antigelo [[value]]",
+    "es": "Ajustar temperatura antihielo [[value]]",
+    "nl": "Vorsttemperatuur instellen [[value]]"
+  }
 }

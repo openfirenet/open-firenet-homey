@@ -283,5 +283,13 @@
         }
       ]
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Stove event [[event]]",
+    "fr": "Événement du poêle [[event]]",
+    "de": "Ofenereignis [[event]]",
+    "it": "Evento stufa [[event]]",
+    "es": "Evento de estufa [[event]]",
+    "nl": "Kachelgebeurtenis [[event]]"
+  }
 }

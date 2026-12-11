@@ -47,7 +47,11 @@
     "stove_model"
   ],
   "capabilitiesOptions": {
-    "target_temperature": { "min": 14, "max": 28, "step": 1 },
+    "target_temperature": {
+      "min": 14,
+      "max": 28,
+      "step": 1
+    },
     "measure_temperature.combustion": {
       "title": {
         "en": "Combustion temperature",
@@ -76,10 +80,47 @@
         "it": "Coperchio serbatoio",
         "es": "Tapa de la tolva",
         "nl": "Deksel pelletreservoir"
+      },
+      "zoneActivity": false
+    },
+    "measure_signal_strength": {
+      "units": {
+        "en": "dBm"
       }
     },
-    "measure_signal_strength": { "units": { "en": "dBm" } }
+    "bridge_uptime": {
+      "preventInsights": true
+    },
+    "error_code": {
+      "preventInsights": true
+    },
+    "error_subcode": {
+      "preventInsights": true
+    },
+    "warning_code": {
+      "preventInsights": true
+    },
+    "bridge_firmware": {
+      "preventInsights": true
+    },
+    "stove_firmware": {
+      "preventInsights": true
+    },
+    "stove_brand": {
+      "preventInsights": true
+    },
+    "stove_model": {
+      "preventInsights": true
+    }
   },
-  "pair": [{ "id": "address" }],
-  "repair": [{ "id": "address" }]
+  "pair": [
+    {
+      "id": "address"
+    }
+  ],
+  "repair": [
+    {
+      "id": "address"
+    }
+  ]
 }

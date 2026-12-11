@@ -162,5 +162,13 @@
         }
       ]
     }
-  ]
+  ],
+  "titleFormatted": {
+    "en": "Stove status matches [[selection]]",
+    "fr": "Le poêle remplit une condition [[selection]]",
+    "de": "Ofen erfüllt eine Bedingung [[selection]]",
+    "it": "La stufa soddisfa una condizione [[selection]]",
+    "es": "La estufa cumple una condición [[selection]]",
+    "nl": "Kachel voldoet aan een voorwaarde [[selection]]"
+  }
 }

@@ -9,5 +9,6 @@
     "nl": "Schakelcycli"
   },
   "getable": true,
-  "setable": false
+  "setable": false,
+  "uiComponent": "sensor"
 }

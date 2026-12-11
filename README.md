@@ -1,45 +1,46 @@
+[![Open Firenet](docs/branding/brand-logo@2x.png)](https://openfirenet.github.io/)
+
 # Open Firenet for Homey
 
-This integration brings [Open Firenet](https://openfirenet.github.io/) into Homey Pro and Homey Self-Hosted Server. An existing Open Firenet bridge provides local REST access to compatible RIKA and ANIMO pellet stoves. [Homey integration source](https://github.com/openfirenet/open-firenet-homey)
+Bring [Open Firenet](https://openfirenet.github.io/) into Homey Pro or Homey Self-Hosted Server. The integration connects to an existing Open Firenet bridge over local REST to monitor and control compatible RIKA and ANIMO pellet stoves.
 
-Connect multiple bridges to monitor and control stoves and installed MultiAir fans. Set the operating mode, heating power and target temperature, configure weekly heating schedules through Flow or Advanced Flow, and track sensor readings, maintenance and pellet consumption with device diagnostics and Insights. V1 supports English and French, with English as the fallback. See the [compatibility guide](docs/COMPATIBILITY.md) and [localization contribution guide](CONTRIBUTING.md). Application ID ownership and project licensing remain provisional.
+## Features
 
-## Set up a stove
+- Native Homey stove devices and optional MultiAir fan devices, with independent support for multiple bridges.
+- Stove settings, operating state, temperature and diagnostic readings, with history in Homey Insights.
+- Flow and Advanced Flow actions for stove and fan settings and for editing the stove's weekly heating slots.
+- English and French, with English as the fallback.
 
-1. Install the development build on Homey 12.9.0 or later. Use a bridge on the same trusted LAN. Open Firenet 5.4.0 is recommended. Writes support the [five reviewed releases from 5.0.0 through 5.4.0](docs/COMPATIBILITY.md), depending on the mainboard and feature. See the [Self-Hosted Server setup and PARO matrix](docs/REFERENCE_HARDWARE.md) or the [Homey Pro test plan](docs/HARDWARE_TEST_PLAN.md). The owner reports 97 successful physical checks on the reference setup, including schedule Flows, MultiAir and Insights. The [hardware record](docs/HARDWARE_TEST_PLAN.md#owner-reported-physical-results) also lists four historical translation failures and the pending French check.
-2. In Homey, add **Open Firenet stove** and enter the bridge IP address or a hostname Homey can resolve. A DHCP reservation helps keep the address stable. Homey verifies the bridge product and station MAC; the MAC identifies the installation across address changes.
-3. Open the stove's settings to change the polling interval from its provisional 2,000 ms default. The supported range is 1,000–60,000 ms. To update the address, open **Repair** and enter the new address for the same bridge.
-4. To add a fan, select **MultiAir fan** and choose only the fan positions installed on your stove. For installations outside the known model list, explicitly enable the MultiAir override on the stove first. Use the fan speed picker for **Auto** or levels **1–5**, and adjust convection trim separately from power.
+## Requirements
 
-The bridge uses unauthenticated local HTTP. Use a trusted LAN and keep bridge HTTP off the public Internet. Address verification checks product and identity. Requests acknowledged by the bridge can precede physical application. Use the reported combustion and operating state to observe ignition and heating.
+- An existing Open Firenet bridge that can communicate with the stove.
+- Homey Pro or Homey Self-Hosted Server with Homey 12.9.0 or later, the provisional minimum.
+- HTTP access from Homey to the bridge over a trusted local network.
 
-For connection issues, check the bridge IP in your router and verify that Homey and the bridge can reach each other. If the bridge refuses a hostname, check its Access settings or use the IP address. If a write is unconfirmed, check the bridge and stove before trying again. See the [feature matrix](docs/FEATURE_MATRIX.md) for product coverage and known gaps.
+## Installation
 
-## Schedule automation
+The app is currently available as a development build through Homey CLI. Follow the [installation guide](docs/INSTALLATION.md) for Homey Pro or Self-Hosted Server, persistent installation, updates and a temporary session with logs.
 
-In Flow or Advanced Flow, add the stove action **Set heating slot**. Select a day or group and a slot, then enter times such as `06:30` and `08:00`. Advanced Flow can use Logic or earlier card text tags that resolve to `HH:mm`. Use **Clear heating slot** to disable the selected slot for the selected days. Schedule activation remains a separate action. For manual whole-week configuration, use the stove or the Open Firenet web interface. See the [Flow examples and constraints](docs/FEATURE_MATRIX.md#heating-schedule-flows).
+## Pairing
 
-## Development
+Add **Open Firenet stove** in Homey and enter the bridge IP address or a hostname that Homey can resolve. To add fans, choose **MultiAir fan** and select the installed positions for that stove. Repeat for each bridge. See [pairing, settings and repair](docs/USER_GUIDE.md#pairing-and-settings).
 
-Use Node.js 24 with npm for the full toolchain. Homey runs app code on Node.js 22 at the provisional Homey firmware minimum of 12.9.0. Linting, formatting and tests also run on Node.js 22.13 or later in the 22.x series.
+## Usage
 
-```sh
-npm ci
-npm run lint
-npm run format:check
-npm test
-npm run validate:homey
-```
+Use the stove device for requested power, operating mode, heating power and target temperature. Check the reported stove state and combustion separately. Use **Set heating slot** and **Clear heating slot** in Flow or Advanced Flow to edit weekly heating times. Schedule activation is a separate action. The [user guide](docs/USER_GUIDE.md#flow-and-advanced-flow-examples) includes examples and MultiAir controls.
 
-The validation command invokes the pinned official Homey CLI in debug mode. Edit Compose sources and commit the root `app.json` regenerated by validation. Run `npm run format` to apply formatting. Automated tests use fixtures, mocked SDK boundaries and loopback HTTP only.
+## Compatibility
 
-Local App Store validation passes. The app uses the official Open Firenet artwork with permission confirmed by the project owner. App ID ownership, project licensing and Store submission remain subject to approval. See the [Store assets and review guide](docs/STORE_ASSETS.md).
+Bridge firmware **5.4.0** is recommended for new installations. Write support covers the exact reviewed releases **5.0.0, 5.1.0, 5.2.0, 5.3.0 and 5.4.0**, subject to mainboard and feature support. The physically validated 5.3.0 PARO installation can stay on its current firmware. See the [compatibility matrix](docs/COMPATIBILITY.md) for read-only behavior, profile restrictions and evidence.
 
-## Project documentation
+## Troubleshooting
 
-- [Architecture and Homey SDK research](docs/ARCHITECTURE.md)
-- [Bridge, mainboard and stove compatibility](docs/COMPATIBILITY.md)
-- [Firmware REST API mapping](docs/API_MAPPING.md)
-- [Home Assistant feature inventory](docs/FEATURE_MATRIX.md)
-- [Development plan](docs/DEVELOPMENT_PLAN.md)
-- [Decisions and open questions](docs/DECISIONS.md)
+Check connectivity from Homey to the bridge first. If the bridge's address changed, use **Repair** on the existing device to preserve its identity and Flows. See [troubleshooting](docs/USER_GUIDE.md#troubleshooting) for access restrictions, unavailable readings and command feedback. Keep the bridge's unauthenticated HTTP off the public Internet.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests, translations and sanitized hardware fixtures. Report issues through the [GitHub issue tracker](https://github.com/openfirenet/open-firenet-homey/issues).
+
+## License and attribution
+
+MIT is the proposed project license and remains subject to owner confirmation. See [license status](docs/RELEASE.md#license-and-attribution). The Open Firenet authors authorized reuse of the official artwork, as confirmed by the project owner. The [artwork notice](assets/NOTICE.txt) and [Store asset guide](docs/STORE_ASSETS.md) record the source and adaptation.

@@ -6,23 +6,7 @@ The owner's reference installation is Homey Self-Hosted Server, RIKA PARO (RIKA 
 
 Athom documents LAN API devices, Apps, Flow, Advanced Flow and Insights on Self-Hosted Server. Its local app platform uses Apps SDK v3 and the existing `platforms: ["local"]`, `runtime: "nodejs"`, `sdk: 3` declaration. The app uses standard SDK driver Pair and Repair sessions, device Flow cards, and native capability history. No additional manifest permission or required hardware feature is needed for this LAN integration. The SDK documents Node.js 22 for Homey app runtimes from Homey 12.9.0. The project keeps its 12.9.0 compatibility floor. Node.js 24 runs the pinned CLI on the development workstation. The owner has verified installation and pairing. The hardware test plan records physical checks for device presentation, Flow and Advanced Flow on the reference server. [Self-Hosted Server features](https://homey.app/en-us/homey-self-hosted-server/) · [Manifest](https://apps.developer.homey.app/the-basics/app/manifest) · [Runtime](https://apps.developer.homey.app/the-basics/app#nodejs) · [Pairing and repair](https://apps.developer.homey.app/the-basics/devices/pairing)
 
-Use Athom's instructions for the host OS. The Linux Docker setup uses host networking and a persistent `/homey/user` volume. A virtual machine needs bridged networking and a dedicated LAN IP. Complete Self-Hosted Server onboarding in the mobile app. Ensure the server environment can reach the bridge IP over HTTP. A Homey Bridge is unnecessary for this LAN app. Use the bridge IP for the first test to avoid depending on host or container mDNS. [Athom Linux installation](https://support.homey.app/hc/en-us/articles/23975096785948-How-to-install-Homey-Self-Hosted-Server-on-Linux)
-
-On a development workstation with Node.js 24, run these commands in the repository. Verify that `homey select current` names the Self-Hosted Server before installing. The pinned CLI uploads the build through the selected Homey's DevKit. `run --remote` uses the server's app runtime and LAN instead of starting the app in a CLI-managed Docker container on the workstation. [Homey CLI](https://apps.developer.homey.app/the-basics/getting-started/homey-cli)
-
-```sh
-git fetch origin
-git switch dev
-git merge --ff-only origin/dev
-npm ci
-npm run validate:homey
-npx --yes --package=homey@4.6.4 -- homey login
-npx --yes --package=homey@4.6.4 -- homey select
-npx --yes --package=homey@4.6.4 -- homey select current
-npx --yes --package=homey@4.6.4 -- homey app install
-```
-
-For a supervised session with streamed logs, use `npx --yes --package=homey@4.6.4 -- homey app run --remote` in place of `app install`. In Homey, pair the stove by its bridge IP, then pair fan positions 1 and 2 separately. Use the [hardware test plan](HARDWARE_TEST_PLAN.md) before testing writes.
+Use the [installation guide](INSTALLATION.md#choose-a-homey) for host networking, target selection, installation and streamed logs. On the reference setup, pair the stove by bridge IP and add the two installed fan positions separately. Tests on other bridge or stove combinations are tracked in the [hardware test plan](HARDWARE_TEST_PLAN.md).
 
 ## Firmware evidence
 

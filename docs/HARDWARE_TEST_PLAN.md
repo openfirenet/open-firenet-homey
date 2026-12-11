@@ -2,7 +2,7 @@
 
 The development build passes local validation and automated simulation. Record the Homey model and firmware, bridge firmware, stove brand/model and mainboard version before testing. Use a trusted LAN. The bridge accepts unauthenticated HTTP, and a matching station MAC provides identity continuity without authenticating the responder.
 
-Start with the owner's Homey Self-Hosted Server, RIKA PARO, bridge 5.3.0, mainboard 2.28 V28 and both installed MultiAir fans. Follow the [Self-Hosted Server setup](REFERENCE_HARDWARE.md#homey-self-hosted-server). Record when core controls and extended controls become available. Exercise each fan independently and verify Auto, manual speed and trim against the stove. Check PARO split-log states, both schedule slots, frost, offset and Eco eligibility. Keep bridge firmware at 5.3.0 for the reference trial.
+Start with the owner's Homey Self-Hosted Server, RIKA PARO, bridge 5.3.0, mainboard 2.28 V28 and both installed MultiAir fans. Follow the [installation guide](INSTALLATION.md). Record when core controls and extended controls become available. Exercise each fan independently and verify Auto, manual speed and trim against the stove. Check PARO split-log states, both schedule slots, frost, offset and Eco eligibility. Keep bridge firmware at 5.3.0 for the reference trial.
 
 ## Owner-reported physical results
 
@@ -32,26 +32,9 @@ The owner reported zero functional failures on the reference installation. The P
 
 The four failed languages were subsequently withdrawn from V1 by the owner. The historical results above describe the build tested in Phase 8. English and French are the current V1 scope. The owner later approved the wording of the French locale catalog in commit `68ed5463341f0db871288ab516116d6ecc7fa25a`. The French Phase 8 device check remains untested. French Compose labels, on-device presentation, connection recovery and sustained polling still need physical verification.
 
-## Install and collect logs on Homey Pro
+## Install and collect logs
 
-Run these commands in the project directory with Node.js 24. The pinned Homey CLI uses the current Homey selection for `install` and `run`. Use the CLI's interactive account and Homey selection when prompted. `run --remote` streams app logs while running on the selected Homey. `install` leaves the app installed for longer tests. Verify your Homey selection before running either command.
-
-```sh
-git fetch origin
-git switch dev
-git merge --ff-only origin/dev
-npm ci
-npm run validate:homey
-npx --yes --package=homey@4.6.4 -- homey login
-npx --yes --package=homey@4.6.4 -- homey select
-npx --yes --package=homey@4.6.4 -- homey app install
-```
-
-For a supervised session with logs, use this command in place of the install command. The Homey CLI removes the development instance after stopping a run. Save the terminal output before stopping. [Homey CLI install and run](https://apps.developer.homey.app/the-basics/getting-started/homey-cli)
-
-```sh
-npx --yes --package=homey@4.6.4 -- homey app run --remote
-```
+Use the [installation guide](INSTALLATION.md) to select the target, install persistently or run a temporary session with streamed logs. Record the commit and target Homey before the trial. Save redacted logs before ending a session.
 
 ## Provisional test matrix
 

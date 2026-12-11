@@ -25,3 +25,7 @@
 | Provisional two-second polling interval                   | Compare slower intervals under real concurrent load. Agree on polling bounds, timeout, backoff and stale thresholds after measurement.                                                        |
 
 See [API mapping](API_MAPPING.md) for upstream revisions and discrepancies, and [architecture](ARCHITECTURE.md) for platform constraints.
+
+## Polling defaults
+
+The coordinator defaults to two seconds between completed reads, configurable from one to 60 seconds. Each request has the REST client's five-second default deadline. Failures double the delay with up to 25% jitter and a 60-second ceiling. A successful read resets the delay. A failed observation immediately invalidates freshness. Observations also expire after the greater of ten seconds or twice the polling interval. These values remain provisional until hardware testing.

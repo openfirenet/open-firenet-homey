@@ -1,5 +1,15 @@
 {
   "widget": {
+    "bridge_unreachable": "Bridge irraggiungibile",
+    "unsupported": "Alcuni comandi non sono disponibili.",
+    "command_failed": "Comando non riuscito.",
+    "increase": "Aumenta la temperatura obiettivo",
+    "decrease": "Riduci la temperatura obiettivo",
+    "requested_power": "Accensione richiesta",
+    "schedule_status": "Programma di riscaldamento",
+    "temperature_draft": "Regolazione obiettivo",
+    "on": "Attivo",
+    "off": "Disattivo",
     "status": "Stato della stufa",
     "control": "Comandi della stufa",
     "diagnostics": "Diagnostica della stufa",
@@ -17,7 +27,6 @@
     "measure_signal_strength": "Segnale Wi-Fi",
     "yes": "Sì",
     "no": "No",
-    "controls": "Comandi della stufa",
     "operating_mode": "Modalità operativa",
     "heating_power": "Potenza termica",
     "request_on": "Richiedi accensione",

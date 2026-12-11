@@ -1,5 +1,15 @@
 {
   "widget": {
+    "bridge_unreachable": "Bridge unreachable",
+    "unsupported": "Some controls are unavailable.",
+    "command_failed": "The command failed.",
+    "increase": "Increase target temperature",
+    "decrease": "Decrease target temperature",
+    "requested_power": "Requested power",
+    "schedule_status": "Heating schedule",
+    "temperature_draft": "Adjusting target",
+    "on": "On",
+    "off": "Off",
     "status": "Stove status",
     "control": "Stove controls",
     "diagnostics": "Stove diagnostics",
@@ -17,7 +27,6 @@
     "measure_signal_strength": "Wi-Fi signal",
     "yes": "Yes",
     "no": "No",
-    "controls": "Stove controls",
     "operating_mode": "Operating mode",
     "heating_power": "Heating power",
     "request_on": "Request on",

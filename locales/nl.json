@@ -1,5 +1,15 @@
 {
   "widget": {
+    "bridge_unreachable": "Bridge onbereikbaar",
+    "unsupported": "Sommige bedieningselementen zijn niet beschikbaar.",
+    "command_failed": "Opdracht mislukt.",
+    "increase": "Doeltemperatuur verhogen",
+    "decrease": "Doeltemperatuur verlagen",
+    "requested_power": "Gevraagde stand",
+    "schedule_status": "Verwarmingsschema",
+    "temperature_draft": "Doel instellen",
+    "on": "Aan",
+    "off": "Uit",
     "status": "Kachelstatus",
     "control": "Kachelbediening",
     "diagnostics": "Kacheldiagnostiek",
@@ -17,7 +27,6 @@
     "measure_signal_strength": "Wifi-signaal",
     "yes": "Ja",
     "no": "Nee",
-    "controls": "Kachelbediening",
     "operating_mode": "Bedrijfsmodus",
     "heating_power": "Verwarmingsvermogen",
     "request_on": "Inschakelen aanvragen",

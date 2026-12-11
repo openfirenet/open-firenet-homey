@@ -1,0 +1,143 @@
+.thermostat {
+  margin: 1px 0 10px;
+}
+.dial {
+  width: min(100%, 222px);
+  aspect-ratio: 1;
+  position: relative;
+  margin-inline: auto;
+}
+@media (max-width: 320px) {
+  .dial {
+    width: min(100%, 204px);
+  }
+}
+.dial-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  overflow: visible;
+  color: var(--ink);
+}
+.dial-svg[aria-disabled='false'] {
+  cursor: grab;
+}
+.dial-svg[data-dragging='true'] {
+  cursor: grabbing;
+}
+.dial-svg text {
+  fill: var(--muted);
+  font:
+    13px system-ui,
+    sans-serif;
+}
+.dial-track,
+.dial-ticks,
+.dial-fill {
+  fill: none;
+  stroke: var(--line);
+}
+.dial-track,
+.dial-fill {
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.dial-ticks {
+  stroke-width: 2;
+  stroke-dasharray: 0.26 6.88;
+}
+.dial-fill {
+  stroke: currentColor;
+}
+[data-combustion='active'] .dial-svg {
+  color: var(--accent);
+}
+#handle {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.dial-center {
+  position: absolute;
+  inset: 22% 13% auto;
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  pointer-events: none;
+}
+#room {
+  font-size: clamp(35px, 15vw, 47px);
+  font-weight: 630;
+  line-height: 1.06;
+  margin: 2px 0 7px;
+}
+#target {
+  font-size: 22px;
+}
+.stepper {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  gap: 6px;
+  align-items: center;
+  max-width: 280px;
+  margin: -9px auto 0;
+  position: relative;
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  padding: 0;
+}
+.icon-button svg {
+  width: 19px;
+  height: 19px;
+}
+.power[aria-pressed='true'] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, var(--paper));
+}
+.heat-state {
+  text-align: center;
+  display: grid;
+}
+.heat-state strong {
+  font-size: 15px;
+}
+.regulation {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.regulation label {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+}
+.regulation select,
+.regulation input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.regulation select {
+  padding-inline: 8px;
+  min-height: 34px;
+}
+.regulation input {
+  min-height: 34px;
+  accent-color: var(--accent);
+}
+.footer {
+  margin-top: 8px;
+}
+#feedback[data-feedback='error'] {
+  color: var(--danger);
+}
+#feedback[data-feedback='pending'] {
+  color: var(--accent);
+}

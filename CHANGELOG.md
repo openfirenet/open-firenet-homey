@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Redesign the three dashboard widgets with an interactive thermostat dial, compact stove status and a fault-led diagnostic overview. Refresh the light and dark previews from the rendered widgets.
+
 - Remove the dedicated Homey weekly schedule editor. Schedule Flow and Advanced Flow actions remain available, and the stove and Open Firenet web interface provide manual whole-week configuration.
 
 - Set or clear native heating slots from Flow and Advanced Flow for individual days, weekdays, weekends or every day.

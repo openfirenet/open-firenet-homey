@@ -1,125 +1,74 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <style>
-      body {
-        color: var(--homey-text-color);
-        background: var(--homey-background-color);
-        margin: 0;
-      }
-      main {
-        max-width: 48rem;
-        margin: auto;
-      }
-      header {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 0.6rem;
-      }
-      h1,
-      p {
-        margin: 0;
-      }
-      h1 {
-        overflow-wrap: anywhere;
-      }
-      #connection {
-        color: var(--homey-text-color-light);
-      }
-      #connection[data-status='live'] {
-        color: var(--homey-text-color-success);
-      }
-      #connection[data-status='stale'],
-      #connection[data-status='disconnected'] {
-        color: var(--homey-text-color-warning);
-      }
-      dl {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.4rem 0.7rem;
-        margin: 0.7rem 0 0;
-      }
-      dl div {
-        border-top: 1px solid var(--homey-color-mono-200);
-        padding-top: 0.38rem;
-      }
-      dt {
-        color: var(--homey-text-color-light);
-      }
-      dd {
-        margin: 0.12rem 0 0;
-        overflow-wrap: anywhere;
-      }
-    </style>
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="diagnostics.css" />
+    <script src="shared.js" defer></script>
   </head>
   <body class="homey-widget">
-    <main>
-      <header>
-        <h1 id="name" class="homey-text-bold"></h1>
-        <p id="connection" class="homey-text-small" role="status"></p>
+    <main data-widget="diagnostics">
+      <header class="header">
+        <div>
+          <h1 id="name"></h1>
+          <p id="connection" class="connection" role="status"></p>
+        </div>
       </header>
-      <dl id="readings"></dl>
+      <p id="fault" class="fault" role="status" hidden></p>
+      <dl class="metrics">
+        <div>
+          <dt data-label="measure_temperature.combustion"></dt>
+          <dd class="number" data-value="measure_temperature.combustion"></dd>
+        </div>
+        <div>
+          <dt data-label="actual_heating_power"></dt>
+          <dd class="number" data-value="actual_heating_power"></dd>
+        </div>
+        <div>
+          <dt data-label="pellet_hours"></dt>
+          <dd class="number" data-value="pellet_hours"></dd>
+        </div>
+        <div>
+          <dt data-label="service_countdown"></dt>
+          <dd class="number" data-value="service_countdown"></dd>
+        </div>
+        <div>
+          <dt data-label="pellets_consumed"></dt>
+          <dd class="number" data-value="pellets_consumed"></dd>
+        </div>
+        <div>
+          <dt data-label="measure_signal_strength"></dt>
+          <dd class="number" data-value="measure_signal_strength"></dd>
+        </div>
+        <div>
+          <dt data-label="bridge_firmware"></dt>
+          <dd class="number" data-value="bridge_firmware"></dd>
+        </div>
+        <div>
+          <dt data-label="stove_firmware"></dt>
+          <dd class="number" data-value="stove_firmware"></dd>
+        </div>
+      </dl>
+      <dl class="links">
+        <div>
+          <dt data-label="measure_temperature.board"></dt>
+          <dd data-value="measure_temperature.board"></dd>
+        </div>
+
+        <div>
+          <dt data-label="bridge_reachable"></dt>
+          <dd class="" data-value="bridge_reachable"></dd>
+        </div>
+        <div>
+          <dt data-label="stove_connected"></dt>
+          <dd class="" data-value="stove_connected"></dd>
+        </div>
+      </dl>
     </main>
     <script>
       function onHomeyReady(Homey) {
-        const id = Homey.getSettings().stove?.id;
-        const name = document.getElementById('name');
-        const status = document.getElementById('connection');
-        const readings = document.getElementById('readings');
-        const t = (key) => Homey.__(`widget.${key}`);
-        let timer;
-        let stopped = false;
-
-        function render(view) {
-          name.textContent = view.name ?? t('diagnostics');
-          status.dataset.status = view.status;
-          status.textContent = t(view.status);
-          readings.replaceChildren(
-            ...(view.rows ?? []).map((row) => {
-              const group = document.createElement('div');
-              const label = document.createElement('dt');
-              label.className = 'homey-text-small';
-              label.textContent = row.label;
-              const value = document.createElement('dd');
-              value.className = 'homey-text-medium';
-              value.textContent = row.display ?? t('unknown_value');
-              group.append(label, value);
-              return group;
-            }),
-          );
-        }
-
-        async function read() {
-          try {
-            const view = id
-              ? await Homey.api('GET', '/?id=' + encodeURIComponent(id), {})
-              : { status: 'choose_stove' };
-            if (!stopped) render(view);
-          } catch {
-            if (!stopped) render({ status: 'unavailable' });
-          }
-        }
-
-        async function refresh() {
-          if (stopped) return;
-          if (!document.hidden) await read();
-          if (!stopped && id) timer = setTimeout(refresh, 2500);
-        }
-
-        window.addEventListener(
-          'pagehide',
-          () => {
-            stopped = true;
-            clearTimeout(timer);
-          },
-          { once: true },
-        );
-        render({ status: 'loading' });
-        Homey.ready();
-        refresh();
+        globalThis.mountStoveWidget(Homey).start();
       }
     </script>
   </body>

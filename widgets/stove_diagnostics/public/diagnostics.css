@@ -1,0 +1,31 @@
+.metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.metrics > div {
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+}
+.metrics dd {
+  font-size: 16px;
+}
+.metrics > div:nth-child(-n + 2) dd {
+  font-size: 24px;
+}
+.fault {
+  font-size: 12px;
+  margin-top: 5px;
+  color: var(--danger);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin-top: 10px;
+}
+.links div {
+  display: flex;
+  gap: 4px;
+}
+.links dd {
+  font-size: 12px;
+}

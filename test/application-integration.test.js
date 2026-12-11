@@ -378,7 +378,10 @@ async function exerciseBridge(t, fixture) {
   });
   await setImmediate();
   assert.equal(stove.getAvailable(), false);
-  assert.equal((await widget.read({ homey, query: { id } })).status, 'stale');
+  assert.equal(
+    (await widget.read({ homey, query: { id } })).status,
+    'bridge_unreachable',
+  );
   assert.equal(independent.getAvailable(), true);
   first.offline(false);
   first.state.device.connected = false;

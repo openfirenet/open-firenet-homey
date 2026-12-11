@@ -1,5 +1,15 @@
 {
   "widget": {
+    "bridge_unreachable": "Passerelle inaccessible",
+    "unsupported": "Certaines commandes sont indisponibles.",
+    "command_failed": "La commande a échoué.",
+    "increase": "Augmenter la température cible",
+    "decrease": "Baisser la température cible",
+    "requested_power": "Marche demandée",
+    "schedule_status": "Programme de chauffage",
+    "temperature_draft": "Réglage de la cible",
+    "on": "Marche",
+    "off": "Arrêt",
     "status": "État du poêle",
     "control": "Commandes du poêle",
     "diagnostics": "Diagnostic du poêle",
@@ -17,7 +27,6 @@
     "measure_signal_strength": "Signal Wi-Fi",
     "yes": "Oui",
     "no": "Non",
-    "controls": "Commandes du poêle",
     "operating_mode": "Mode de fonctionnement",
     "heating_power": "Puissance de chauffe",
     "request_on": "Demander la marche",

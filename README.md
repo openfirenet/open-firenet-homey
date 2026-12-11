@@ -42,4 +42,5 @@ App Store validation is pending approved images and support metadata.
 - [Firmware REST API mapping](docs/API_MAPPING.md)
 - [Home Assistant feature inventory](docs/FEATURE_MATRIX.md)
 - [Development plan](docs/DEVELOPMENT_PLAN.md)
+- [Dashboard widget guide and rendered previews](docs/WIDGETS.md)
 - [Decisions and open questions](docs/DECISIONS.md)

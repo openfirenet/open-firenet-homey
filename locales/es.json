@@ -1,5 +1,15 @@
 {
   "widget": {
+    "bridge_unreachable": "Puente inaccesible",
+    "unsupported": "Algunos controles no están disponibles.",
+    "command_failed": "Falló el comando.",
+    "increase": "Subir la temperatura objetivo",
+    "decrease": "Bajar la temperatura objetivo",
+    "requested_power": "Encendido solicitado",
+    "schedule_status": "Horario de calefacción",
+    "temperature_draft": "Ajustando objetivo",
+    "on": "Activado",
+    "off": "Desactivado",
     "status": "Estado de la estufa",
     "control": "Controles de la estufa",
     "diagnostics": "Diagnóstico de la estufa",
@@ -17,7 +27,6 @@
     "measure_signal_strength": "Señal Wi-Fi",
     "yes": "Sí",
     "no": "No",
-    "controls": "Controles de la estufa",
     "operating_mode": "Modo de funcionamiento",
     "heating_power": "Potencia térmica",
     "request_on": "Solicitar encendido",

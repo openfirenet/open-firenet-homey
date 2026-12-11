@@ -65,6 +65,30 @@ test('widget commands select a paired stove and reject invalid or unrelated keys
   assert.deepEqual(sendCommand.mock.calls[0].arguments[0], { on: false });
 });
 
+test('widget observations distinguish bridge failure, disconnected stove and an unsupported control', (t) => {
+  const { homey, observation } = setup(t);
+  observation.bridgeReachable = false;
+  observation.fresh = false;
+  assert.equal(readWidget(homey, mac, 'control').status, 'bridge_unreachable');
+  observation.bridgeReachable = true;
+  observation.fresh = true;
+  observation.stoveConnected = false;
+  assert.equal(readWidget(homey, mac, 'control').status, 'disconnected');
+  observation.stoveConnected = true;
+  observation.state.bridge.firmwareVersion = '5.5.0';
+  observation.state.telemetry.roomTemperatureC = null;
+  const view = readWidget(homey, mac, 'control');
+  assert.equal(view.status, 'live');
+  assert.equal(view.controls.target_temperature, null);
+  assert.deepEqual(view.rows[0], {
+    id: 'measure_temperature',
+    label: 'widget.measure_temperature',
+    display: null,
+    value: null,
+  });
+  assert.equal(view.rows[1].value, 21);
+});
+
 test('widget views contain valid browser script and both PNG previews', () => {
   for (const id of ['status', 'control', 'diagnostics']) {
     const directory = join(
@@ -73,8 +97,24 @@ test('widget views contain valid browser script and both PNG previews', () => {
       `stove_${id}`,
     );
     const html = readFileSync(join(directory, 'public', 'index.html'), 'utf8');
-    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-    assert.doesNotThrow(() => new Script(script));
+    for (const [, script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+      assert.doesNotThrow(() => new Script(script));
+    }
+    for (const [, source] of html.matchAll(/<script src="([^"]+)"/g)) {
+      assert.doesNotThrow(
+        () =>
+          new Script(readFileSync(join(directory, 'public', source), 'utf8')),
+      );
+    }
+    for (const asset of ['shared.js', 'shared.css']) {
+      assert.equal(
+        readFileSync(join(directory, 'public', asset), 'utf8'),
+        readFileSync(
+          join(directory, '..', 'stove_status', 'public', asset),
+          'utf8',
+        ),
+      );
+    }
     for (const theme of ['light', 'dark']) {
       const png = readFileSync(join(directory, `preview-${theme}.png`));
       assert.equal(png.subarray(1, 4).toString(), 'PNG');

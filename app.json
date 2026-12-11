@@ -2533,7 +2533,7 @@
         "es": "Controles de la estufa",
         "nl": "Kachelbediening"
       },
-      "height": 362,
+      "height": 452,
       "settings": [
         {
           "id": "stove",
@@ -2569,7 +2569,7 @@
         "es": "Diagnóstico de la estufa",
         "nl": "Kacheldiagnostiek"
       },
-      "height": 420,
+      "height": 404,
       "settings": [
         {
           "id": "stove",
@@ -2601,7 +2601,7 @@
         "es": "Estado de la estufa",
         "nl": "Kachelstatus"
       },
-      "height": 267,
+      "height": 222,
       "settings": [
         {
           "id": "stove",

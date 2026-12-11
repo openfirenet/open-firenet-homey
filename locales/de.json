@@ -1,5 +1,15 @@
 {
   "widget": {
+    "bridge_unreachable": "Bridge nicht erreichbar",
+    "unsupported": "Einige Bedienelemente sind nicht verfügbar.",
+    "command_failed": "Befehl fehlgeschlagen.",
+    "increase": "Solltemperatur erhöhen",
+    "decrease": "Solltemperatur senken",
+    "requested_power": "Schaltanforderung",
+    "schedule_status": "Heizplan",
+    "temperature_draft": "Sollwert einstellen",
+    "on": "Ein",
+    "off": "Aus",
     "status": "Ofenstatus",
     "control": "Ofensteuerung",
     "diagnostics": "Ofendiagnose",
@@ -17,7 +27,6 @@
     "measure_signal_strength": "WLAN-Signal",
     "yes": "Ja",
     "no": "Nein",
-    "controls": "Ofensteuerung",
     "operating_mode": "Betriebsmodus",
     "heating_power": "Heizleistung",
     "request_on": "Einschalten anfordern",

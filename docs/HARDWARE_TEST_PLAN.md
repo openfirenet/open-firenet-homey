@@ -55,13 +55,13 @@ npx --yes --package=homey@4.6.4 -- homey app run --remote
 
 ## Provisional test matrix
 
-| Component                                     | Test coverage to establish                                                                                                                               |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Homey Pro running Homey 12.9.0 or later       | Start with the available Homey Pro. Verify native device tiles and capability UI on each model before claiming support. Homey Cloud is outside scope.    |
-| Open Firenet 5.3.0 and 5.4.0                  | Source-reviewed write versions. Other bridge versions are read-only when they provide a compatible payload and identity. The final minimum is undecided. |
-| Numeric link, stove mainboard 2.25            | Core controls, numeric setback rules, frost, thermostat power and one schedule slot per day.                                                             |
-| Text link, stove mainboard 2.26/2.27 and 2.28 | Verify core controls. For V28, confirm extended writes after synchronization.                                                                            |
-| Text link 2.29 V3                             | Verify core and extended controls, two schedule slots, MultiAir on eligible installations and the DOMO BACK baking target.                               |
+| Component                                     | Test coverage to establish                                                                                                                                                                         |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Homey Pro running Homey 12.9.0 or later       | Start with the available Homey Pro. Verify native device tiles and capability UI on each model before claiming support. Homey Cloud is outside scope.                                              |
+| Open Firenet 5.0.0 through 5.4.0              | Five exact source-reviewed versions. 5.3.0 is physically validated on the reference PARO. Test the [additional bridge and stove combinations](COMPATIBILITY.md#verify-an-installation) separately. |
+| Numeric link, stove mainboard 2.25            | Core controls, numeric setback rules, frost, thermostat power and one schedule slot per day.                                                                                                       |
+| Text link, stove mainboard 2.26/2.27 and 2.28 | Verify core controls. For V28, confirm extended writes after synchronization.                                                                                                                      |
+| Text link 2.29 V3                             | Verify core and extended controls, two schedule slots, MultiAir on eligible installations and the DOMO BACK baking target.                                                                         |
 
 ## Checklist
 

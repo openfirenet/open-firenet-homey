@@ -1,6 +1,6 @@
 # REST API mapping
 
-Reviewed on 2026-12-10. Firmware default branch at [`b85993c33e53a8896e521c60b58d7a978f1681ab`](https://github.com/openfirenet/open-firenet/tree/b85993c33e53a8896e521c60b58d7a978f1681ab) reports bridge version **5.4.0**. Home Assistant reference at [`7d7922b60fd8028c65a2409e79926667625c02e3`](https://github.com/openfirenet/open-firenet-ha/tree/7d7922b60fd8028c65a2409e79926667625c02e3). Bridge and stove mainboard versions are distinct.
+Updated on 2026-12-11. The latest released firmware at [`b85993c33e53a8896e521c60b58d7a978f1681ab`](https://github.com/openfirenet/open-firenet/tree/b85993c33e53a8896e521c60b58d7a978f1681ab) reports bridge version **5.4.0**. Home Assistant reference at [`7d7922b60fd8028c65a2409e79926667625c02e3`](https://github.com/openfirenet/open-firenet-ha/tree/7d7922b60fd8028c65a2409e79926667625c02e3). Bridge and stove mainboard versions are distinct. See the [compatibility audit](COMPATIBILITY.md) for historical source pins, feature gates and release recommendations.
 
 ## Endpoints
 

@@ -6,7 +6,7 @@ The development build supports multiple bridges, a thermostat device for each st
 
 ## Set up a stove
 
-1. Install the development build on Homey 12.9.0 or later. Use an Open Firenet 5.3.0 or 5.4.0 bridge on the same trusted LAN. See the [Self-Hosted Server setup and PARO matrix](docs/REFERENCE_HARDWARE.md) or the [Homey Pro test plan](docs/HARDWARE_TEST_PLAN.md). The owner reports 97 successful physical checks on the reference setup, including schedule Flows, MultiAir and Insights. The [hardware record](docs/HARDWARE_TEST_PLAN.md#owner-reported-physical-results) also lists four historical translation failures and the pending French check.
+1. Install the development build on Homey 12.9.0 or later. Use a bridge on the same trusted LAN. Open Firenet 5.4.0 is recommended. Writes support the [five reviewed releases from 5.0.0 through 5.4.0](docs/COMPATIBILITY.md), depending on the mainboard and feature. See the [Self-Hosted Server setup and PARO matrix](docs/REFERENCE_HARDWARE.md) or the [Homey Pro test plan](docs/HARDWARE_TEST_PLAN.md). The owner reports 97 successful physical checks on the reference setup, including schedule Flows, MultiAir and Insights. The [hardware record](docs/HARDWARE_TEST_PLAN.md#owner-reported-physical-results) also lists four historical translation failures and the pending French check.
 2. In Homey, add **Open Firenet stove** and enter the bridge IP address or a hostname Homey can resolve. A DHCP reservation helps keep the address stable. Homey verifies the bridge product and station MAC; the MAC identifies the installation across address changes.
 3. Open the stove's settings to change the polling interval from its provisional 2,000 ms default. The supported range is 1,000–60,000 ms. To update the address, open **Repair** and enter the new address for the same bridge.
 4. To add a fan, select **MultiAir fan** and choose only the fan positions installed on your stove. For installations outside the known model list, explicitly enable the MultiAir override on the stove first. Use the fan speed picker for **Auto** or levels **1–5**, and adjust convection trim separately from power.
@@ -38,6 +38,7 @@ App Store validation is pending approved images and support metadata.
 ## Project documentation
 
 - [Architecture and Homey SDK research](docs/ARCHITECTURE.md)
+- [Bridge, mainboard and stove compatibility](docs/COMPATIBILITY.md)
 - [Firmware REST API mapping](docs/API_MAPPING.md)
 - [Home Assistant feature inventory](docs/FEATURE_MATRIX.md)
 - [Development plan](docs/DEVELOPMENT_PLAN.md)

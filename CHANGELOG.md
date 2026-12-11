@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Enable profile-gated controls and schedule changes on bridge firmware 5.0.0, 5.1.0 and 5.2.0 after reviewing the released REST handlers. Keep unknown releases read-only when their state is compatible.
+
 - Limit V1 to English and French. Homey falls back to English for other languages.
 
 - Remove custom dashboard widgets from V1. Native device tiles, Flow, Advanced Flow and Insights remain available.

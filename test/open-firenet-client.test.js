@@ -1,0 +1,422 @@
+const assert = require('node:assert/strict');
+const { Buffer } = require('node:buffer');
+const { test } = require('node:test');
+const {
+  OpenFirenetClient,
+  OpenFirenetError,
+} = require('../lib/open-firenet-client');
+const state = require('./fixtures/state-5.4.0.json');
+const controls = require('./fixtures/controls.json');
+const schedule = require('./fixtures/schedule.json');
+
+const ENDPOINT = 'bridge.example';
+const VERSION = {
+  app: 'Open Firenet',
+  version: '5.4.0',
+  build_date: 'Dec 10 2026',
+  build_time: '10:30:00',
+  target: 'ESP32-S3',
+};
+
+for (const [method, path, payload] of [
+  ['fetchState', '/api/state', state],
+  ['fetchControls', '/api/controls', controls],
+  ['fetchSchedule', '/api/schedule', schedule],
+  ['fetchVersion', '/api/version', VERSION],
+]) {
+  test(`${method} reads the verified path and returns its wire payload`, async (t) => {
+    const fetch = t.mock.method(globalThis, 'fetch', async () =>
+      globalThis.Response.json(payload),
+    );
+
+    assert.deepEqual(await new OpenFirenetClient(ENDPOINT)[method](), payload);
+    assert.equal(fetch.mock.callCount(), 1);
+    const [url, options] = fetch.mock.calls[0].arguments;
+    assert.equal(url, `http://${ENDPOINT}${path}`);
+    assert.equal(options.method, 'GET');
+    assert.equal(options.redirect, 'manual');
+  });
+}
+
+test('uses only the configured HTTP authority for hostnames, IPv4 and IPv6', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () =>
+    globalThis.Response.json(VERSION),
+  );
+  const endpoints = [
+    ['open-firenet', 'http://open-firenet'],
+    ['http://OPEN-FIRENET.local/', 'http://open-firenet.local'],
+    ['http://192.0.2.21:8080', 'http://192.0.2.21:8080'],
+    ['[2001:db8::1]:8080', 'http://[2001:db8::1]:8080'],
+    ['2001:db8::1', 'http://[2001:db8::1]'],
+  ];
+
+  for (const [endpoint] of endpoints)
+    await new OpenFirenetClient(endpoint).fetchVersion();
+  assert.deepEqual(
+    fetch.mock.calls.map(({ arguments: [url] }) => url),
+    endpoints.map(([, origin]) => `${origin}/api/version`),
+  );
+});
+
+test('rejects malformed, ambiguous or decorated addresses before calling fetch', (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', () =>
+    assert.fail('Invalid endpoint made a request.'),
+  );
+  for (const endpoint of [
+    null,
+    '',
+    ' bridge.example',
+    'bridge.example\n',
+    'https://bridge.example',
+    'http:/bridge.example',
+    'http://user:password@bridge.example',
+    'http://@bridge.example',
+    'bridge.example/api/state',
+    'bridge.example?query',
+    'bridge.example?',
+    'bridge.example#fragment',
+    'bridge.example#',
+    'bridge.example\\other',
+    'bridge..example',
+    '-bridge.example',
+    'bridge-.example',
+    'bridge.example.',
+    '288.0.0.1',
+    '127.1',
+    '0x7f000001',
+    '192.000.2.21',
+    'bridge.example:0',
+    'bridge.example:65536',
+    '[fe80::1%25eth0]',
+    '[broken]',
+    '[192.0.2.21]',
+  ]) {
+    assert.throws(() => new OpenFirenetClient(endpoint), {
+      name: 'OpenFirenetError',
+      code: 'invalid_endpoint',
+    });
+  }
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test('rejects invalid timeout configuration', () => {
+  for (const timeoutMs of [
+    0,
+    -1,
+    0.5,
+    '5000',
+    Number.NaN,
+    Number.POSITIVE_INFINITY,
+    2_147_483_648,
+  ]) {
+    assert.throws(
+      () => new OpenFirenetClient(ENDPOINT, { timeoutMs }),
+      RangeError,
+    );
+  }
+});
+
+test('classifies transport failure without exposing the address or retrying', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => {
+    throw new TypeError('fetch failed', {
+      cause: new Error(`Connection refused by ${ENDPOINT}`),
+    });
+  });
+
+  await assert.rejects(
+    new OpenFirenetClient(ENDPOINT).fetchState(),
+    (error) => {
+      assert.ok(error instanceof OpenFirenetError);
+      assert.equal(error.code, 'network_failure');
+      assert.equal(error.status, null);
+      assert.ok(!error.message.includes(ENDPOINT));
+      assert.equal(error.cause, undefined);
+      return true;
+    },
+  );
+  assert.equal(fetch.mock.callCount(), 1);
+});
+
+test('propagates unexpected programming errors', async (t) => {
+  const unexpected = new TypeError('Invalid test wiring');
+  t.mock.method(globalThis, 'fetch', async () => {
+    throw unexpected;
+  });
+
+  await assert.rejects(
+    new OpenFirenetClient(ENDPOINT).fetchState(),
+    (error) => error === unexpected,
+  );
+});
+
+function waitForAbort(signal) {
+  return new Promise((_, reject) => {
+    signal.addEventListener('abort', () => reject(signal.reason), {
+      once: true,
+    });
+  });
+}
+
+test('enforces the default 5000 ms deadline without retrying', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const fetch = t.mock.method(globalThis, 'fetch', (_, { signal }) =>
+    waitForAbort(signal),
+  );
+
+  const request = new OpenFirenetClient(ENDPOINT).fetchState();
+  const rejected = assert.rejects(request, { code: 'timeout', status: null });
+  const { signal } = fetch.mock.calls[0].arguments[1];
+  t.mock.timers.tick(4999);
+  assert.equal(signal.aborted, false);
+  t.mock.timers.tick(1);
+  await rejected;
+  assert.equal(fetch.mock.callCount(), 1);
+});
+
+test('applies the configured timeout through JSON body reading', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const readBody = t.mock.fn();
+  t.mock.method(globalThis, 'fetch', async (_, { signal }) => ({
+    status: 200,
+    json() {
+      readBody();
+      return waitForAbort(signal);
+    },
+  }));
+
+  const request = new OpenFirenetClient(ENDPOINT, {
+    timeoutMs: 35,
+  }).fetchState();
+  const rejected = assert.rejects(request, { code: 'timeout', status: 200 });
+  await Promise.resolve();
+  assert.equal(readBody.mock.callCount(), 1);
+  t.mock.timers.tick(35);
+  await rejected;
+});
+
+test('caller cancellation wins over a later timeout', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const caller = new globalThis.AbortController();
+  const fetch = t.mock.method(globalThis, 'fetch', (_, { signal }) =>
+    waitForAbort(signal),
+  );
+
+  const request = new OpenFirenetClient(ENDPOINT, { timeoutMs: 20 }).fetchState(
+    { signal: caller.signal },
+  );
+  const rejected = assert.rejects(request, { code: 'cancelled' });
+  caller.abort(new Error('Caller cancelled the request'));
+  t.mock.timers.tick(20);
+  await rejected;
+  assert.equal(fetch.mock.callCount(), 1);
+});
+
+test('a pre-aborted caller does not make a request', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', () =>
+    assert.fail('Cancelled request reached fetch.'),
+  );
+  const signal = globalThis.AbortSignal.abort('Stopped');
+
+  await assert.rejects(
+    new OpenFirenetClient(ENDPOINT).fetchVersion({ signal }),
+    { code: 'cancelled' },
+  );
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+for (const [refused, code] of [
+  ['host', 'hostname_refused'],
+  ['origin', 'origin_refused'],
+]) {
+  test(`preserves the verified ${refused} refusal without trusting response addresses`, async (t) => {
+    const body = {
+      ok: false,
+      refused,
+      host: 'untrusted.example',
+      ip: '192.0.2.222',
+    };
+    const fetch = t.mock.method(globalThis, 'fetch', async () =>
+      globalThis.Response.json(body, { status: 403 }),
+    );
+
+    await assert.rejects(
+      new OpenFirenetClient(ENDPOINT).fetchState(),
+      (error) => {
+        assert.equal(error.code, code);
+        assert.equal(error.status, 403);
+        assert.equal(error.protocolError, refused);
+        assert.doesNotMatch(error.message, /untrusted\.example|192\.0\.2\.222/);
+        return true;
+      },
+    );
+    assert.equal(fetch.mock.callCount(), 1);
+  });
+}
+
+test('preserves stove_not_ready and parses Retry-After without retrying', async (t) => {
+  t.mock.timers.enable({
+    apis: ['Date'],
+    now: new Date('2026-12-10T10:00:00Z'),
+  });
+  const cases = [
+    ['5', 5000],
+    ['0', 0],
+    ['Thu, 10 Dec 2026 10:00:07 GMT', 7000],
+    ['Thu, 10 Dec 2026 09:59:59 GMT', 0],
+    [null, null],
+    ['-4', null],
+    ['0.5', null],
+    ['later', null],
+  ];
+  const fetch = t.mock.method(globalThis, 'fetch', () =>
+    assert.fail('Unexpected extra fetch call.'),
+  );
+  for (const [retryAfter, expected] of cases) {
+    const headers = retryAfter === null ? {} : { 'Retry-After': retryAfter };
+    fetch.mock.mockImplementationOnce(async () =>
+      globalThis.Response.json(
+        { ok: false, error: 'stove_not_ready' },
+        { status: 503, headers },
+      ),
+    );
+    await assert.rejects(new OpenFirenetClient(ENDPOINT).fetchControls(), {
+      code: 'stove_not_ready',
+      status: 503,
+      protocolError: 'stove_not_ready',
+      retryAfterMs: expected,
+    });
+  }
+  assert.equal(fetch.mock.callCount(), cases.length);
+});
+
+test('rejects redirects and does not call the Location URL', async (t) => {
+  const fetch = t.mock.method(
+    globalThis,
+    'fetch',
+    async () =>
+      new globalThis.Response(null, {
+        status: 302,
+        headers: { Location: 'http://untrusted.example/api/state' },
+      }),
+  );
+
+  await assert.rejects(new OpenFirenetClient(ENDPOINT).fetchState(), {
+    code: 'unexpected_http_status',
+    status: 302,
+  });
+  assert.equal(fetch.mock.callCount(), 1);
+  assert.equal(fetch.mock.calls[0].arguments[1].redirect, 'manual');
+});
+
+test('unexpected statuses retain their status even when the error body is not JSON', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', () =>
+    assert.fail('Unexpected extra fetch call.'),
+  );
+  for (const status of [403, 404, 500, 503]) {
+    fetch.mock.mockImplementationOnce(
+      async () =>
+        new globalThis.Response('<html>Server error</html>', { status }),
+    );
+    await assert.rejects(new OpenFirenetClient(ENDPOINT).fetchState(), {
+      code: 'unexpected_http_status',
+      status,
+      protocolError: null,
+    });
+  }
+  assert.equal(fetch.mock.callCount(), 4);
+});
+
+test('distinguishes malformed JSON from a structurally invalid JSON response', async (t) => {
+  const fetch = t.mock.method(
+    globalThis,
+    'fetch',
+    async () => new globalThis.Response('{ broken'),
+  );
+  const client = new OpenFirenetClient(ENDPOINT);
+  await assert.rejects(client.fetchState(), {
+    code: 'invalid_json',
+    status: 200,
+  });
+
+  for (const [method, payload] of [
+    ['fetchState', []],
+    ['fetchState', { device: {}, stove: [], sensors: {}, controls: {} }],
+    [
+      'fetchControls',
+      { on: false, power_percent: '70', mode: 'auto', target_temperature: 20 },
+    ],
+    ['fetchSchedule', { ok: true, slots: {} }],
+    ['fetchVersion', { app: 'Open Firenet', version: '' }],
+  ]) {
+    fetch.mock.mockImplementationOnce(async () =>
+      globalThis.Response.json(payload),
+    );
+    await assert.rejects(client[method](), {
+      code: 'invalid_response',
+      status: 200,
+    });
+  }
+});
+
+test('rejects an explicitly unrelated responder without enforcing a minimum firmware version', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', () =>
+    assert.fail('Unexpected extra fetch call.'),
+  );
+  const client = new OpenFirenetClient(ENDPOINT);
+  fetch.mock.mockImplementationOnce(async () =>
+    globalThis.Response.json({ ...VERSION, app: 'Another device' }),
+  );
+  await assert.rejects(client.fetchVersion(), {
+    code: 'incompatible_api',
+    status: 200,
+  });
+
+  const olderVersion = { ...VERSION, app: 'Open-Firenet', version: '3.2.0' };
+  fetch.mock.mockImplementationOnce(async () =>
+    globalThis.Response.json(olderVersion),
+  );
+  assert.deepEqual(await client.fetchVersion(), olderVersion);
+});
+
+test('decodes a legacy invalid UTF-8 byte inside an otherwise valid state response', async (t) => {
+  const payload = { ...state, status: { ssid: 'placeholder' } };
+  const [before, after] = JSON.stringify(payload).split('placeholder');
+  const body = Buffer.concat([
+    Buffer.from(before),
+    Buffer.from([0xff]),
+    Buffer.from(after),
+  ]);
+  t.mock.method(globalThis, 'fetch', async () => new globalThis.Response(body));
+
+  const raw = await new OpenFirenetClient(ENDPOINT).fetchState();
+  assert.equal(raw.device.version, '5.4.0');
+  assert.equal(raw.status.ssid, '\uFFFD');
+});
+
+test('accepts the verified legacy controls keys and numeric-link schedule metadata', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', () =>
+    assert.fail('Unexpected extra fetch call.'),
+  );
+  const client = new OpenFirenetClient(ENDPOINT);
+  const legacyControls = {
+    onOff: 0,
+    operatingMode: 1,
+    tempRoomTarget: 210,
+    heatingPower: 65,
+  };
+  fetch.mock.mockImplementationOnce(async () =>
+    globalThis.Response.json(legacyControls),
+  );
+  assert.deepEqual(await client.fetchControls(), legacyControls);
+
+  const numericSchedule = {
+    ...schedule,
+    slots_per_day: 1,
+    slots: { heatTimeMon1: 7000900, heatTimeMon2: 0 },
+    day_ranges: { Mon: { start: 420, end: 540 } },
+  };
+  fetch.mock.mockImplementationOnce(async () =>
+    globalThis.Response.json(numericSchedule),
+  );
+  assert.deepEqual(await client.fetchSchedule(), numericSchedule);
+});

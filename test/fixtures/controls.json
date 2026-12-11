@@ -1,0 +1,21 @@
+{
+  "on": false,
+  "mode": "comfort",
+  "mode_code": 2,
+  "target_temperature": 21,
+  "power_percent": 70,
+  "onOff": 0,
+  "operatingMode": 2,
+  "tempRoomTarget": 210,
+  "heatingPower": 70,
+  "heatingTimesActive": 1,
+  "heating_times_active": true,
+  "setBackTemp": 160,
+  "setback_temperature": 16,
+  "frostProtectionActive": 1,
+  "frost_protection_active": true,
+  "frostProtectionTemp": 80,
+  "frost_protection_temperature": 8,
+  "thermostat_power_level": 3,
+  "roomSensorPower": 3
+}

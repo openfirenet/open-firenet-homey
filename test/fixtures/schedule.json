@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "active": true,
+  "heatingTimesActive": 1,
+  "setback_temperature": 16,
+  "setBackTemp": 160,
+  "slots_per_day": 2,
+  "slots": {
+    "heatTimeMon1": 7001230,
+    "heatTimeMon2": 14302101,
+    "heatTimeTue1": 6002330,
+    "heatTimeTue2": 0,
+    "heatTimeWed1": 0,
+    "heatTimeWed2": 0,
+    "heatTimeThu1": 0,
+    "heatTimeThu2": 0,
+    "heatTimeFri1": 0,
+    "heatTimeFri2": 0,
+    "heatTimeSat1": 0,
+    "heatTimeSat2": 0,
+    "heatTimeSun1": 0,
+    "heatTimeSun2": 0
+  }
+}

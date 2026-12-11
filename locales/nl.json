@@ -61,6 +61,10 @@
     "Sun": "Zondag"
   },
   "errors": {
+    "schedule_slot": "Deze periode is niet beschikbaar voor deze kachel.",
+    "schedule_time": "Voer tijden in als HH:mm met het begin vóór het einde. Gebruik 24:00 alleen als eindtijd.",
+    "schedule_overlap": "De verwarmingsperiodes overlappen.",
+    "schedule_partial": "De bridge heeft slechts enkele aangevraagde periodes gemeld.",
     "schedule_changed": "Het schema is gewijzigd sinds het openen. Laad het opnieuw voordat je wijzigingen toepast.",
     "invalid_command": "Ongeldige kachelinstelling.",
     "unsupported_command": "Deze instelling is niet beschikbaar voor deze kachel.",

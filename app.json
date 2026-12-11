@@ -1452,6 +1452,192 @@
       },
       {
         "title": {
+          "en": "Clear heating slot",
+          "fr": "Effacer une plage de chauffage",
+          "de": "Heizzeit löschen",
+          "it": "Cancella fascia di riscaldamento",
+          "es": "Borrar franja de calefacción",
+          "nl": "Verwarmingsperiode wissen"
+        },
+        "titleFormatted": {
+          "en": "Clear [[slot]] on [[day]]",
+          "fr": "Effacer [[slot]] pour [[day]]",
+          "de": "[[slot]] für [[day]] löschen",
+          "it": "Cancella [[slot]] per [[day]]",
+          "es": "Borrar [[slot]] para [[day]]",
+          "nl": "[[slot]] op [[day]] wissen"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "day",
+            "type": "dropdown",
+            "title": {
+              "en": "Day or group",
+              "fr": "Jour ou groupe",
+              "de": "Tag oder Gruppe",
+              "it": "Giorno o gruppo",
+              "es": "Día o grupo",
+              "nl": "Dag of groep"
+            },
+            "values": [
+              {
+                "id": "Mon",
+                "label": {
+                  "en": "Monday",
+                  "fr": "Lundi",
+                  "de": "Montag",
+                  "it": "Lunedì",
+                  "es": "Lunes",
+                  "nl": "Maandag"
+                }
+              },
+              {
+                "id": "Tue",
+                "label": {
+                  "en": "Tuesday",
+                  "fr": "Mardi",
+                  "de": "Dienstag",
+                  "it": "Martedì",
+                  "es": "Martes",
+                  "nl": "Dinsdag"
+                }
+              },
+              {
+                "id": "Wed",
+                "label": {
+                  "en": "Wednesday",
+                  "fr": "Mercredi",
+                  "de": "Mittwoch",
+                  "it": "Mercoledì",
+                  "es": "Miércoles",
+                  "nl": "Woensdag"
+                }
+              },
+              {
+                "id": "Thu",
+                "label": {
+                  "en": "Thursday",
+                  "fr": "Jeudi",
+                  "de": "Donnerstag",
+                  "it": "Giovedì",
+                  "es": "Jueves",
+                  "nl": "Donderdag"
+                }
+              },
+              {
+                "id": "Fri",
+                "label": {
+                  "en": "Friday",
+                  "fr": "Vendredi",
+                  "de": "Freitag",
+                  "it": "Venerdì",
+                  "es": "Viernes",
+                  "nl": "Vrijdag"
+                }
+              },
+              {
+                "id": "Sat",
+                "label": {
+                  "en": "Saturday",
+                  "fr": "Samedi",
+                  "de": "Samstag",
+                  "it": "Sabato",
+                  "es": "Sábado",
+                  "nl": "Zaterdag"
+                }
+              },
+              {
+                "id": "Sun",
+                "label": {
+                  "en": "Sunday",
+                  "fr": "Dimanche",
+                  "de": "Sonntag",
+                  "it": "Domenica",
+                  "es": "Domingo",
+                  "nl": "Zondag"
+                }
+              },
+              {
+                "id": "weekdays",
+                "label": {
+                  "en": "Weekdays",
+                  "fr": "Jours ouvrés",
+                  "de": "Werktage (Mo–Fr)",
+                  "it": "Giorni feriali (lun–ven)",
+                  "es": "Entre semana",
+                  "nl": "Weekdagen"
+                }
+              },
+              {
+                "id": "weekend",
+                "label": {
+                  "en": "Weekend",
+                  "fr": "Week-end",
+                  "de": "Wochenende",
+                  "it": "Fine settimana",
+                  "es": "Fin de semana",
+                  "nl": "Weekend"
+                }
+              },
+              {
+                "id": "every_day",
+                "label": {
+                  "en": "Every day",
+                  "fr": "Tous les jours",
+                  "de": "Jeden Tag",
+                  "it": "Tutti i giorni",
+                  "es": "Todos los días",
+                  "nl": "Elke dag"
+                }
+              }
+            ]
+          },
+          {
+            "name": "slot",
+            "type": "dropdown",
+            "title": {
+              "en": "Heating slot",
+              "fr": "Plage de chauffage",
+              "de": "Heizzeit",
+              "it": "Fascia di riscaldamento",
+              "es": "Franja de calefacción",
+              "nl": "Verwarmingsperiode"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Slot 1",
+                  "fr": "Plage 1",
+                  "de": "Heizzeit 1",
+                  "it": "Fascia 1",
+                  "es": "Franja 1",
+                  "nl": "Periode 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Slot 2",
+                  "fr": "Plage 2",
+                  "de": "Heizzeit 2",
+                  "it": "Fascia 2",
+                  "es": "Franja 2",
+                  "nl": "Periode 2"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "stove_clear_schedule_slot"
+      },
+      {
+        "title": {
           "en": "Set baking temperature",
           "fr": "Régler la température du four",
           "de": "Backtemperatur einstellen",
@@ -1836,6 +2022,232 @@
           "nl": "Kamertemperatuurcorrectie instellen [[value]]"
         },
         "id": "stove_set_room_temperature_offset"
+      },
+      {
+        "title": {
+          "en": "Set heating slot",
+          "fr": "Régler une plage de chauffage",
+          "de": "Heizzeit einstellen",
+          "it": "Imposta fascia di riscaldamento",
+          "es": "Configurar franja de calefacción",
+          "nl": "Verwarmingsperiode instellen"
+        },
+        "titleFormatted": {
+          "en": "Set [[slot]] on [[day]] from [[start]] to [[end]]",
+          "fr": "Régler [[slot]] pour [[day]] de [[start]] à [[end]]",
+          "de": "[[slot]] für [[day]] von [[start]] bis [[end]] einstellen",
+          "it": "Imposta [[slot]] per [[day]] dalle [[start]] alle [[end]]",
+          "es": "Configurar [[slot]] para [[day]] de [[start]] a [[end]]",
+          "nl": "[[slot]] op [[day]] instellen van [[start]] tot [[end]]"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "day",
+            "type": "dropdown",
+            "title": {
+              "en": "Day or group",
+              "fr": "Jour ou groupe",
+              "de": "Tag oder Gruppe",
+              "it": "Giorno o gruppo",
+              "es": "Día o grupo",
+              "nl": "Dag of groep"
+            },
+            "values": [
+              {
+                "id": "Mon",
+                "label": {
+                  "en": "Monday",
+                  "fr": "Lundi",
+                  "de": "Montag",
+                  "it": "Lunedì",
+                  "es": "Lunes",
+                  "nl": "Maandag"
+                }
+              },
+              {
+                "id": "Tue",
+                "label": {
+                  "en": "Tuesday",
+                  "fr": "Mardi",
+                  "de": "Dienstag",
+                  "it": "Martedì",
+                  "es": "Martes",
+                  "nl": "Dinsdag"
+                }
+              },
+              {
+                "id": "Wed",
+                "label": {
+                  "en": "Wednesday",
+                  "fr": "Mercredi",
+                  "de": "Mittwoch",
+                  "it": "Mercoledì",
+                  "es": "Miércoles",
+                  "nl": "Woensdag"
+                }
+              },
+              {
+                "id": "Thu",
+                "label": {
+                  "en": "Thursday",
+                  "fr": "Jeudi",
+                  "de": "Donnerstag",
+                  "it": "Giovedì",
+                  "es": "Jueves",
+                  "nl": "Donderdag"
+                }
+              },
+              {
+                "id": "Fri",
+                "label": {
+                  "en": "Friday",
+                  "fr": "Vendredi",
+                  "de": "Freitag",
+                  "it": "Venerdì",
+                  "es": "Viernes",
+                  "nl": "Vrijdag"
+                }
+              },
+              {
+                "id": "Sat",
+                "label": {
+                  "en": "Saturday",
+                  "fr": "Samedi",
+                  "de": "Samstag",
+                  "it": "Sabato",
+                  "es": "Sábado",
+                  "nl": "Zaterdag"
+                }
+              },
+              {
+                "id": "Sun",
+                "label": {
+                  "en": "Sunday",
+                  "fr": "Dimanche",
+                  "de": "Sonntag",
+                  "it": "Domenica",
+                  "es": "Domingo",
+                  "nl": "Zondag"
+                }
+              },
+              {
+                "id": "weekdays",
+                "label": {
+                  "en": "Weekdays",
+                  "fr": "Jours ouvrés",
+                  "de": "Werktage (Mo–Fr)",
+                  "it": "Giorni feriali (lun–ven)",
+                  "es": "Entre semana",
+                  "nl": "Weekdagen"
+                }
+              },
+              {
+                "id": "weekend",
+                "label": {
+                  "en": "Weekend",
+                  "fr": "Week-end",
+                  "de": "Wochenende",
+                  "it": "Fine settimana",
+                  "es": "Fin de semana",
+                  "nl": "Weekend"
+                }
+              },
+              {
+                "id": "every_day",
+                "label": {
+                  "en": "Every day",
+                  "fr": "Tous les jours",
+                  "de": "Jeden Tag",
+                  "it": "Tutti i giorni",
+                  "es": "Todos los días",
+                  "nl": "Elke dag"
+                }
+              }
+            ]
+          },
+          {
+            "name": "slot",
+            "type": "dropdown",
+            "title": {
+              "en": "Heating slot",
+              "fr": "Plage de chauffage",
+              "de": "Heizzeit",
+              "it": "Fascia di riscaldamento",
+              "es": "Franja de calefacción",
+              "nl": "Verwarmingsperiode"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Slot 1",
+                  "fr": "Plage 1",
+                  "de": "Heizzeit 1",
+                  "it": "Fascia 1",
+                  "es": "Franja 1",
+                  "nl": "Periode 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Slot 2",
+                  "fr": "Plage 2",
+                  "de": "Heizzeit 2",
+                  "it": "Fascia 2",
+                  "es": "Franja 2",
+                  "nl": "Periode 2"
+                }
+              }
+            ]
+          },
+          {
+            "name": "start",
+            "type": "text",
+            "title": {
+              "en": "Start (HH:mm)",
+              "fr": "Début (HH:mm)",
+              "de": "Start (HH:mm)",
+              "it": "Inizio (HH:mm)",
+              "es": "Inicio (HH:mm)",
+              "nl": "Begin (HH:mm)"
+            },
+            "placeholder": {
+              "en": "06:00",
+              "fr": "06:00",
+              "de": "06:00",
+              "it": "06:00",
+              "es": "06:00",
+              "nl": "06:00"
+            }
+          },
+          {
+            "name": "end",
+            "type": "text",
+            "title": {
+              "en": "End (HH:mm)",
+              "fr": "Fin (HH:mm)",
+              "de": "Ende (HH:mm)",
+              "it": "Fine (HH:mm)",
+              "es": "Fin (HH:mm)",
+              "nl": "Einde (HH:mm)"
+            },
+            "placeholder": {
+              "en": "08:30",
+              "fr": "08:30",
+              "de": "08:30",
+              "it": "08:30",
+              "es": "08:30",
+              "nl": "08:30"
+            }
+          }
+        ],
+        "id": "stove_set_schedule_slot"
       },
       {
         "title": {

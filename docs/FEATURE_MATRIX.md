@@ -19,6 +19,13 @@ The **Target temperature reached** event compares two successive fresh room-temp
 
 Automatic discovery is unavailable with the current firmware announcement and the SDK's stable discovery identity requirement. There is no Home Assistant Schedule-helper import, separate file diagnostics export or external room sensor selection. Weekly schedule changes use the editor. Text-link 2.26 and 2.27 retain core writes. V28 extended writes require the complete control frame. See the [reference hardware matrix](REFERENCE_HARDWARE.md). Available reads on other bridge versions do not establish write compatibility. See the [test plan](HARDWARE_TEST_PLAN.md) for physical verification.
 
+## Heating schedule Flows
+
+- **Set heating slot** and **Clear heating slot** are device-scoped actions. Choose a named day, weekdays (Monday–Friday), weekend (Saturday–Sunday) or every day. Slot 2 appears in the common selector and is accepted only on two-slot profiles. A grouped edit is validated together and submitted in one request when changes are needed.
+- In Flow, choose **Set heating slot**, **Weekdays**, **Slot 1**, `06:30` and `08:00`. This writes the stove's native schedule. If you also want to turn on scheduling, add the separate schedule activation action.
+- In Advanced Flow, supply text Logic tags or earlier card output for the start and end fields. For example, use a tag with value `18:00` and an end value of `24:00`. Tags must resolve to strict `HH:mm`. `24:00` is an end only. Split a range that crosses midnight across two days.
+- Edits take the latest schedule inside the shared command queue and write only changed slots. A clear uses the firmware's zero representation. The bridge API has no atomic check-and-set operation, so a concurrent external writer can still race an edit to the same slot or day. Partial readback and unconfirmed outcomes fail the Flow action with localized feedback. Ambiguous requests are never replayed automatically. [Homey Flow arguments](https://apps.developer.homey.app/the-basics/flow/arguments)
+
 ## Original parity targets
 
 | Home Assistant behavior                                                         | Proposed Homey behavior                                                                                                                               | Status                    |

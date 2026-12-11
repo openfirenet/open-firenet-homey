@@ -18,6 +18,8 @@ async function scheduleRequest(homey, id, run) {
       'not_accepted',
       'busy',
       'schedule_changed',
+      'schedule_slot',
+      'schedule_overlap',
       'unconfirmed',
     ];
     throw new Error(

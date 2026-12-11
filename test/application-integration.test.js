@@ -260,12 +260,23 @@ async function exerciseBridge(t, fixture) {
   assert.equal(second.state.controls.convection_fan1_area, 5);
 
   const current = await api.getSchedule({ homey, params: { id } });
+  await runListeners.get('stove_set_schedule_slot')({
+    device: stove,
+    day: 'weekend',
+    slot: '2',
+    start: '18:00',
+    end: '24:00',
+  });
+  const updated = await api.getSchedule({ homey, params: { id } });
+  assert.equal(updated.slots.heatTimeSat2, 18002400);
+  assert.equal(updated.slots.heatTimeSun2, 18002400);
+  assert.equal(updated.active, current.active);
   const report = await api.applySchedule({
     homey,
     params: { id },
     body: {
-      slots: { ...current.slots, heatTimeFri1: 6000900 },
-      expected: current.slots,
+      slots: { ...updated.slots, heatTimeFri1: 6000900 },
+      expected: updated.slots,
     },
   });
   assert.equal(report.status, 'bridge_reported');

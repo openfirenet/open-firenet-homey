@@ -1,4 +1,49 @@
 const { capabilities } = require('../../app.json');
+const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const weekend = ['Sat', 'Sun'];
+const scheduleDays = [...weekdays, ...weekend];
+const scheduleGroups = { weekdays, weekend, every_day: scheduleDays };
+
+function registerScheduleActions(flow, homey) {
+  for (const action of ['set', 'clear']) {
+    flow
+      .getActionCard(`stove_${action}_schedule_slot`)
+      .registerRunListener(async ({ device, day, slot, start, end }) => {
+        const days =
+          typeof day === 'string' && Object.hasOwn(scheduleGroups, day)
+            ? scheduleGroups[day]
+            : scheduleDays.includes(day)
+              ? [day]
+              : null;
+        if (!days) throw new Error(homey.__('errors.invalid_command'));
+        if (!['1', '2'].includes(slot))
+          throw new Error(homey.__('errors.schedule_slot'));
+        let packed = 0;
+        if (action === 'set') {
+          const clock = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+          if (
+            typeof start !== 'string' ||
+            start.length !== 5 ||
+            !clock.test(start) ||
+            typeof end !== 'string' ||
+            end.length !== 5 ||
+            (!clock.test(end) && end !== '24:00') ||
+            start >= end
+          ) {
+            throw new Error(homey.__('errors.schedule_time'));
+          }
+          packed =
+            Number(start.replace(':', '')) * 10000 +
+            Number(end.replace(':', ''));
+        }
+        const slots = Object.fromEntries(
+          days.map((day) => [`heatTime${day}${slot}`, packed]),
+        );
+        await device.sendCommand(slots, { schedule: true });
+        return true;
+      });
+  }
+}
 
 const comparable = (before, after) =>
   before != null && after != null && before !== after;
@@ -146,6 +191,7 @@ function linkedState(device) {
 
 function registerStoveFlows(homey) {
   const flow = homey.flow;
+  registerScheduleActions(flow, homey);
   flow
     .getDeviceTriggerCard('stove_event')
     .registerRunListener(({ event }, state) => state.events.includes(event));

@@ -16,6 +16,10 @@ The bridge uses unauthenticated local HTTP. Use a trusted LAN and keep bridge HT
 
 For connection issues, check the bridge IP in your router and verify that Homey and the bridge can reach each other. If the bridge refuses a hostname, check its Access settings or use the IP address. If a write is unconfirmed, check the bridge and stove before trying again. See the [feature matrix](docs/FEATURE_MATRIX.md) for product coverage and known gaps.
 
+## Schedule automation
+
+In Flow or Advanced Flow, add the stove action **Set heating slot**. Select a day or group and a slot, then enter times such as `06:30` and `08:00`. Advanced Flow can use Logic or earlier card text tags that resolve to `HH:mm`. Use **Clear heating slot** to disable the selected slot for the selected days. Schedule activation remains a separate action. See the [Flow examples and constraints](docs/FEATURE_MATRIX.md#heating-schedule-flows).
+
 ## Development
 
 Use Node.js 24 with npm for the full toolchain. Homey runs app code on Node.js 22 at the provisional Homey firmware minimum of 12.9.0. Linting, formatting and tests also run on Node.js 22.13 or later in the 22.x series.

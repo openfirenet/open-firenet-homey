@@ -61,6 +61,10 @@
     "Sun": "Sunday"
   },
   "errors": {
+    "schedule_slot": "This heating slot is unavailable for this stove.",
+    "schedule_time": "Enter HH:mm times with the start before the end. Use 24:00 only as the end.",
+    "schedule_overlap": "Heating slots overlap.",
+    "schedule_partial": "The bridge reported only some of the requested heating slots.",
     "schedule_changed": "The schedule changed after you opened it. Reload it before applying edits.",
     "invalid_command": "Invalid stove setting.",
     "unsupported_command": "This setting is unavailable for this stove.",

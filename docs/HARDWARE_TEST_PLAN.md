@@ -4,6 +4,8 @@ The development build passes local validation and automated simulation. Record t
 
 Start with the owner?s Homey Self-Hosted Server, RIKA PARO, bridge 5.3.0, mainboard 2.28 V28 and both installed MultiAir fans. Follow the [Self-Hosted Server setup](REFERENCE_HARDWARE.md#homey-self-hosted-server). Record when core controls and extended controls become available. Exercise each fan independently and verify Auto, manual speed and trim against the stove. Check PARO split-log states, both schedule slots, frost, offset and Eco eligibility. Keep bridge firmware at 5.3.0 for the reference trial.
 
+The owner reports that Phase 1 passed all 13 monitoring checks and Phase 2 passed all nine bidirectional control checks on the Self-Hosted Server, bridge 5.3.0 and RIKA PARO V28 reference installation with two MultiAir fans. These results are from physical testing by the owner. The schedule Flow tests use simulated devices. Schedule Flow testing on the physical installation is pending.
+
 ## Install and collect logs on Homey Pro
 
 Run these commands in the project directory with Node.js 24. The pinned Homey CLI uses the current Homey selection for `install` and `run`. Use the CLI's interactive account and Homey selection when prompted. `run --remote` streams app logs while running on the selected Homey. `install` leaves the app installed for longer tests. Verify your Homey selection before running either command.
@@ -59,5 +61,7 @@ npx --yes --package=homey@4.6.4 -- homey app run --remote
 20. Restart the app and verify paired devices retain their identities and settings. Remove a fan, then a stove, and verify polling ownership and remaining fan availability match the documented lifecycle.
 
 ## Report results
+
+For the schedule Flow follow-up, record the current week and activation state. Set and clear a single slot, then test weekdays, weekend and every day. Use Advanced Flow text tags for a start and end time, including a `24:00` end. Reject an overlapping range, confirm unrelated slots and activation after each edit, and restore the initial week. Verify the stove display separately from bridge readback.
 
 Include the commit SHA, Homey model and firmware, Open Firenet and stove versions, model and fan count, polling interval, applicable checklist item, expected result, actual result and timestamped CLI output. For commands, note the operation, whether the bridge reported it and what the physical stove did. Redact addresses, MACs, Wi-Fi details and account data from shared logs. Capture a screenshot for widget, pairing or translation issues where practical.

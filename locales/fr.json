@@ -61,6 +61,10 @@
     "Sun": "Dimanche"
   },
   "errors": {
+    "schedule_slot": "Cette plage est indisponible pour ce poêle.",
+    "schedule_time": "Saisissez des heures au format HH:mm avec un début avant la fin. Utilisez 24:00 uniquement comme fin.",
+    "schedule_overlap": "Les plages de chauffage se chevauchent.",
+    "schedule_partial": "La passerelle n’a signalé qu’une partie des plages demandées.",
     "schedule_changed": "Le programme a changé depuis son ouverture. Rechargez-le avant d’appliquer les modifications.",
     "invalid_command": "Réglage du poêle invalide.",
     "unsupported_command": "Ce réglage est indisponible pour ce poêle.",

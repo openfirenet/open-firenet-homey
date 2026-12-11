@@ -4,6 +4,8 @@ const { BridgeCommands } = require('../lib/bridge-commands');
 const { BridgeCoordinator } = require('../lib/bridge-coordinator');
 const state = require('./fixtures/state-5.4.0.json');
 const fixture = require('./fixtures/schedule.json');
+const { registerStoveFlows } = require('../drivers/stove/flows');
+const { OpenFirenetError } = require('../lib/open-firenet-error');
 
 function setup(t, numeric = false) {
   const raw = numeric
@@ -32,7 +34,26 @@ function setup(t, numeric = false) {
     commands.dispose();
     coordinator.dispose();
   });
-  return { commands, client };
+  const listeners = new Map();
+  const card = (id) => ({
+    registerRunListener: (run) => listeners.set(id, run),
+  });
+  registerStoveFlows({
+    __: (key) => key,
+    flow: {
+      getActionCard: card,
+      getConditionCard: card,
+      getDeviceTriggerCard: card,
+    },
+  });
+  const device = {
+    sendCommand: (change, options) => commands.execute(change, options),
+  };
+  const set = (day, slot, start, end) =>
+    listeners.get('stove_set_schedule_slot')({ device, day, slot, start, end });
+  const clear = (day, slot) =>
+    listeners.get('stove_clear_schedule_slot')({ device, day, slot });
+  return { commands, client, set, clear, schedule };
 }
 
 test('preserves midnight and rejects overlapping edits before the entire transaction', async (t) => {
@@ -45,7 +66,7 @@ test('preserves midnight and rejects overlapping edits before the entire transac
       { heatTimeMon1: 7002400 },
       { schedule: true, expected: slots },
     ),
-    { code: 'invalid_command' },
+    { code: 'schedule_overlap' },
   );
   assert.equal(client.postSchedule.mock.callCount(), 0);
   assert.deepEqual(
@@ -74,7 +95,7 @@ test('numeric schedules expose and write a single range per day', async (t) => {
   assert.equal(Object.keys(slots).length, 7);
   await assert.rejects(
     commands.execute({ heatTimeMon2: 0 }, { schedule: true, expected: slots }),
-    { code: 'invalid_command' },
+    { code: 'schedule_slot' },
   );
   assert.equal(client.postSchedule.mock.callCount(), 0);
   assert.equal(
@@ -86,4 +107,111 @@ test('numeric schedules expose and write a single range per day', async (t) => {
     ).status,
     'bridge_reported',
   );
+});
+
+test('Flow sets and clears one slot without touching activation or unrelated slots', async (t) => {
+  const { set, clear, schedule, client } = setup(t);
+  await set('Mon', '2', '22:00', '24:00');
+  await clear('Mon', '2');
+  assert.deepEqual(
+    client.postSchedule.mock.calls.map(({ arguments: [patch] }) => patch),
+    [{ heatTimeMon2: 22002400 }, { heatTimeMon2: 0 }],
+  );
+  assert.equal(schedule.active, true);
+  assert.equal(schedule.slots.heatTimeMon1, fixture.slots.heatTimeMon1);
+});
+
+test('Flow writes each selected group together and clears the selected group', async (t) => {
+  const { set, clear, client } = setup(t);
+  for (const [group, days] of [
+    ['weekdays', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']],
+    ['weekend', ['Sat', 'Sun']],
+    ['every_day', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']],
+  ]) {
+    await set(group, '1', '00:00', '03:00');
+    assert.deepEqual(
+      client.postSchedule.mock.calls.at(-1).arguments[0],
+      Object.fromEntries(days.map((day) => [`heatTime${day}1`, 300])),
+    );
+    await clear(group, '1');
+    assert.deepEqual(
+      client.postSchedule.mock.calls.at(-1).arguments[0],
+      Object.fromEntries(days.map((day) => [`heatTime${day}1`, 0])),
+    );
+  }
+  assert.equal(client.postSchedule.mock.callCount(), 6);
+});
+
+test('Flow rejects invalid times and rejects a whole group when one slot overlaps', async (t) => {
+  const { set, clear, client } = setup(t, true);
+  for (const [start, end] of [
+    ['6:00', '09:00'],
+    ['06:00\n', '09:00'],
+    ['24:00', '24:00'],
+    ['09:00', '06:00'],
+    ['06:00', '06:00'],
+    ['06:00', '24:01'],
+  ]) {
+    await assert.rejects(set('Mon', '1', start, end), /schedule_time/);
+  }
+  await assert.rejects(clear('weekend', '2'), { code: 'schedule_slot' });
+  assert.equal(client.postSchedule.mock.callCount(), 0);
+  const text = setup(t);
+  await assert.rejects(text.set('weekdays', '2', '10:00', '11:00'), {
+    code: 'schedule_overlap',
+  });
+  assert.equal(text.client.postSchedule.mock.callCount(), 0);
+});
+
+test('concurrent Flow edits re-read the latest week and preserve external edits', async (t) => {
+  const { set, clear, schedule, client } = setup(t);
+  const clearFirst = clear('Mon', '1');
+  schedule.slots.heatTimeSat2 = 18002000;
+  await Promise.all([clearFirst, set('Mon', '2', '08:00', '10:00')]);
+  assert.equal(schedule.slots.heatTimeMon1, 0);
+  assert.equal(schedule.slots.heatTimeMon2, 8001000);
+  assert.equal(schedule.slots.heatTimeSat2, 18002000);
+  assert.equal(client.postSchedule.mock.callCount(), 2);
+});
+
+test('schedule confirmation reports partial and unknown outcomes without replay', async (t) => {
+  const { commands, schedule, client } = setup(t);
+  const post = t.mock.method(client, 'postSchedule', async (changes) => {
+    if (Object.hasOwn(changes, 'heatTimeSat1'))
+      schedule.slots.heatTimeSat1 = changes.heatTimeSat1;
+  });
+  assert.deepEqual(
+    await commands.execute(
+      { heatTimeSat1: 7000800, heatTimeSun1: 7000800 },
+      { schedule: true },
+    ),
+    { status: 'partially_reported', matches: ['heatTimeSat1'] },
+  );
+  assert.deepEqual(
+    await commands.execute({ heatTimeSun1: 7000800 }, { schedule: true }),
+    { status: 'unconfirmed', matches: [] },
+  );
+  post.mock.mockImplementation(async () => {
+    throw new OpenFirenetError('timeout', 'Timeout');
+  });
+  await assert.rejects(
+    commands.execute({ heatTimeSun1: 7000800 }, { schedule: true }),
+    { code: 'unconfirmed' },
+  );
+  assert.equal(post.mock.callCount(), 3);
+});
+
+test('Flow sends no schedule write for a disconnected stove or unknown firmware', async (t) => {
+  const { clear, client } = setup(t);
+  const fetch = t.mock.method(client, 'fetchState', async () => ({
+    ...state,
+    device: { ...state.device, connected: false },
+  }));
+  await assert.rejects(clear('Mon', '1'), { code: 'stove_not_ready' });
+  fetch.mock.mockImplementation(async () => ({
+    ...state,
+    device: { ...state.device, version: '5.5.0' },
+  }));
+  await assert.rejects(clear('Mon', '1'), { code: 'unsupported_command' });
+  assert.equal(client.postSchedule.mock.callCount(), 0);
 });

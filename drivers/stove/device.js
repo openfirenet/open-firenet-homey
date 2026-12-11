@@ -69,7 +69,9 @@ class StoveDevice extends Homey.Device {
       const result = await bridge.commands.execute(command, options);
       if (!['bridge_reported', 'unchanged'].includes(result.status)) {
         throw new OpenFirenetError(
-          'unconfirmed',
+          options?.schedule && result.status === 'partially_reported'
+            ? 'schedule_partial'
+            : 'unconfirmed',
           'The bridge has not reported the requested setting.',
         );
       }
@@ -83,6 +85,9 @@ class StoveDevice extends Homey.Device {
         'unconfirmed',
         'not_accepted',
         'busy',
+        'schedule_slot',
+        'schedule_overlap',
+        'schedule_partial',
       ].includes(error.code)
         ? error.code
         : 'connection';

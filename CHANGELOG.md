@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Set or clear native heating slots from Flow and Advanced Flow for individual days, weekdays, weekends or every day.
+
 - Establish the Homey Apps SDK v3 skeleton and local and CI quality checks.
 - Document the firmware contract, Home Assistant feature inventory, Homey platform constraints and implementation plan.
 - Add a cancellable read-only REST client and normalize bridge and stove state independently of Homey.

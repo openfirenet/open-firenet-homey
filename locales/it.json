@@ -61,6 +61,10 @@
     "Sun": "Domenica"
   },
   "errors": {
+    "schedule_slot": "Questa fascia non è disponibile per la stufa.",
+    "schedule_time": "Inserisci orari nel formato HH:mm con inizio precedente alla fine. Usa 24:00 solo come fine.",
+    "schedule_overlap": "Le fasce di riscaldamento si sovrappongono.",
+    "schedule_partial": "Il bridge ha riportato solo alcune delle fasce richieste.",
     "schedule_changed": "Il programma è cambiato dopo l’apertura. Ricaricalo prima di applicare le modifiche.",
     "invalid_command": "Impostazione della stufa non valida.",
     "unsupported_command": "Impostazione non disponibile per questa stufa.",

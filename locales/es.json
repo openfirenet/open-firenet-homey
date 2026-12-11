@@ -61,6 +61,10 @@
     "Sun": "Domingo"
   },
   "errors": {
+    "schedule_slot": "Esta franja no está disponible para esta estufa.",
+    "schedule_time": "Introduce horas en formato HH:mm con el inicio anterior al fin. Usa 24:00 solo como fin.",
+    "schedule_overlap": "Las franjas de calefacción se solapan.",
+    "schedule_partial": "El puente solo informó de algunas de las franjas solicitadas.",
     "schedule_changed": "El horario cambió desde que lo abriste. Vuelve a cargarlo antes de aplicar los cambios.",
     "invalid_command": "Ajuste de estufa no válido.",
     "unsupported_command": "Este ajuste no está disponible para esta estufa.",

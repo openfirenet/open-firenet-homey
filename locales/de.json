@@ -61,6 +61,10 @@
     "Sun": "Sonntag"
   },
   "errors": {
+    "schedule_slot": "Diese Heizzeit ist für diesen Ofen nicht verfügbar.",
+    "schedule_time": "Gib Uhrzeiten im Format HH:mm ein. Der Beginn muss vor dem Ende liegen. 24:00 ist nur als Ende zulässig.",
+    "schedule_overlap": "Die Heizzeiten überschneiden sich.",
+    "schedule_partial": "Die Bridge hat nur einen Teil der angeforderten Heizzeiten gemeldet.",
     "schedule_changed": "Der Zeitplan wurde inzwischen geändert. Lade ihn vor dem Anwenden neu.",
     "invalid_command": "Ungültige Ofeneinstellung.",
     "unsupported_command": "Diese Einstellung ist für diesen Ofen nicht verfügbar.",

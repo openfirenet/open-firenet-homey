@@ -56,7 +56,7 @@ test('all six locale dictionaries have matching keys and placeholders', () => {
   }
 });
 
-test('Compose exposes translated device, widget, capability and Flow labels', () => {
+test('Compose exposes translated device, capability and Flow labels', () => {
   for (const driver of manifest.drivers) {
     checkTranslations(driver.name, driver.id);
     for (const setting of driver.settings ?? [])
@@ -66,11 +66,6 @@ test('Compose exposes translated device, widget, capability and Flow labels', ()
     )) {
       if (options.title) checkTranslations(options.title, id);
     }
-  }
-  for (const [id, widget] of Object.entries(manifest.widgets)) {
-    checkTranslations(widget.name, id);
-    for (const setting of widget.settings)
-      checkTranslations(setting.title, `${id}.${setting.id}`);
   }
   for (const [id, capability] of Object.entries(manifest.capabilities)) {
     checkTranslations(capability.title, id);

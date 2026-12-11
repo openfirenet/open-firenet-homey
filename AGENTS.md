@@ -20,7 +20,7 @@ Open Firenet for Homey is a local-first Homey Apps SDK v3 integration. Keep V1 R
 - Use deterministic, isolated tests of observable behavior. Cover normal cases, edge cases and failures using mocks at external boundaries. Never send commands to a physical stove during automated tests or weaken a test simply to pass.
 - Keep changes scoped. Run linting, formatting, tests and available Homey validation. Report failures, unexecuted checks, known limitations and unresolved issues.
 - Keep the app identifier, licensing and branding provisional until approved by the maintainers.
-- V1 excludes MQTT, external cloud services, firmware updates, OTA and release checks, bridge restart and factory reset, pellet stock, heating costs and additional stove management outside the reference feature set. Installed firmware display and API compatibility checks are in scope.
+- V1 excludes custom dashboard widgets, MQTT, external cloud services, firmware updates, OTA and release checks, bridge restart and factory reset, pellet stock, heating costs and additional stove management outside the reference feature set. Installed firmware display and API compatibility checks are in scope.
 
 ## Git branching and releases
 

@@ -5,7 +5,6 @@ const { createRequire } = require('node:module');
 const { setImmediate } = require('node:timers/promises');
 const { test } = require('node:test');
 const { runInNewContext } = require('node:vm');
-const widget = require('../widgets/stove_control/api');
 const example = require('./fixtures/state-5.4.0.json');
 const paro = require('./fixtures/state-5.3.0-paro-v28.json');
 const week = require('./fixtures/schedule.json');
@@ -172,9 +171,6 @@ async function exerciseBridge(t, fixture) {
   const homey = {
     __: (key) => key,
     i18n: { getLanguage: () => 'en' },
-    dashboards: {
-      getWidget: () => ({ registerSettingAutocompleteListener() {} }),
-    },
     flow: {
       getConditionCard: card,
       getActionCard: card,
@@ -256,16 +252,13 @@ async function exerciseBridge(t, fixture) {
   assert.equal(first.state.controls.convection_fan2_level, 4);
   assert.equal(first.state.controls.convection_fan1_level, 0);
   const reads = first.requests.length;
-  assert.equal((await widget.read({ homey, query: { id } })).status, 'live');
+  assert.equal(stove.bridgeSnapshot().fresh, true);
   assert.equal(first.requests.length, reads);
   await assert.rejects(
-    widget.send({ homey, body: { id, control: 'heating_power', value: 37 } }),
+    stove.triggerCapabilityListener('heating_power', 37),
     /invalid_command/,
   );
-  await widget.send({
-    homey,
-    body: { id, control: 'target_temperature', value: 22 },
-  });
+  await stove.triggerCapabilityListener('target_temperature', 22);
   await setImmediate();
   assert.equal(stove.getCapabilityValue('target_temperature'), 22);
   assert.equal(independent.getCapabilityValue('target_temperature'), 21);
@@ -378,18 +371,16 @@ async function exerciseBridge(t, fixture) {
   });
   await setImmediate();
   assert.equal(stove.getAvailable(), false);
-  assert.equal(
-    (await widget.read({ homey, query: { id } })).status,
-    'bridge_unreachable',
-  );
+  assert.equal(stove.bridgeSnapshot().fresh, false);
+  assert.equal(stove.getCapabilityValue('bridge_reachable'), false);
   assert.equal(independent.getAvailable(), true);
   first.offline(false);
   first.state.device.connected = false;
   await bridge.coordinator.refresh();
-  assert.equal(
-    (await widget.read({ homey, query: { id } })).status,
-    'disconnected',
-  );
+  await setImmediate();
+  assert.equal(stove.getCapabilityValue('bridge_reachable'), true);
+  assert.equal(stove.getCapabilityValue('stove_connected'), false);
+  assert.equal(stove.getAvailable(), false);
   first.state.device.connected = true;
   first.state.sensors.room_temperature = null;
   await bridge.coordinator.refresh();
@@ -404,6 +395,6 @@ async function exerciseBridge(t, fixture) {
 }
 
 for (const fixture of [example, paro]) {
-  test(`paired stoves, fans, Flow, schedule and widget share state on ${fixture.device.version}`, (t) =>
+  test(`paired stoves, fans, Flow and schedule share state on ${fixture.device.version}`, (t) =>
     exerciseBridge(t, fixture));
 }

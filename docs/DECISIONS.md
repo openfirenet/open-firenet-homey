@@ -8,7 +8,7 @@
 | One stove device, optional MultiAir devices, multiple bridges | Share one state coordinator per physical bridge. Maintain separate lifecycles and command ordering per bridge.                                                                                  |
 | Discovery and manual fallback                                 | Support discovery where firmware allows, and IP/hostname pairing and repair. Detect stove model, mainboard version, bridge firmware and model-dependent capabilities.                           |
 | Configurable polling with immediate refresh                   | Refresh after successful writes. Two seconds is a provisional default until measured.                                                                                                           |
-| Homey-native user experience                                  | Use native capabilities where appropriate, comprehensive Flow cards including Advanced Flow, Insights, weekly scheduling and three native dashboard widgets. Cover en/fr/de/it/es/nl.           |
+| Homey-native user experience                                  | Use native capabilities where appropriate, comprehensive Flow cards including Advanced Flow, Insights and weekly scheduling through Flow. Cover en/fr/de/it/es/nl.                              |
 | Release boundary                                              | Exclude MQTT, firmware updates, OTA, release checks, bridge restart/reset, pellet stock, heating costs and additional stove management. Display installed firmware and check API compatibility. |
 
 ## Provisional implementation choices
@@ -17,7 +17,7 @@
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `org.openfirenet.homey` and display name `Open Firenet`   | CLI accepts reverse-domain syntax. Confirm ownership, availability and maintainer approval. The Store forbids Homey/Athom trademarks in display names.                                        |
 | MIT proposed, original generic development icon           | Approve license and copyright attribution, final branding and Store artwork. The mandatory debug `author.name` uses the project contributor label provisionally, without asserting ownership. |
-| Node 22 runtime, CommonJS, Homey ≥12.9.0, Node 24 for CLI | Widget minimum is 12.3.0. Validate representative current and legacy Pro firmware. Agree on supported hardware, including Self-Hosted Server if desired.                                      |
+| Node 22 runtime, CommonJS, Homey ≥12.9.0, Node 24 for CLI | Keep the Node 22 runtime floor for local SDK v3 apps. Validate supported Homey hardware separately.                                                                                           |
 | Factory station MAC as bridge identity                    | Test two bridges with fixed mDNS names, DHCP renewal, Wi-Fi and Ethernet. Agree on identity for missing-MAC payloads and replacement hardware.                                                |
 | Bridge 5.4.0 as initial research/test baseline            | Choose the V1 minimum bridge version and legacy stove profile matrix from evidence. Gate controls on verified support and readback.                                                           |
 | Native controls and optional fan devices                  | Confirm native fan UX, actual fan count and owner override. Confirm external room sensor display and permissions.                                                                             |
@@ -53,3 +53,9 @@ Existing fan devices add the picker once on startup through `hasCapability` and 
 ## Localization and measurement history
 
 The app supplies English, French, German, Italian, Spanish and Dutch strings. Native-speaker review is pending for all non-English translations, especially stove state terminology, Flow dropdowns and layout on smaller screens. Measurement history uses Homey's capability Insights. Local counters, temperatures, heating percentages and MultiAir readings use their reported units. Diagnostic codes, uptime and metadata skip history. Capability updates publish observed value changes and clear missing or stale values. On-device validation must confirm graph availability and gaps during disconnection. [Homey capability options](https://apps.developer.homey.app/the-basics/devices/capabilities#capability-options)
+
+## Dashboard scope and runtime
+
+Custom dashboard widgets are excluded from V1 to keep the integration focused on native devices, automation and telemetry. The previous implementation is available in [the widget redesign commit](https://github.com/openfirenet/open-firenet-homey/commit/c6931d79e95e0af7fe72f0992950d49bbbb3f192).
+
+The widget SDK had its own Homey 12.3.0 minimum. The app retains its provisional Homey 12.9.0 minimum for Node.js 22 because the coordinator uses `Promise.withResolvers()`. Native device and automation features continue to use the local SDK v3 platform. [Widget requirements](https://apps.developer.homey.app/the-basics/widgets) · [App runtime](https://apps.developer.homey.app/the-basics/app#nodejs)

@@ -2,7 +2,7 @@
 
 A local integration for Homey Pro and Homey Self-Hosted Server using the LAN REST API of an [Open Firenet bridge](https://github.com/openfirenet/open-firenet).
 
-The development build supports multiple bridges, a thermostat device for each stove, optional MultiAir fans, Flow and Advanced Flow cards, heating schedule automation, Insights and three dashboard widgets. The application ID `org.openfirenet.homey`, licensing, branding and Store assets remain provisional.
+The development build supports multiple bridges, a thermostat device for each stove, optional MultiAir fans, Flow and Advanced Flow cards, heating schedule automation, and Insights. V1 focuses on native devices, including standard dashboard device tiles, automation and telemetry. Custom dashboard widgets are outside V1 scope. The application ID `org.openfirenet.homey`, licensing, branding and Store assets remain provisional.
 
 ## Set up a stove
 
@@ -10,7 +10,6 @@ The development build supports multiple bridges, a thermostat device for each st
 2. In Homey, add **Open Firenet stove** and enter the bridge IP address or a hostname Homey can resolve. A DHCP reservation helps keep the address stable. Homey verifies the bridge product and station MAC; the MAC identifies the installation across address changes.
 3. Open the stove's settings to change the polling interval from its provisional 2,000 ms default. The supported range is 1,000–60,000 ms. To update the address, open **Repair** and enter the new address for the same bridge.
 4. To add a fan, select **MultiAir fan** and choose only the fan positions installed on your stove. For installations outside the known model list, explicitly enable the MultiAir override on the stove first. Use the fan speed picker for **Auto** or levels **1–5**, and adjust convection trim separately from power.
-5. To add a widget, select **Stove status**, **Stove controls** or **Stove diagnostics** and choose your stove in the widget settings.
 
 The bridge uses unauthenticated local HTTP. Use a trusted LAN and keep bridge HTTP off the public Internet. Address verification checks product and identity. Requests acknowledged by the bridge can precede physical application. Use the reported combustion and operating state to observe ignition and heating.
 
@@ -42,5 +41,4 @@ App Store validation is pending approved images and support metadata.
 - [Firmware REST API mapping](docs/API_MAPPING.md)
 - [Home Assistant feature inventory](docs/FEATURE_MATRIX.md)
 - [Development plan](docs/DEVELOPMENT_PLAN.md)
-- [Dashboard widget guide and rendered previews](docs/WIDGETS.md)
 - [Decisions and open questions](docs/DECISIONS.md)

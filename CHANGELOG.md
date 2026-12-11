@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove the dedicated Homey weekly schedule editor. Schedule Flow and Advanced Flow actions remain available, and the stove and Open Firenet web interface provide manual whole-week configuration.
+
 - Set or clear native heating slots from Flow and Advanced Flow for individual days, weekdays, weekends or every day.
 - Separate MultiAir power from speed regulation with a native Auto and manual speed picker. Existing MultiAir Flow cards retain their references and the Manual action restores the last observed manual level.
 - Establish the Homey Apps SDK v3 skeleton and local and CI quality checks.

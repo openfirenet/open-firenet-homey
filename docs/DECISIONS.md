@@ -20,7 +20,7 @@
 | Node 22 runtime, CommonJS, Homey ≥12.9.0, Node 24 for CLI | Widget minimum is 12.3.0. Validate representative current and legacy Pro firmware. Agree on supported hardware, including Self-Hosted Server if desired.                                      |
 | Factory station MAC as bridge identity                    | Test two bridges with fixed mDNS names, DHCP renewal, Wi-Fi and Ethernet. Agree on identity for missing-MAC payloads and replacement hardware.                                                |
 | Bridge 5.4.0 as initial research/test baseline            | Choose the V1 minimum bridge version and legacy stove profile matrix from evidence. Gate controls on verified support and readback.                                                           |
-| Native controls, schedule editor and optional fan devices | Confirm native fan UX, actual fan count and owner override. Confirm external room sensor display and permissions, schedule editing surface and midnight semantics.                            |
+| Native controls and optional fan devices                  | Confirm native fan UX, actual fan count and owner override. Confirm external room sensor display and permissions.                                                                             |
 | Explicit `503 stove_not_ready` returned to user           | Verify numeric-link readback and partial/no-op schedule responses. Reconsider a single retry only if hardware testing demonstrates a benefit.                                                 |
 | Provisional two-second polling interval                   | Compare slower intervals under real concurrent load. Agree on polling bounds, timeout, backoff and stale thresholds after measurement.                                                        |
 
@@ -29,6 +29,10 @@ See [API mapping](API_MAPPING.md) for upstream revisions and discrepancies, and 
 ## Polling defaults
 
 The coordinator defaults to two seconds between completed reads, configurable from one to 60 seconds. Each request has the REST client's five-second default deadline. Failures double the delay with up to 25% jitter and a 60-second ceiling. A successful read resets the delay. A failed observation immediately invalidates freshness. Observations also expire after the greater of ten seconds or twice the polling interval. These values remain provisional until hardware testing.
+
+## Heating schedule scope
+
+Homey configures heating schedules through Flow and Advanced Flow. Manual whole-week configuration remains available directly on the stove and through the Open Firenet web interface. The owner withdrew the dedicated Homey editor from V1 because these paths cover schedule configuration.
 
 ## Command confirmation
 

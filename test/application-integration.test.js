@@ -5,7 +5,6 @@ const { createRequire } = require('node:module');
 const { setImmediate } = require('node:timers/promises');
 const { test } = require('node:test');
 const { runInNewContext } = require('node:vm');
-const api = require('../api');
 const widget = require('../widgets/stove_control/api');
 const example = require('./fixtures/state-5.4.0.json');
 const paro = require('./fixtures/state-5.3.0-paro-v28.json');
@@ -81,6 +80,7 @@ async function mockBridge(t, mac, stateFixture = example) {
   );
   return {
     state,
+    schedule,
     requests,
     address: `127.0.0.1:${server.address().port}`,
     offline: (value) => {
@@ -336,7 +336,8 @@ async function exerciseBridge(t, fixture) {
   assert.equal(first.state.controls.convection_fan1_area, 10);
   assert.equal(first.state.controls.convection_fan2_area, -15);
 
-  const current = await api.getSchedule({ homey, params: { id } });
+  const activation = first.state.controls.heating_times_active;
+  const beforeEdit = first.requests.length;
   await runListeners.get('stove_set_schedule_slot')({
     device: stove,
     day: 'weekend',
@@ -344,19 +345,23 @@ async function exerciseBridge(t, fixture) {
     start: '18:00',
     end: '24:00',
   });
-  const updated = await api.getSchedule({ homey, params: { id } });
-  assert.equal(updated.slots.heatTimeSat2, 18002400);
-  assert.equal(updated.slots.heatTimeSun2, 18002400);
-  assert.equal(updated.active, current.active);
-  const report = await api.applySchedule({
-    homey,
-    params: { id },
-    body: {
-      slots: { ...updated.slots, heatTimeFri1: 6000900 },
-      expected: updated.slots,
-    },
+  assert.equal(first.schedule.slots.heatTimeSat2, 18002400);
+  assert.equal(first.schedule.slots.heatTimeSun2, 18002400);
+  assert.equal(first.schedule.slots.heatTimeMon2, week.slots.heatTimeMon2);
+  assert.deepEqual(
+    first.requests
+      .slice(beforeEdit)
+      .filter((path) => path.endsWith('/api/schedule')),
+    ['GET /api/schedule', 'POST /api/schedule', 'GET /api/schedule'],
+  );
+  await runListeners.get('stove_clear_schedule_slot')({
+    device: stove,
+    day: 'Sat',
+    slot: '2',
   });
-  assert.equal(report.status, 'bridge_reported');
+  assert.equal(first.schedule.slots.heatTimeSat2, 0);
+  assert.equal(first.schedule.slots.heatTimeSun2, 18002400);
+  assert.equal(first.state.controls.heating_times_active, activation);
   first.state.stove.state = 'heating';
   await bridge.coordinator.refresh();
   assert.ok(

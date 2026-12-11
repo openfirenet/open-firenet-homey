@@ -2,15 +2,15 @@
 
 A local integration for Homey Pro and Homey Self-Hosted Server using the LAN REST API of an [Open Firenet bridge](https://github.com/openfirenet/open-firenet).
 
-The development build supports multiple bridges, a thermostat device for each stove, optional MultiAir fans, Flow and Advanced Flow cards, a weekly schedule editor, Insights and three dashboard widgets. The application ID `org.openfirenet.homey`, licensing, branding and Store assets remain provisional.
+The development build supports multiple bridges, a thermostat device for each stove, optional MultiAir fans, Flow and Advanced Flow cards, heating schedule automation, Insights and three dashboard widgets. The application ID `org.openfirenet.homey`, licensing, branding and Store assets remain provisional.
 
 ## Set up a stove
 
-1. Install the development build on Homey 12.9.0 or later. Use an Open Firenet 5.3.0 or 5.4.0 bridge on the same trusted LAN. See the [Self-Hosted Server setup and PARO matrix](docs/REFERENCE_HARDWARE.md) or the [Homey Pro test plan](docs/HARDWARE_TEST_PLAN.md). The owner reports 44 checks passed on the reference setup. The new heating schedule Flow actions and MultiAir picker still await supervised testing.
+1. Install the development build on Homey 12.9.0 or later. Use an Open Firenet 5.3.0 or 5.4.0 bridge on the same trusted LAN. See the [Self-Hosted Server setup and PARO matrix](docs/REFERENCE_HARDWARE.md) or the [Homey Pro test plan](docs/HARDWARE_TEST_PLAN.md). The owner reports 86 of 86 physical checks passed on the reference setup, including the heating schedule Flow actions and MultiAir picker.
 2. In Homey, add **Open Firenet stove** and enter the bridge IP address or a hostname Homey can resolve. A DHCP reservation helps keep the address stable. Homey verifies the bridge product and station MAC; the MAC identifies the installation across address changes.
 3. Open the stove's settings to change the polling interval from its provisional 2,000 ms default. The supported range is 1,000–60,000 ms. To update the address, open **Repair** and enter the new address for the same bridge.
 4. To add a fan, select **MultiAir fan** and choose only the fan positions installed on your stove. For installations outside the known model list, explicitly enable the MultiAir override on the stove first. Use the fan speed picker for **Auto** or levels **1–5**, and adjust convection trim separately from power.
-5. Open the app's settings, select the stove and edit its weekly schedule. Enable the required slots, enter 24-hour times and select **Apply changes**. The schedule activation button is separate. To add a widget, select **Stove status**, **Stove controls** or **Stove diagnostics** and choose your stove in the widget settings.
+5. To add a widget, select **Stove status**, **Stove controls** or **Stove diagnostics** and choose your stove in the widget settings.
 
 The bridge uses unauthenticated local HTTP. Use a trusted LAN and keep bridge HTTP off the public Internet. Address verification checks product and identity. Requests acknowledged by the bridge can precede physical application. Use the reported combustion and operating state to observe ignition and heating.
 
@@ -18,7 +18,7 @@ For connection issues, check the bridge IP in your router and verify that Homey 
 
 ## Schedule automation
 
-In Flow or Advanced Flow, add the stove action **Set heating slot**. Select a day or group and a slot, then enter times such as `06:30` and `08:00`. Advanced Flow can use Logic or earlier card text tags that resolve to `HH:mm`. Use **Clear heating slot** to disable the selected slot for the selected days. Schedule activation remains a separate action. See the [Flow examples and constraints](docs/FEATURE_MATRIX.md#heating-schedule-flows).
+In Flow or Advanced Flow, add the stove action **Set heating slot**. Select a day or group and a slot, then enter times such as `06:30` and `08:00`. Advanced Flow can use Logic or earlier card text tags that resolve to `HH:mm`. Use **Clear heating slot** to disable the selected slot for the selected days. Schedule activation remains a separate action. For manual whole-week configuration, use the stove or the Open Firenet web interface. See the [Flow examples and constraints](docs/FEATURE_MATRIX.md#heating-schedule-flows).
 
 ## Development
 

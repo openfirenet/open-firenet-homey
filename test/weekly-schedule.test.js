@@ -85,22 +85,13 @@ function setup(t, numeric = false) {
 
 test('preserves midnight and rejects overlapping edits before the entire transaction', async (t) => {
   const { commands, client } = setup(t);
-  const { slots, slotsPerDay } = await commands.readSchedule();
-  assert.equal(slotsPerDay, 2);
-  assert.equal(Object.keys(slots).length, 14);
   await assert.rejects(
-    commands.execute(
-      { heatTimeMon1: 7002400 },
-      { schedule: true, expected: slots },
-    ),
+    commands.execute({ heatTimeMon1: 7002400 }, { schedule: true }),
     { code: 'schedule_overlap' },
   );
   assert.equal(client.postSchedule.mock.callCount(), 0);
   assert.deepEqual(
-    await commands.execute(
-      { ...slots, heatTimeMon2: 14302400 },
-      { schedule: true, expected: slots },
-    ),
+    await commands.execute({ heatTimeMon2: 14302400 }, { schedule: true }),
     {
       status: 'bridge_reported',
       matches: ['heatTimeMon2'],
@@ -109,29 +100,17 @@ test('preserves midnight and rejects overlapping edits before the entire transac
   assert.deepEqual(client.postSchedule.mock.calls[0].arguments[0], {
     heatTimeMon2: 14302400,
   });
-  await assert.rejects(
-    commands.execute({ heatTimeMon1: 0 }, { schedule: true, expected: slots }),
-    { code: 'schedule_changed' },
-  );
 });
 
 test('numeric schedules expose one slot per day and preserve midnight writes', async (t) => {
   const { commands, client, set } = setup(t, true);
-  const { slots, slotsPerDay } = await commands.readSchedule();
-  assert.equal(slotsPerDay, 1);
-  assert.equal(Object.keys(slots).length, 7);
   await assert.rejects(
-    commands.execute({ heatTimeMon2: 0 }, { schedule: true, expected: slots }),
+    commands.execute({ heatTimeMon2: 0 }, { schedule: true }),
     { code: 'schedule_slot' },
   );
   assert.equal(client.postSchedule.mock.callCount(), 0);
   assert.equal(
-    (
-      await commands.execute(
-        { heatTimeMon1: 0 },
-        { schedule: true, expected: slots },
-      )
-    ).status,
+    (await commands.execute({ heatTimeMon1: 0 }, { schedule: true })).status,
     'bridge_reported',
   );
   await set('Mon', '1', '23:59', '24:00');

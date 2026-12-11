@@ -6,15 +6,19 @@ Start with the owner's Homey Self-Hosted Server, RIKA PARO, bridge 5.3.0, mainbo
 
 ## Owner-reported physical results
 
-| Phase                                        | Checks passed |
-| -------------------------------------------- | ------------- |
-| 1. Installation, pairing and monitoring      | 13/13         |
-| 2. Bidirectional stove controls              | 9/9           |
-| 3. Supervised ignition, heating and shutdown | 7/7           |
-| 4. MultiAir pairing and independent control  | 15/15         |
-| **Total**                                    | **44/44**     |
+| Phase                                        | Checks passed           |
+| -------------------------------------------- | ----------------------- |
+| 1. Installation, pairing and monitoring      | 13/13                   |
+| 2. Bidirectional stove controls              | 9/9                     |
+| 3. Supervised ignition, heating and shutdown | 7/7                     |
+| 4. MultiAir pairing and independent control  | 15/15                   |
+| 5A. MultiAir UX and migration                | 12/12                   |
+| 5B. Heating schedule Flows                   | 12/12                   |
+| 5C. General Flow and Advanced Flow           | 18/18                   |
+| 6. Dedicated Homey schedule editor           | Withdrawn from V1 scope |
+| **Total completed**                          | **86/86**               |
 
-The owner reported zero functional failures on the reference installation. The testing identified two improvements: heating schedule Flow actions (OFH-013) and MultiAir regulation presentation (OFH-014). The new cards and picker are covered by automated simulation and await physical validation. On the next run, verify that an existing fan gains the picker without re-pairing and that power, speed regulation and trim stay independent. Check Auto and Manual Flow actions, restoration of the last observed manual level, and continuity of speed history on both fans.
+The owner reported zero functional failures on the reference installation. Phases 5A–5C were performed on development commit `93eb638e54caf3c8cf436fcbe48c75686528a7d0`. These are owner-reported physical results for the reference hardware. Automated tests run separately against mocks and loopback bridges.
 
 ## Install and collect logs on Homey Pro
 
@@ -58,7 +62,7 @@ npx --yes --package=homey@4.6.4 -- homey app run --remote
 7. Record the time of the request, HTTP acknowledgement or refusal, bridge setting readback, and physical stove response. Include an unready case when safely available. Verify an on request and actual ignition/heating are distinguishable.
 8. Create Flow and Advanced Flow examples for a state change, connection, threshold crossing and supported action. Verify no startup or duplicate heating event after reconnecting. Check the native on/off and setpoint cards.
 9. Pair only installed MultiAir fan positions. Compare on/off, Auto, all five manual speeds and trim against the bridge and stove. Change a fan's zone and verify it still follows only the original bridge.
-10. In app settings, open the weekly schedule. Test pending changes, discard, apply, activation, one- or two-slot capacity, adjacent times, overlapping times, a disabled slot and `24:00` end readback. Record if text-link cache and physical stove display disagree. Restore the original schedule at the end.
+10. Use Flow or Advanced Flow to set and clear heating slots. Check activation separately, exercise supported slot capacity, adjacent and overlapping times, and verify `24:00` end readback. Record any differences between bridge readback and the physical stove display. Restore the original schedule on the stove or through the Open Firenet web interface.
 11. Add all three widgets. Verify device selection, status and diagnostics, stale/unavailable states, light and dark mode, a narrow layout and control feedback. Test that selecting a second stove addresses that stove only.
 12. Check English, French, German, Italian, Spanish and Dutch where supported by the client. Look for clipped Flow arguments, mistranslated states, missing keys and broken placeholders.
 13. Verify Insights graphs for temperature, setpoint, heating percentages, fuel, operating time, maintenance and applicable fan values. Confirm disconnections produce gaps without synthetic zeros.

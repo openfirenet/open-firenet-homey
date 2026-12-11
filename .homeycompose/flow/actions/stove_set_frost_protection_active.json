@@ -1,0 +1,45 @@
+{
+  "title": {
+    "en": "Set frost protection",
+    "fr": "Régler la protection antigel",
+    "de": "Frostschutz einstellen",
+    "it": "Imposta protezione antigelo",
+    "es": "Ajustar protección antihielo",
+    "nl": "Vorstbeveiliging instellen"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=stove"
+    },
+    {
+      "name": "value",
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "true",
+          "label": {
+            "en": "Enabled",
+            "fr": "Activé",
+            "de": "Aktiviert",
+            "it": "Attivo",
+            "es": "Activado",
+            "nl": "Ingeschakeld"
+          }
+        },
+        {
+          "id": "false",
+          "label": {
+            "en": "Disabled",
+            "fr": "Désactivé",
+            "de": "Deaktiviert",
+            "it": "Disattivo",
+            "es": "Desactivado",
+            "nl": "Uitgeschakeld"
+          }
+        }
+      ]
+    }
+  ]
+}

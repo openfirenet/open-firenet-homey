@@ -1,6 +1,7 @@
 const Homey = require('homey');
 const { commandKeys, stoveCapabilities } = require('./capabilities');
 const { OpenFirenetError } = require('../../lib/open-firenet-error');
+const { triggerStoveFlows } = require('./flows');
 const {
   DEFAULT_POLL_INTERVAL_MS,
   validatePollInterval,
@@ -25,7 +26,11 @@ class StoveDevice extends Homey.Device {
         address: this.getStoreValue('address'),
         interval,
       },
-      (snapshot) => this.onObservation(snapshot),
+      (snapshot, event) =>
+        Promise.all([
+          this.onObservation(snapshot),
+          triggerStoveFlows(this, snapshot, event),
+        ]),
     );
   }
 
@@ -77,6 +82,10 @@ class StoveDevice extends Homey.Device {
         : 'connection';
       throw new Error(this.homey.__(`errors.${key}`), { cause: error });
     }
+  }
+
+  bridgeSnapshot() {
+    return this.homey.app.bridges.get(this.getData().id)?.coordinator.snapshot;
   }
 
   async onObservation(snapshot) {

@@ -1,0 +1,31 @@
+{
+  "title": {
+    "en": "Set setback temperature",
+    "fr": "Régler la température réduite",
+    "de": "Absenktemperatur einstellen",
+    "it": "Imposta temperatura ridotta",
+    "es": "Ajustar temperatura reducida",
+    "nl": "Verlaagde temperatuur instellen"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=stove"
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "min": 10,
+      "max": 25,
+      "title": {
+        "en": "Value",
+        "fr": "Valeur",
+        "de": "Wert",
+        "it": "Valore",
+        "es": "Valor",
+        "nl": "Waarde"
+      }
+    }
+  ]
+}

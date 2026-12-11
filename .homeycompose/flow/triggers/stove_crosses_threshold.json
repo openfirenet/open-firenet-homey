@@ -1,0 +1,129 @@
+{
+  "title": {
+    "en": "Reading crosses a threshold",
+    "fr": "Une mesure franchit un seuil",
+    "de": "Ein Messwert überschreitet eine Schwelle",
+    "it": "Un valore attraversa una soglia",
+    "es": "Una lectura cruza un umbral",
+    "nl": "Meting passeert een drempel"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=stove"
+    },
+    {
+      "name": "reading",
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "room",
+          "label": {
+            "en": "Room temperature",
+            "fr": "Température ambiante",
+            "de": "Raumtemperatur",
+            "it": "Temperatura ambiente",
+            "es": "Temperatura ambiente",
+            "nl": "Kamertemperatuur"
+          }
+        },
+        {
+          "id": "target",
+          "label": {
+            "en": "Target temperature",
+            "fr": "Température cible",
+            "de": "Solltemperatur",
+            "it": "Temperatura obiettivo",
+            "es": "Temperatura objetivo",
+            "nl": "Doeltemperatuur"
+          }
+        },
+        {
+          "id": "power",
+          "label": {
+            "en": "Heating power",
+            "fr": "Puissance de chauffe",
+            "de": "Heizleistung",
+            "it": "Potenza termica",
+            "es": "Potencia térmica",
+            "nl": "Verwarmingsvermogen"
+          }
+        },
+        {
+          "id": "actual",
+          "label": {
+            "en": "Actual heating power",
+            "fr": "Puissance réelle",
+            "de": "Aktuelle Heizleistung",
+            "it": "Potenza effettiva",
+            "es": "Potencia real",
+            "nl": "Actueel vermogen"
+          }
+        },
+        {
+          "id": "pellets",
+          "label": {
+            "en": "Pellets consumed",
+            "fr": "Granulés consommés",
+            "de": "Pelletverbrauch",
+            "it": "Pellet consumato",
+            "es": "Pellets consumidos",
+            "nl": "Verbruikte pellets"
+          }
+        },
+        {
+          "id": "maintenance",
+          "label": {
+            "en": "Service countdown",
+            "fr": "Avant entretien",
+            "de": "Bis zur Wartung",
+            "it": "Fino alla manutenzione",
+            "es": "Hasta mantenimiento",
+            "nl": "Tot onderhoud"
+          }
+        }
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "above",
+          "label": {
+            "en": "Above",
+            "fr": "Au-dessus",
+            "de": "Über",
+            "it": "Sopra",
+            "es": "Por encima",
+            "nl": "Boven"
+          }
+        },
+        {
+          "id": "below",
+          "label": {
+            "en": "Below",
+            "fr": "En dessous",
+            "de": "Unter",
+            "it": "Sotto",
+            "es": "Por debajo",
+            "nl": "Onder"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "title": {
+        "en": "Threshold",
+        "fr": "Seuil",
+        "de": "Schwelle",
+        "it": "Soglia",
+        "es": "Umbral",
+        "nl": "Drempel"
+      }
+    }
+  ]
+}

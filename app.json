@@ -24,6 +24,1485 @@
   "author": {
     "name": "Open Firenet for Homey contributors"
   },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "Reading crosses a threshold",
+          "fr": "Une mesure franchit un seuil",
+          "de": "Ein Messwert überschreitet eine Schwelle",
+          "it": "Un valore attraversa una soglia",
+          "es": "Una lectura cruza un umbral",
+          "nl": "Meting passeert een drempel"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "reading",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "room",
+                "label": {
+                  "en": "Room temperature",
+                  "fr": "Température ambiante",
+                  "de": "Raumtemperatur",
+                  "it": "Temperatura ambiente",
+                  "es": "Temperatura ambiente",
+                  "nl": "Kamertemperatuur"
+                }
+              },
+              {
+                "id": "target",
+                "label": {
+                  "en": "Target temperature",
+                  "fr": "Température cible",
+                  "de": "Solltemperatur",
+                  "it": "Temperatura obiettivo",
+                  "es": "Temperatura objetivo",
+                  "nl": "Doeltemperatuur"
+                }
+              },
+              {
+                "id": "power",
+                "label": {
+                  "en": "Heating power",
+                  "fr": "Puissance de chauffe",
+                  "de": "Heizleistung",
+                  "it": "Potenza termica",
+                  "es": "Potencia térmica",
+                  "nl": "Verwarmingsvermogen"
+                }
+              },
+              {
+                "id": "actual",
+                "label": {
+                  "en": "Actual heating power",
+                  "fr": "Puissance réelle",
+                  "de": "Aktuelle Heizleistung",
+                  "it": "Potenza effettiva",
+                  "es": "Potencia real",
+                  "nl": "Actueel vermogen"
+                }
+              },
+              {
+                "id": "pellets",
+                "label": {
+                  "en": "Pellets consumed",
+                  "fr": "Granulés consommés",
+                  "de": "Pelletverbrauch",
+                  "it": "Pellet consumato",
+                  "es": "Pellets consumidos",
+                  "nl": "Verbruikte pellets"
+                }
+              },
+              {
+                "id": "maintenance",
+                "label": {
+                  "en": "Service countdown",
+                  "fr": "Avant entretien",
+                  "de": "Bis zur Wartung",
+                  "it": "Fino alla manutenzione",
+                  "es": "Hasta mantenimiento",
+                  "nl": "Tot onderhoud"
+                }
+              }
+            ]
+          },
+          {
+            "name": "direction",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "above",
+                "label": {
+                  "en": "Above",
+                  "fr": "Au-dessus",
+                  "de": "Über",
+                  "it": "Sopra",
+                  "es": "Por encima",
+                  "nl": "Boven"
+                }
+              },
+              {
+                "id": "below",
+                "label": {
+                  "en": "Below",
+                  "fr": "En dessous",
+                  "de": "Unter",
+                  "it": "Sotto",
+                  "es": "Por debajo",
+                  "nl": "Onder"
+                }
+              }
+            ]
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold",
+              "fr": "Seuil",
+              "de": "Schwelle",
+              "it": "Soglia",
+              "es": "Umbral",
+              "nl": "Drempel"
+            }
+          }
+        ],
+        "id": "stove_crosses_threshold"
+      },
+      {
+        "title": {
+          "en": "Stove enters a state",
+          "fr": "Le poêle change d’état",
+          "de": "Ofen erreicht einen Zustand",
+          "it": "La stufa entra in uno stato",
+          "es": "La estufa entra en un estado",
+          "nl": "Kachel bereikt een status"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "selection",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "fr": "ArrÃªt",
+                  "de": "Aus",
+                  "it": "Spenta",
+                  "es": "Apagada",
+                  "nl": "Uit"
+                }
+              },
+              {
+                "id": "standby",
+                "label": {
+                  "en": "Standby",
+                  "fr": "Veille",
+                  "de": "Bereitschaft",
+                  "it": "Standby",
+                  "es": "En espera",
+                  "nl": "Stand-by"
+                }
+              },
+              {
+                "id": "ignition",
+                "label": {
+                  "en": "Ignition",
+                  "fr": "Allumage",
+                  "de": "ZÃ¼ndung",
+                  "it": "Accensione",
+                  "es": "Encendido",
+                  "nl": "Ontsteking"
+                }
+              },
+              {
+                "id": "flame_start",
+                "label": {
+                  "en": "Flame start",
+                  "fr": "DÃ©but de flamme",
+                  "de": "Flammenstart",
+                  "it": "Avvio fiamma",
+                  "es": "Inicio de llama",
+                  "nl": "Vlamstart"
+                }
+              },
+              {
+                "id": "heating",
+                "label": {
+                  "en": "Heating",
+                  "fr": "Chauffage",
+                  "de": "Heizen",
+                  "it": "Riscaldamento",
+                  "es": "CalefacciÃ³n",
+                  "nl": "Verwarmen"
+                }
+              },
+              {
+                "id": "cleaning",
+                "label": {
+                  "en": "Cleaning",
+                  "fr": "Nettoyage",
+                  "de": "Reinigung",
+                  "it": "Pulizia",
+                  "es": "Limpieza",
+                  "nl": "Reinigen"
+                }
+              },
+              {
+                "id": "burn_off",
+                "label": {
+                  "en": "Burn-off",
+                  "fr": "Fin de combustion",
+                  "de": "Ausbrand",
+                  "it": "Fine combustione",
+                  "es": "Fin de combustiÃ³n",
+                  "nl": "Uitbranden"
+                }
+              },
+              {
+                "id": "splitlog",
+                "label": {
+                  "en": "Log burning",
+                  "fr": "Combustion de bÃ»ches",
+                  "de": "Scheitholzbetrieb",
+                  "it": "Combustione legna",
+                  "es": "CombustiÃ³n de leÃ±a",
+                  "nl": "Houtverbranding"
+                }
+              },
+              {
+                "id": "splitlog_check",
+                "label": {
+                  "en": "Log check",
+                  "fr": "ContrÃ´le des bÃ»ches",
+                  "de": "ScheitholzprÃ¼fung",
+                  "it": "Controllo legna",
+                  "es": "ComprobaciÃ³n de leÃ±a",
+                  "nl": "Houtcontrole"
+                }
+              },
+              {
+                "id": "splitlog_refuel",
+                "label": {
+                  "en": "Add logs",
+                  "fr": "Ajouter des bÃ»ches",
+                  "de": "Holz nachlegen",
+                  "it": "Aggiungere legna",
+                  "es": "AÃ±adir leÃ±a",
+                  "nl": "Hout bijvullen"
+                }
+              },
+              {
+                "id": "splitlog_no_refuel",
+                "label": {
+                  "en": "Do not add logs",
+                  "fr": "Ne pas ajouter de bÃ»ches",
+                  "de": "Kein Holz nachlegen",
+                  "it": "Non aggiungere legna",
+                  "es": "No aÃ±adir leÃ±a",
+                  "nl": "Geen hout bijvullen"
+                }
+              },
+              {
+                "id": "unknown",
+                "label": {
+                  "en": "Unknown",
+                  "fr": "Inconnu",
+                  "de": "Unbekannt",
+                  "it": "Sconosciuto",
+                  "es": "Desconocido",
+                  "nl": "Onbekend"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "stove_enters_state"
+      },
+      {
+        "title": {
+          "en": "Stove event",
+          "fr": "Événement du poêle",
+          "de": "Ofenereignis",
+          "it": "Evento stufa",
+          "es": "Evento de estufa",
+          "nl": "Kachelgebeurtenis"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "event",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "requested",
+                "label": {
+                  "en": "Requested power changed",
+                  "fr": "Demande marche arrêt modifiée",
+                  "de": "Einschaltanforderung geändert",
+                  "it": "Richiesta di accensione cambiata",
+                  "es": "Solicitud de encendido modificada",
+                  "nl": "Aan-uitverzoek gewijzigd"
+                }
+              },
+              {
+                "id": "turned_on",
+                "label": {
+                  "en": "On requested",
+                  "fr": "Marche demandée",
+                  "de": "Einschalten angefordert",
+                  "it": "Accensione richiesta",
+                  "es": "Encendido solicitado",
+                  "nl": "Inschakelen gevraagd"
+                }
+              },
+              {
+                "id": "turned_off",
+                "label": {
+                  "en": "Off requested",
+                  "fr": "Arrêt demandé",
+                  "de": "Ausschalten angefordert",
+                  "it": "Spegnimento richiesto",
+                  "es": "Apagado solicitado",
+                  "nl": "Uitschakelen gevraagd"
+                }
+              },
+              {
+                "id": "mode",
+                "label": {
+                  "en": "Mode changed",
+                  "fr": "Mode modifié",
+                  "de": "Modus geändert",
+                  "it": "Modalità cambiata",
+                  "es": "Modo modificado",
+                  "nl": "Modus gewijzigd"
+                }
+              },
+              {
+                "id": "power",
+                "label": {
+                  "en": "Heating power changed",
+                  "fr": "Puissance modifiée",
+                  "de": "Heizleistung geändert",
+                  "it": "Potenza cambiata",
+                  "es": "Potencia modificada",
+                  "nl": "Verwarmingsvermogen gewijzigd"
+                }
+              },
+              {
+                "id": "eco",
+                "label": {
+                  "en": "Eco changed",
+                  "fr": "Mode éco modifié",
+                  "de": "Eco geändert",
+                  "it": "Eco cambiato",
+                  "es": "Eco modificado",
+                  "nl": "Eco gewijzigd"
+                }
+              },
+              {
+                "id": "schedule",
+                "label": {
+                  "en": "Schedule activation changed",
+                  "fr": "Activation du programme modifiée",
+                  "de": "Zeitplanaktivierung geändert",
+                  "it": "Attivazione programma cambiata",
+                  "es": "Activación del horario modificada",
+                  "nl": "Schema-activering gewijzigd"
+                }
+              },
+              {
+                "id": "state",
+                "label": {
+                  "en": "Stove state changed",
+                  "fr": "État du poêle modifié",
+                  "de": "Ofenzustand geändert",
+                  "it": "Stato della stufa cambiato",
+                  "es": "Estado de estufa modificado",
+                  "nl": "Kachelstatus gewijzigd"
+                }
+              },
+              {
+                "id": "ignition",
+                "label": {
+                  "en": "Ignition started",
+                  "fr": "Allumage démarré",
+                  "de": "Zündung gestartet",
+                  "it": "Accensione iniziata",
+                  "es": "Encendido iniciado",
+                  "nl": "Ontsteking gestart"
+                }
+              },
+              {
+                "id": "heating_started",
+                "label": {
+                  "en": "Heating started",
+                  "fr": "Chauffage démarré",
+                  "de": "Heizen gestartet",
+                  "it": "Riscaldamento iniziato",
+                  "es": "Calefacción iniciada",
+                  "nl": "Verwarmen gestart"
+                }
+              },
+              {
+                "id": "heating_stopped",
+                "label": {
+                  "en": "Heating stopped",
+                  "fr": "Chauffage arrêté",
+                  "de": "Heizen beendet",
+                  "it": "Riscaldamento terminato",
+                  "es": "Calefacción detenida",
+                  "nl": "Verwarmen gestopt"
+                }
+              },
+              {
+                "id": "combustion_started",
+                "label": {
+                  "en": "Combustion started",
+                  "fr": "Combustion démarrée",
+                  "de": "Verbrennung gestartet",
+                  "it": "Combustione iniziata",
+                  "es": "Combustión iniciada",
+                  "nl": "Verbranding gestart"
+                }
+              },
+              {
+                "id": "combustion_ended",
+                "label": {
+                  "en": "Combustion ended",
+                  "fr": "Combustion terminée",
+                  "de": "Verbrennung beendet",
+                  "it": "Combustione terminata",
+                  "es": "Combustión terminada",
+                  "nl": "Verbranding beëindigd"
+                }
+              },
+              {
+                "id": "error_appeared",
+                "label": {
+                  "en": "Error appeared",
+                  "fr": "Erreur apparue",
+                  "de": "Fehler aufgetreten",
+                  "it": "Errore apparso",
+                  "es": "Error detectado",
+                  "nl": "Fout verschenen"
+                }
+              },
+              {
+                "id": "error_cleared",
+                "label": {
+                  "en": "Error cleared",
+                  "fr": "Erreur effacée",
+                  "de": "Fehler behoben",
+                  "it": "Errore risolto",
+                  "es": "Error resuelto",
+                  "nl": "Fout opgeheven"
+                }
+              },
+              {
+                "id": "error_code",
+                "label": {
+                  "en": "Error code changed",
+                  "fr": "Code erreur modifié",
+                  "de": "Fehlercode geändert",
+                  "it": "Codice errore cambiato",
+                  "es": "Código de error modificado",
+                  "nl": "Foutcode gewijzigd"
+                }
+              },
+              {
+                "id": "warning",
+                "label": {
+                  "en": "Warning appeared or changed",
+                  "fr": "Avertissement apparu ou modifié",
+                  "de": "Warnung aufgetreten oder geändert",
+                  "it": "Avviso apparso o cambiato",
+                  "es": "Aviso detectado o modificado",
+                  "nl": "Waarschuwing verschenen of gewijzigd"
+                }
+              },
+              {
+                "id": "lid_opened",
+                "label": {
+                  "en": "Hopper lid opened",
+                  "fr": "Couvercle ouvert",
+                  "de": "Behälterdeckel geöffnet",
+                  "it": "Coperchio aperto",
+                  "es": "Tapa abierta",
+                  "nl": "Deksel geopend"
+                }
+              },
+              {
+                "id": "lid_closed",
+                "label": {
+                  "en": "Hopper lid closed",
+                  "fr": "Couvercle fermé",
+                  "de": "Behälterdeckel geschlossen",
+                  "it": "Coperchio chiuso",
+                  "es": "Tapa cerrada",
+                  "nl": "Deksel gesloten"
+                }
+              },
+              {
+                "id": "stove_lost",
+                "label": {
+                  "en": "Stove disconnected",
+                  "fr": "Poêle déconnecté",
+                  "de": "Ofen getrennt",
+                  "it": "Stufa disconnessa",
+                  "es": "Estufa desconectada",
+                  "nl": "Kachelverbinding verbroken"
+                }
+              },
+              {
+                "id": "stove_restored",
+                "label": {
+                  "en": "Stove reconnected",
+                  "fr": "Poêle reconnecté",
+                  "de": "Ofen wieder verbunden",
+                  "it": "Stufa riconnessa",
+                  "es": "Estufa reconectada",
+                  "nl": "Kachel opnieuw verbonden"
+                }
+              },
+              {
+                "id": "bridge_lost",
+                "label": {
+                  "en": "Bridge unreachable",
+                  "fr": "Passerelle inaccessible",
+                  "de": "Bridge nicht erreichbar",
+                  "it": "Bridge irraggiungibile",
+                  "es": "Puente inaccesible",
+                  "nl": "Bridge onbereikbaar"
+                }
+              },
+              {
+                "id": "bridge_restored",
+                "label": {
+                  "en": "Bridge reachable again",
+                  "fr": "Passerelle à nouveau accessible",
+                  "de": "Bridge wieder erreichbar",
+                  "it": "Bridge nuovamente raggiungibile",
+                  "es": "Puente accesible de nuevo",
+                  "nl": "Bridge weer bereikbaar"
+                }
+              },
+              {
+                "id": "target_reached",
+                "label": {
+                  "en": "Target temperature reached",
+                  "fr": "Température cible atteinte",
+                  "de": "Solltemperatur erreicht",
+                  "it": "Temperatura obiettivo raggiunta",
+                  "es": "Temperatura objetivo alcanzada",
+                  "nl": "Doeltemperatuur bereikt"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "stove_event"
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "Compare a reading",
+          "fr": "Comparer une mesure",
+          "de": "Messwert vergleichen",
+          "it": "Confrontare un valore",
+          "es": "Comparar una lectura",
+          "nl": "Meting vergelijken"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "reading",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "room",
+                "label": {
+                  "en": "Room temperature",
+                  "fr": "Température ambiante",
+                  "de": "Raumtemperatur",
+                  "it": "Temperatura ambiente",
+                  "es": "Temperatura ambiente",
+                  "nl": "Kamertemperatuur"
+                }
+              },
+              {
+                "id": "target",
+                "label": {
+                  "en": "Target temperature",
+                  "fr": "Température cible",
+                  "de": "Solltemperatur",
+                  "it": "Temperatura obiettivo",
+                  "es": "Temperatura objetivo",
+                  "nl": "Doeltemperatuur"
+                }
+              },
+              {
+                "id": "power",
+                "label": {
+                  "en": "Heating power",
+                  "fr": "Puissance de chauffe",
+                  "de": "Heizleistung",
+                  "it": "Potenza termica",
+                  "es": "Potencia térmica",
+                  "nl": "Verwarmingsvermogen"
+                }
+              },
+              {
+                "id": "actual",
+                "label": {
+                  "en": "Actual heating power",
+                  "fr": "Puissance réelle",
+                  "de": "Aktuelle Heizleistung",
+                  "it": "Potenza effettiva",
+                  "es": "Potencia real",
+                  "nl": "Actueel vermogen"
+                }
+              },
+              {
+                "id": "pellets",
+                "label": {
+                  "en": "Pellets consumed",
+                  "fr": "Granulés consommés",
+                  "de": "Pelletverbrauch",
+                  "it": "Pellet consumato",
+                  "es": "Pellets consumidos",
+                  "nl": "Verbruikte pellets"
+                }
+              },
+              {
+                "id": "maintenance",
+                "label": {
+                  "en": "Service countdown",
+                  "fr": "Avant entretien",
+                  "de": "Bis zur Wartung",
+                  "it": "Fino alla manutenzione",
+                  "es": "Hasta mantenimiento",
+                  "nl": "Tot onderhoud"
+                }
+              }
+            ]
+          },
+          {
+            "name": "direction",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "above",
+                "label": {
+                  "en": "Above",
+                  "fr": "Au-dessus",
+                  "de": "Über",
+                  "it": "Sopra",
+                  "es": "Por encima",
+                  "nl": "Boven"
+                }
+              },
+              {
+                "id": "below",
+                "label": {
+                  "en": "Below",
+                  "fr": "En dessous",
+                  "de": "Unter",
+                  "it": "Sotto",
+                  "es": "Por debajo",
+                  "nl": "Onder"
+                }
+              }
+            ]
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold",
+              "fr": "Seuil",
+              "de": "Schwelle",
+              "it": "Soglia",
+              "es": "Umbral",
+              "nl": "Drempel"
+            }
+          }
+        ],
+        "id": "stove_compare_reading"
+      },
+      {
+        "title": {
+          "en": "Stove is in a mode",
+          "fr": "Le poêle utilise un mode",
+          "de": "Ofen ist in einem Modus",
+          "it": "La stufa è in una modalità",
+          "es": "La estufa está en un modo",
+          "nl": "Kachel staat in een modus"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "selection",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "manual",
+                "label": {
+                  "en": "Manual",
+                  "fr": "Manuel",
+                  "de": "Manuell",
+                  "it": "Manuale",
+                  "es": "Manual",
+                  "nl": "Handmatig"
+                }
+              },
+              {
+                "id": "auto",
+                "label": {
+                  "en": "Auto",
+                  "fr": "Auto",
+                  "de": "Automatik",
+                  "it": "Auto",
+                  "es": "Auto",
+                  "nl": "Automatisch"
+                }
+              },
+              {
+                "id": "comfort",
+                "label": {
+                  "en": "Comfort",
+                  "fr": "Confort",
+                  "de": "Komfort",
+                  "it": "Comfort",
+                  "es": "Confort",
+                  "nl": "Comfort"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "stove_is_mode"
+      },
+      {
+        "title": {
+          "en": "Stove is in a state",
+          "fr": "Le poêle est dans un état",
+          "de": "Ofen ist in einem Zustand",
+          "it": "La stufa è in uno stato",
+          "es": "La estufa está en un estado",
+          "nl": "Kachel heeft een status"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "selection",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "fr": "ArrÃªt",
+                  "de": "Aus",
+                  "it": "Spenta",
+                  "es": "Apagada",
+                  "nl": "Uit"
+                }
+              },
+              {
+                "id": "standby",
+                "label": {
+                  "en": "Standby",
+                  "fr": "Veille",
+                  "de": "Bereitschaft",
+                  "it": "Standby",
+                  "es": "En espera",
+                  "nl": "Stand-by"
+                }
+              },
+              {
+                "id": "ignition",
+                "label": {
+                  "en": "Ignition",
+                  "fr": "Allumage",
+                  "de": "ZÃ¼ndung",
+                  "it": "Accensione",
+                  "es": "Encendido",
+                  "nl": "Ontsteking"
+                }
+              },
+              {
+                "id": "flame_start",
+                "label": {
+                  "en": "Flame start",
+                  "fr": "DÃ©but de flamme",
+                  "de": "Flammenstart",
+                  "it": "Avvio fiamma",
+                  "es": "Inicio de llama",
+                  "nl": "Vlamstart"
+                }
+              },
+              {
+                "id": "heating",
+                "label": {
+                  "en": "Heating",
+                  "fr": "Chauffage",
+                  "de": "Heizen",
+                  "it": "Riscaldamento",
+                  "es": "CalefacciÃ³n",
+                  "nl": "Verwarmen"
+                }
+              },
+              {
+                "id": "cleaning",
+                "label": {
+                  "en": "Cleaning",
+                  "fr": "Nettoyage",
+                  "de": "Reinigung",
+                  "it": "Pulizia",
+                  "es": "Limpieza",
+                  "nl": "Reinigen"
+                }
+              },
+              {
+                "id": "burn_off",
+                "label": {
+                  "en": "Burn-off",
+                  "fr": "Fin de combustion",
+                  "de": "Ausbrand",
+                  "it": "Fine combustione",
+                  "es": "Fin de combustiÃ³n",
+                  "nl": "Uitbranden"
+                }
+              },
+              {
+                "id": "splitlog",
+                "label": {
+                  "en": "Log burning",
+                  "fr": "Combustion de bÃ»ches",
+                  "de": "Scheitholzbetrieb",
+                  "it": "Combustione legna",
+                  "es": "CombustiÃ³n de leÃ±a",
+                  "nl": "Houtverbranding"
+                }
+              },
+              {
+                "id": "splitlog_check",
+                "label": {
+                  "en": "Log check",
+                  "fr": "ContrÃ´le des bÃ»ches",
+                  "de": "ScheitholzprÃ¼fung",
+                  "it": "Controllo legna",
+                  "es": "ComprobaciÃ³n de leÃ±a",
+                  "nl": "Houtcontrole"
+                }
+              },
+              {
+                "id": "splitlog_refuel",
+                "label": {
+                  "en": "Add logs",
+                  "fr": "Ajouter des bÃ»ches",
+                  "de": "Holz nachlegen",
+                  "it": "Aggiungere legna",
+                  "es": "AÃ±adir leÃ±a",
+                  "nl": "Hout bijvullen"
+                }
+              },
+              {
+                "id": "splitlog_no_refuel",
+                "label": {
+                  "en": "Do not add logs",
+                  "fr": "Ne pas ajouter de bÃ»ches",
+                  "de": "Kein Holz nachlegen",
+                  "it": "Non aggiungere legna",
+                  "es": "No aÃ±adir leÃ±a",
+                  "nl": "Geen hout bijvullen"
+                }
+              },
+              {
+                "id": "unknown",
+                "label": {
+                  "en": "Unknown",
+                  "fr": "Inconnu",
+                  "de": "Unbekannt",
+                  "it": "Sconosciuto",
+                  "es": "Desconocido",
+                  "nl": "Onbekend"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "stove_is_state"
+      },
+      {
+        "title": {
+          "en": "Stove status matches",
+          "fr": "Le poêle remplit une condition",
+          "de": "Ofen erfüllt eine Bedingung",
+          "it": "La stufa soddisfa una condizione",
+          "es": "La estufa cumple una condición",
+          "nl": "Kachel voldoet aan een voorwaarde"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "selection",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On requested",
+                  "fr": "Marche demandée",
+                  "de": "Einschalten angefordert",
+                  "it": "Accensione richiesta",
+                  "es": "Encendido solicitado",
+                  "nl": "Inschakelen gevraagd"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off requested",
+                  "fr": "Arrêt demandé",
+                  "de": "Ausschalten angefordert",
+                  "it": "Spegnimento richiesto",
+                  "es": "Apagado solicitado",
+                  "nl": "Uitschakelen gevraagd"
+                }
+              },
+              {
+                "id": "heating",
+                "label": {
+                  "en": "Heating",
+                  "fr": "Chauffage",
+                  "de": "Heizen",
+                  "it": "Riscaldamento",
+                  "es": "Calefacción",
+                  "nl": "Verwarmen"
+                }
+              },
+              {
+                "id": "combustion",
+                "label": {
+                  "en": "Combustion active",
+                  "fr": "Combustion active",
+                  "de": "Verbrennung aktiv",
+                  "it": "Combustione attiva",
+                  "es": "Combustión activa",
+                  "nl": "Verbranding actief"
+                }
+              },
+              {
+                "id": "error",
+                "label": {
+                  "en": "Error active",
+                  "fr": "Erreur active",
+                  "de": "Fehler aktiv",
+                  "it": "Errore attivo",
+                  "es": "Error activo",
+                  "nl": "Fout actief"
+                }
+              },
+              {
+                "id": "warning",
+                "label": {
+                  "en": "Warning active",
+                  "fr": "Avertissement actif",
+                  "de": "Warnung aktiv",
+                  "it": "Avviso attivo",
+                  "es": "Aviso activo",
+                  "nl": "Waarschuwing actief"
+                }
+              },
+              {
+                "id": "lid_open",
+                "label": {
+                  "en": "Hopper lid open",
+                  "fr": "Couvercle ouvert",
+                  "de": "Behälterdeckel offen",
+                  "it": "Coperchio aperto",
+                  "es": "Tapa abierta",
+                  "nl": "Deksel open"
+                }
+              },
+              {
+                "id": "lid_closed",
+                "label": {
+                  "en": "Hopper lid closed",
+                  "fr": "Couvercle fermé",
+                  "de": "Behälterdeckel geschlossen",
+                  "it": "Coperchio chiuso",
+                  "es": "Tapa cerrada",
+                  "nl": "Deksel dicht"
+                }
+              },
+              {
+                "id": "schedule",
+                "label": {
+                  "en": "Schedule enabled",
+                  "fr": "Programme activé",
+                  "de": "Zeitplan aktiv",
+                  "it": "Programma attivo",
+                  "es": "Horario activo",
+                  "nl": "Schema actief"
+                }
+              },
+              {
+                "id": "eco",
+                "label": {
+                  "en": "Eco enabled",
+                  "fr": "Éco activé",
+                  "de": "Eco aktiv",
+                  "it": "Eco attivo",
+                  "es": "Eco activo",
+                  "nl": "Eco actief"
+                }
+              },
+              {
+                "id": "frost",
+                "label": {
+                  "en": "Frost protection enabled",
+                  "fr": "Protection antigel activée",
+                  "de": "Frostschutz aktiv",
+                  "it": "Protezione antigelo attiva",
+                  "es": "Protección antihielo activa",
+                  "nl": "Vorstbeveiliging actief"
+                }
+              },
+              {
+                "id": "bridge",
+                "label": {
+                  "en": "Bridge reachable",
+                  "fr": "Passerelle accessible",
+                  "de": "Bridge erreichbar",
+                  "it": "Bridge raggiungibile",
+                  "es": "Puente accesible",
+                  "nl": "Bridge bereikbaar"
+                }
+              },
+              {
+                "id": "stove",
+                "label": {
+                  "en": "Stove connected",
+                  "fr": "Poêle connecté",
+                  "de": "Ofen verbunden",
+                  "it": "Stufa connessa",
+                  "es": "Estufa conectada",
+                  "nl": "Kachel verbonden"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "stove_status"
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Set baking temperature",
+          "fr": "Régler la température du four",
+          "de": "Backtemperatur einstellen",
+          "it": "Imposta temperatura del forno",
+          "es": "Ajustar temperatura del horno",
+          "nl": "Baktemperatuur instellen"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 130,
+            "max": 340,
+            "title": {
+              "en": "Value",
+              "fr": "Valeur",
+              "de": "Wert",
+              "it": "Valore",
+              "es": "Valor",
+              "nl": "Waarde"
+            }
+          }
+        ],
+        "id": "stove_set_bake_target_temperature"
+      },
+      {
+        "title": {
+          "en": "Set Eco mode",
+          "fr": "Régler le mode éco",
+          "de": "Eco-Modus einstellen",
+          "it": "Imposta modalità Eco",
+          "es": "Ajustar modo Eco",
+          "nl": "Ecomodus instellen"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "value",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "true",
+                "label": {
+                  "en": "Enabled",
+                  "fr": "Activé",
+                  "de": "Aktiviert",
+                  "it": "Attivo",
+                  "es": "Activado",
+                  "nl": "Ingeschakeld"
+                }
+              },
+              {
+                "id": "false",
+                "label": {
+                  "en": "Disabled",
+                  "fr": "Désactivé",
+                  "de": "Deaktiviert",
+                  "it": "Disattivo",
+                  "es": "Desactivado",
+                  "nl": "Uitgeschakeld"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "stove_set_eco_mode"
+      },
+      {
+        "title": {
+          "en": "Set frost protection",
+          "fr": "Régler la protection antigel",
+          "de": "Frostschutz einstellen",
+          "it": "Imposta protezione antigelo",
+          "es": "Ajustar protección antihielo",
+          "nl": "Vorstbeveiliging instellen"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "value",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "true",
+                "label": {
+                  "en": "Enabled",
+                  "fr": "Activé",
+                  "de": "Aktiviert",
+                  "it": "Attivo",
+                  "es": "Activado",
+                  "nl": "Ingeschakeld"
+                }
+              },
+              {
+                "id": "false",
+                "label": {
+                  "en": "Disabled",
+                  "fr": "Désactivé",
+                  "de": "Deaktiviert",
+                  "it": "Disattivo",
+                  "es": "Desactivado",
+                  "nl": "Uitgeschakeld"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "stove_set_frost_protection_active"
+      },
+      {
+        "title": {
+          "en": "Set frost temperature",
+          "fr": "Régler la température antigel",
+          "de": "Frostschutztemperatur einstellen",
+          "it": "Imposta temperatura antigelo",
+          "es": "Ajustar temperatura antihielo",
+          "nl": "Vorsttemperatuur instellen"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 4,
+            "max": 10,
+            "title": {
+              "en": "Value",
+              "fr": "Valeur",
+              "de": "Wert",
+              "it": "Valore",
+              "es": "Valor",
+              "nl": "Waarde"
+            }
+          }
+        ],
+        "id": "stove_set_frost_protection_temperature"
+      },
+      {
+        "title": {
+          "en": "Set schedule activation",
+          "fr": "Activer ou désactiver le programme",
+          "de": "Zeitplan ein- oder ausschalten",
+          "it": "Attiva o disattiva programma",
+          "es": "Activar o desactivar horario",
+          "nl": "Schema in- of uitschakelen"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "value",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "true",
+                "label": {
+                  "en": "Enabled",
+                  "fr": "Activé",
+                  "de": "Aktiviert",
+                  "it": "Attivo",
+                  "es": "Activado",
+                  "nl": "Ingeschakeld"
+                }
+              },
+              {
+                "id": "false",
+                "label": {
+                  "en": "Disabled",
+                  "fr": "Désactivé",
+                  "de": "Deaktiviert",
+                  "it": "Disattivo",
+                  "es": "Desactivado",
+                  "nl": "Uitgeschakeld"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "stove_set_heating_times_active"
+      },
+      {
+        "title": {
+          "en": "Set operating mode",
+          "fr": "Régler le mode",
+          "de": "Betriebsmodus einstellen",
+          "it": "Imposta modalità",
+          "es": "Ajustar modo",
+          "nl": "Bedrijfsmodus instellen"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "value",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "manual",
+                "label": {
+                  "en": "Manual",
+                  "fr": "Manuel",
+                  "de": "Manuell",
+                  "it": "Manuale",
+                  "es": "Manual",
+                  "nl": "Handmatig"
+                }
+              },
+              {
+                "id": "auto",
+                "label": {
+                  "en": "Auto",
+                  "fr": "Auto",
+                  "de": "Automatik",
+                  "it": "Auto",
+                  "es": "Auto",
+                  "nl": "Automatisch"
+                }
+              },
+              {
+                "id": "comfort",
+                "label": {
+                  "en": "Comfort",
+                  "fr": "Confort",
+                  "de": "Komfort",
+                  "it": "Comfort",
+                  "es": "Confort",
+                  "nl": "Comfort"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "stove_set_mode"
+      },
+      {
+        "title": {
+          "en": "Set heating power",
+          "fr": "Régler la puissance",
+          "de": "Heizleistung einstellen",
+          "it": "Imposta potenza termica",
+          "es": "Ajustar potencia térmica",
+          "nl": "Verwarmingsvermogen instellen"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 30,
+            "max": 100,
+            "title": {
+              "en": "Value",
+              "fr": "Valeur",
+              "de": "Wert",
+              "it": "Valore",
+              "es": "Valor",
+              "nl": "Waarde"
+            }
+          }
+        ],
+        "id": "stove_set_power_percent"
+      },
+      {
+        "title": {
+          "en": "Set room temperature offset",
+          "fr": "Régler la correction de température",
+          "de": "Raumtemperaturkorrektur einstellen",
+          "it": "Imposta correzione temperatura",
+          "es": "Ajustar corrección de temperatura",
+          "nl": "Kamertemperatuurcorrectie instellen"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": -4,
+            "max": 4,
+            "title": {
+              "en": "Value",
+              "fr": "Valeur",
+              "de": "Wert",
+              "it": "Valore",
+              "es": "Valor",
+              "nl": "Waarde"
+            }
+          }
+        ],
+        "id": "stove_set_room_temperature_offset"
+      },
+      {
+        "title": {
+          "en": "Set setback temperature",
+          "fr": "Régler la température réduite",
+          "de": "Absenktemperatur einstellen",
+          "it": "Imposta temperatura ridotta",
+          "es": "Ajustar temperatura reducida",
+          "nl": "Verlaagde temperatuur instellen"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 10,
+            "max": 25,
+            "title": {
+              "en": "Value",
+              "fr": "Valeur",
+              "de": "Wert",
+              "it": "Valore",
+              "es": "Valor",
+              "nl": "Waarde"
+            }
+          }
+        ],
+        "id": "stove_set_setback_temperature"
+      },
+      {
+        "title": {
+          "en": "Set thermostat power level",
+          "fr": "Régler le niveau du thermostat",
+          "de": "Thermostatleistungsstufe einstellen",
+          "it": "Imposta livello termostato",
+          "es": "Ajustar nivel del termostato",
+          "nl": "Thermostaatvermogensniveau instellen"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 1,
+            "max": 4,
+            "title": {
+              "en": "Value",
+              "fr": "Valeur",
+              "de": "Wert",
+              "it": "Valore",
+              "es": "Valor",
+              "nl": "Waarde"
+            }
+          }
+        ],
+        "id": "stove_set_thermostat_power_level"
+      }
+    ]
+  },
   "drivers": [
     {
       "name": {

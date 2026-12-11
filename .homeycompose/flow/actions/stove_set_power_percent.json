@@ -1,0 +1,31 @@
+{
+  "title": {
+    "en": "Set heating power",
+    "fr": "Régler la puissance",
+    "de": "Heizleistung einstellen",
+    "it": "Imposta potenza termica",
+    "es": "Ajustar potencia térmica",
+    "nl": "Verwarmingsvermogen instellen"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=stove"
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "min": 30,
+      "max": 100,
+      "title": {
+        "en": "Value",
+        "fr": "Valeur",
+        "de": "Wert",
+        "it": "Valore",
+        "es": "Valor",
+        "nl": "Waarde"
+      }
+    }
+  ]
+}

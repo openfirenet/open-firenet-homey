@@ -7,6 +7,7 @@ const { BridgeCommands } = require('../lib/bridge-commands');
 const { BridgeCoordinator } = require('../lib/bridge-coordinator');
 const { OpenFirenetError } = require('../lib/open-firenet-error');
 const paro = require('./fixtures/state-5.3.0-paro-v28.json');
+const paro52 = require('./fixtures/state-5.2.0-paro-v28.json');
 const domo = require('./fixtures/state-5.4.0.json');
 
 test('identifies a 5.3 PARO with V28 text controls and combination-stove telemetry', () => {
@@ -127,4 +128,110 @@ test('requires a complete V28 frame for extended writes and respects the bridge 
     code: 'stove_not_ready',
   });
   assert.equal(client.postControls.mock.callCount(), 1);
+});
+
+test('recognizes one-slot numeric and two-slot text links on the exact reviewed releases', () => {
+  for (const version of ['5.0.0', '5.1.0', '5.2.0']) {
+    const device = { ...paro52.device, version };
+    const text = normalizeState({ ...paro52, device });
+    const numeric = normalizeState({
+      ...paro52,
+      device,
+      version_frame: '?',
+      schedule_slots_per_day: 1,
+      stove: { ...paro52.stove, mainboard_version: '2.25' },
+    });
+    assert.equal(text.stove.numericLink, false, version);
+    assert.equal(text.stove.scheduleSlotsPerDay, 2, version);
+    assert.equal(supportsMultiAir(text), true, version);
+    assert.equal(writeAvailability(text, 'schedule'), 'supported', version);
+    assert.equal(numeric.stove.numericLink, true, version);
+    assert.equal(numeric.stove.scheduleSlotsPerDay, 1, version);
+    assert.equal(writeAvailability(numeric, 'schedule'), 'supported', version);
+    assert.equal(writeAvailability(numeric, 'multiair'), 'unsupported');
+    assert.equal(
+      writeAvailability(numeric, 'thermostat_power_level'),
+      'unsupported',
+    );
+  }
+});
+
+test('recognized bridge firmware still needs a valid link flag or verified capacity', () => {
+  for (const raw of [
+    { ...paro52, schedule_slots_per_day: undefined },
+    { ...paro52, schedule_slots_per_day: '2' },
+    { ...paro52, schedule_slots_per_day: 3 },
+    { ...paro52, numeric_link: null },
+    { ...paro52, device: { ...paro52.device, version: '5.4.0' } },
+  ]) {
+    const state = normalizeState(raw);
+    assert.equal(state.stove.numericLink, null);
+    assert.equal(writeAvailability(state, 'on'), 'unknown');
+  }
+  const disconnected = normalizeState({
+    ...paro52,
+    device: { ...paro52.device, connected: false },
+  });
+  assert.equal(disconnected.stove.numericLink, null);
+  assert.equal(writeAvailability(disconnected, 'on'), 'unavailable');
+});
+
+test('read-only fallback preserves compatible state and blocks all writes outside the reviewed releases', async (t) => {
+  let raw = paro52;
+  const mac = paro52.device.mac.toLowerCase();
+  const client = {
+    fetchState: async () => raw,
+    fetchSchedule: t.mock.fn(),
+    postControls: t.mock.fn(),
+    postSchedule: t.mock.fn(),
+  };
+  const coordinator = new BridgeCoordinator(client, { expectedMac: mac });
+  const commands = new BridgeCommands(client, coordinator, mac);
+  t.after(() => {
+    commands.dispose();
+    coordinator.dispose();
+  });
+  for (const version of ['4.9.1', '5.2.1', '5.4.1', '6.0.0']) {
+    raw = {
+      ...paro52,
+      device: { ...paro52.device, version },
+      ...(version !== '4.9.1' && { numeric_link: false }),
+    };
+    const snapshot = await coordinator.refresh();
+    assert.equal(snapshot.state.telemetry.roomTemperatureC, 22.5);
+    assert.equal(snapshot.stoveConnected, true);
+    await assert.rejects(commands.execute({ mode: 'manual' }), {
+      code: 'unsupported_command',
+    });
+    await assert.rejects(
+      commands.execute({ heatTimeMon1: 6300800 }, { schedule: true }),
+      { code: 'unsupported_command' },
+    );
+  }
+  assert.equal(client.postControls.mock.callCount(), 0);
+  assert.equal(client.fetchSchedule.mock.callCount(), 0);
+  assert.equal(client.postSchedule.mock.callCount(), 0);
+});
+
+test('brand-scoped fan eligibility and baking stay independent of reported fields', () => {
+  const state = normalizeState(domo);
+  assert.equal(
+    writeAvailability(state, 'bake_target_temperature'),
+    'supported',
+  );
+
+  state.stove = { ...state.stove, brand: 'ANIMO', modelId: 23 };
+  assert.equal(
+    writeAvailability(state, 'bake_target_temperature'),
+    'unsupported',
+  );
+  assert.equal(supportsMultiAir(state), false);
+  assert.equal(supportsMultiAir(state, true), true);
+
+  state.stove.modelId = 4;
+  assert.equal(supportsMultiAir(state), false);
+  state.stove.modelId = 5;
+  assert.equal(supportsMultiAir(state), true);
+  state.stove.mainboardVersion = '2.30';
+  assert.equal(supportsMultiAir(state, true), false);
 });

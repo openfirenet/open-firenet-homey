@@ -7,6 +7,7 @@ const { test } = require('node:test');
 const { runInNewContext } = require('node:vm');
 const example = require('./fixtures/state-5.4.0.json');
 const paro = require('./fixtures/state-5.3.0-paro-v28.json');
+const paro52 = require('./fixtures/state-5.2.0-paro-v28.json');
 const week = require('./fixtures/schedule.json');
 
 function loadHomeyClass(path, sdk) {
@@ -397,7 +398,7 @@ async function exerciseBridge(t, fixture) {
   assert.equal(app.bridges.get(second.state.device.mac), undefined);
 }
 
-for (const fixture of [example, paro]) {
+for (const fixture of [example, paro, paro52]) {
   test(`paired stoves, fans, Flow and schedule share state on ${fixture.device.version}`, (t) =>
     exerciseBridge(t, fixture));
 }

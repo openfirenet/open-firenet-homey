@@ -34,15 +34,20 @@ test('packed slots preserve exact valid boundaries and reject malformed times', 
   }
 });
 
-function setup(t, numeric = false) {
+function setup(t, numeric = false, bridgeVersion = state.device.version) {
   const raw = numeric
     ? {
         ...state,
+        device: { ...state.device, version: bridgeVersion },
         stove: { ...state.stove, mainboard_version: '2.25' },
-        numeric_link: true,
+        version_frame: '?',
         schedule_slots_per_day: 1,
       }
     : state;
+  if (numeric) {
+    if (bridgeVersion === '5.4.0') raw.numeric_link = true;
+    else delete raw.numeric_link;
+  }
   const schedule = globalThis.structuredClone(fixture);
   if (numeric) schedule.slots_per_day = 1;
   const client = {
@@ -115,6 +120,21 @@ test('numeric schedules expose one slot per day and preserve midnight writes', a
   );
   await set('Mon', '1', '23:59', '24:00');
   assert.deepEqual(client.postSchedule.mock.calls.at(-1).arguments[0], {
+    heatTimeMon1: 23592400,
+  });
+});
+
+test('the earliest write-compatible bridge supports numeric schedule readback without a link flag', async (t) => {
+  const { set, client, schedule } = setup(t, true, '5.0.0');
+  const originalSlots = { ...schedule.slots };
+  await assert.rejects(set('weekdays', '2', '06:30', '08:00'), {
+    code: 'schedule_slot',
+  });
+  assert.equal(client.postSchedule.mock.callCount(), 0);
+  assert.equal(await set('Mon', '1', '23:59', '24:00'), true);
+  assert.equal(client.postSchedule.mock.callCount(), 1);
+  assert.deepEqual(schedule.slots, {
+    ...originalSlots,
     heatTimeMon1: 23592400,
   });
 });

@@ -1,5 +1,18 @@
 [
   {
+    "id": "multiair_override",
+    "type": "checkbox",
+    "label": {
+      "en": "MultiAir installed on another model",
+      "fr": "MultiAir installé sur un autre modèle",
+      "de": "MultiAir auf anderem Modell installiert",
+      "it": "MultiAir installato su un altro modello",
+      "es": "MultiAir instalado en otro modelo",
+      "nl": "MultiAir geïnstalleerd op een ander model"
+    },
+    "value": false
+  },
+  {
     "id": "poll_interval",
     "type": "number",
     "label": {

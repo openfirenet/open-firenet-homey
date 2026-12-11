@@ -1,4 +1,5 @@
 {
+  "fan": { "name": "Ventilador MultiAir" },
   "stove": {
     "name": "Estufa Open Firenet"
   },

@@ -37,3 +37,7 @@ The command queue allows eight pending requests per bridge, including the active
 ## Bridge address discovery
 
 Pairing uses manual address entry. The firmware advertises a generic HTTP service and fixed hostname without a bridge-specific TXT identifier. Homey's official mDNS strategy needs a stable, unique result ID. MAC/OUI discovery cannot distinguish this firmware from other ESP32 products. A successful pairing verifies the product and station MAC through a read-only state request. DHCP address changes can be repaired by entering the new address. The repair verifies the same MAC before persisting the address. A hostname works when Homey can resolve it on the LAN. [Homey discovery](https://apps.developer.homey.app/wireless/wi-fi/discovery)
+
+## MultiAir devices
+
+Owners select the installed fan positions while pairing. Supported brand/model combinations and an explicit stove setting enable the pairing choices. Fan fields alone provide no evidence of installed hardware. Fan writes provisionally require bridge 5.4.0 and text-link 2.29 V3. Removing the paired stove leaves its Homey fan entries unavailable and detaches them from monitoring. Remove those entries or restart the app after pairing the same bridge again to restore them.

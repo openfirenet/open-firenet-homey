@@ -1,4 +1,5 @@
 {
+  "fan": { "name": "MultiAir-ventilator" },
   "stove": {
     "name": "Open Firenet-kachel"
   },

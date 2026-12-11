@@ -39,8 +39,14 @@ class StoveDevice extends Homey.Device {
     this.#pending = null;
   }
 
-  onDeleted() {
+  async onDeleted() {
     this.onUninit();
+    const fans = this.homey.drivers.getDriver('multiair').getDevices();
+    await Promise.all(
+      fans
+        .filter((fan) => fan.getData().mac === this.getData().id)
+        .map((fan) => fan.parentRemoved()),
+    );
   }
 
   onSettings({ newSettings, changedKeys }) {
@@ -56,11 +62,11 @@ class StoveDevice extends Homey.Device {
     );
   }
 
-  async sendCommand(command) {
+  async sendCommand(command, options) {
     const bridge = this.homey.app.bridges.get(this.getData().id);
     if (!bridge) throw new Error(this.homey.__('errors.connection'));
     try {
-      const result = await bridge.commands.execute(command);
+      const result = await bridge.commands.execute(command, options);
       if (!['bridge_reported', 'unchanged'].includes(result.status)) {
         throw new OpenFirenetError(
           'unconfirmed',

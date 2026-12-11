@@ -1,0 +1,27 @@
+{
+  "name": {
+    "en": "MultiAir fan",
+    "fr": "Ventilateur MultiAir",
+    "de": "MultiAir-Lüfter",
+    "it": "Ventola MultiAir",
+    "es": "Ventilador MultiAir",
+    "nl": "MultiAir-ventilator"
+  },
+  "class": "fan",
+  "platforms": ["local"],
+  "connectivity": ["lan"],
+  "capabilities": ["onoff", "multiair_auto", "multiair_speed", "multiair_trim"],
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

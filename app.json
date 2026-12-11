@@ -28,6 +28,71 @@
     "triggers": [
       {
         "title": {
+          "en": "MultiAir setting changed",
+          "fr": "Réglage MultiAir modifié",
+          "de": "MultiAir-Einstellung geändert",
+          "it": "Impostazione MultiAir cambiata",
+          "es": "Ajuste MultiAir modificado",
+          "nl": "MultiAir-instelling gewijzigd"
+        },
+        "titleFormatted": {
+          "en": "MultiAir setting changed [[field]]",
+          "fr": "Réglage MultiAir modifié [[field]]",
+          "de": "MultiAir-Einstellung geändert [[field]]",
+          "it": "Impostazione MultiAir cambiata [[field]]",
+          "es": "Ajuste MultiAir modificado [[field]]",
+          "nl": "MultiAir-instelling gewijzigd [[field]]"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=multiair"
+          },
+          {
+            "name": "field",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "active",
+                "label": {
+                  "en": "Power",
+                  "fr": "Marche arrêt",
+                  "de": "Ein/Aus",
+                  "it": "Accensione",
+                  "es": "Encendido",
+                  "nl": "Aan/uit"
+                }
+              },
+              {
+                "id": "level",
+                "label": {
+                  "en": "Speed or mode",
+                  "fr": "Vitesse ou mode",
+                  "de": "Drehzahl oder Modus",
+                  "it": "Velocità o modalità",
+                  "es": "Velocidad o modo",
+                  "nl": "Snelheid of modus"
+                }
+              },
+              {
+                "id": "trimPercent",
+                "label": {
+                  "en": "Trim",
+                  "fr": "Ajustement",
+                  "de": "Korrektur",
+                  "it": "Correzione",
+                  "es": "Corrección",
+                  "nl": "Correctie"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "multiair_changed"
+      },
+      {
+        "title": {
           "en": "Reading crosses a threshold",
           "fr": "Une mesure franchit un seuil",
           "de": "Ein Messwert überschreitet eine Schwelle",
@@ -604,6 +669,71 @@
     "conditions": [
       {
         "title": {
+          "en": "MultiAir status matches",
+          "fr": "État MultiAir correspondant",
+          "de": "MultiAir-Zustand prüfen",
+          "it": "Verifica stato MultiAir",
+          "es": "Comprobar estado MultiAir",
+          "nl": "MultiAir-status controleren"
+        },
+        "titleFormatted": {
+          "en": "MultiAir status matches [[selection]]",
+          "fr": "État MultiAir correspondant [[selection]]",
+          "de": "MultiAir-Zustand prüfen [[selection]]",
+          "it": "Verifica stato MultiAir [[selection]]",
+          "es": "Comprobar estado MultiAir [[selection]]",
+          "nl": "MultiAir-status controleren [[selection]]"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=multiair"
+          },
+          {
+            "name": "selection",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "fr": "Marche",
+                  "de": "Ein",
+                  "it": "Accesa",
+                  "es": "Encendido",
+                  "nl": "Aan"
+                }
+              },
+              {
+                "id": "auto",
+                "label": {
+                  "en": "Automatic",
+                  "fr": "Automatique",
+                  "de": "Automatisch",
+                  "it": "Automatica",
+                  "es": "Automático",
+                  "nl": "Automatisch"
+                }
+              },
+              {
+                "id": "manual",
+                "label": {
+                  "en": "Manual",
+                  "fr": "Manuel",
+                  "de": "Manuell",
+                  "it": "Manuale",
+                  "es": "Manual",
+                  "nl": "Handmatig"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "multiair_is"
+      },
+      {
+        "title": {
           "en": "Compare a reading",
           "fr": "Comparer une mesure",
           "de": "Messwert vergleichen",
@@ -1116,6 +1246,124 @@
     "actions": [
       {
         "title": {
+          "en": "Set MultiAir mode",
+          "fr": "Régler le mode MultiAir",
+          "de": "MultiAir-Modus einstellen",
+          "it": "Imposta modalità MultiAir",
+          "es": "Ajustar modo MultiAir",
+          "nl": "MultiAir-modus instellen"
+        },
+        "titleFormatted": {
+          "en": "Set MultiAir mode [[value]]",
+          "fr": "Régler le mode MultiAir [[value]]",
+          "de": "MultiAir-Modus einstellen [[value]]",
+          "it": "Imposta modalità MultiAir [[value]]",
+          "es": "Ajustar modo MultiAir [[value]]",
+          "nl": "MultiAir-modus instellen [[value]]"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=multiair"
+          },
+          {
+            "name": "value",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "auto",
+                "label": {
+                  "en": "Automatic",
+                  "fr": "Automatique",
+                  "de": "Automatisch",
+                  "it": "Automatica",
+                  "es": "Automático",
+                  "nl": "Automatisch"
+                }
+              },
+              {
+                "id": "manual",
+                "label": {
+                  "en": "Manual",
+                  "fr": "Manuel",
+                  "de": "Manuell",
+                  "it": "Manuale",
+                  "es": "Manual",
+                  "nl": "Handmatig"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_multiair_auto"
+      },
+      {
+        "title": {
+          "en": "Set MultiAir speed",
+          "fr": "Régler la vitesse MultiAir",
+          "de": "MultiAir-Drehzahl einstellen",
+          "it": "Imposta velocità MultiAir",
+          "es": "Ajustar velocidad MultiAir",
+          "nl": "MultiAir-snelheid instellen"
+        },
+        "titleFormatted": {
+          "en": "Set MultiAir speed [[value]]",
+          "fr": "Régler la vitesse MultiAir [[value]]",
+          "de": "MultiAir-Drehzahl einstellen [[value]]",
+          "it": "Imposta velocità MultiAir [[value]]",
+          "es": "Ajustar velocidad MultiAir [[value]]",
+          "nl": "MultiAir-snelheid instellen [[value]]"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=multiair"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 20,
+            "max": 100
+          }
+        ],
+        "id": "set_multiair_speed"
+      },
+      {
+        "title": {
+          "en": "Set MultiAir trim",
+          "fr": "Régler la correction MultiAir",
+          "de": "MultiAir-Korrektur einstellen",
+          "it": "Imposta correzione MultiAir",
+          "es": "Ajustar corrección MultiAir",
+          "nl": "MultiAir-correctie instellen"
+        },
+        "titleFormatted": {
+          "en": "Set MultiAir trim [[value]]",
+          "fr": "Régler la correction MultiAir [[value]]",
+          "de": "MultiAir-Korrektur einstellen [[value]]",
+          "it": "Imposta correzione MultiAir [[value]]",
+          "es": "Ajustar corrección MultiAir [[value]]",
+          "nl": "MultiAir-correctie instellen [[value]]"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=multiair"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": -30,
+            "max": 30
+          }
+        ],
+        "id": "set_multiair_trim"
+      },
+      {
+        "title": {
           "en": "Set baking temperature",
           "fr": "Régler la température du four",
           "de": "Backtemperatur einstellen",
@@ -1506,6 +1754,43 @@
   "drivers": [
     {
       "name": {
+        "en": "MultiAir fan",
+        "fr": "Ventilateur MultiAir",
+        "de": "MultiAir-Lüfter",
+        "it": "Ventola MultiAir",
+        "es": "Ventilador MultiAir",
+        "nl": "MultiAir-ventilator"
+      },
+      "class": "fan",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [
+        "onoff",
+        "multiair_auto",
+        "multiair_speed",
+        "multiair_trim"
+      ],
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "multiair"
+    },
+    {
+      "name": {
         "en": "Open Firenet stove",
         "fr": "Poêle Open Firenet",
         "de": "Open Firenet Ofen",
@@ -1610,6 +1895,19 @@
       ],
       "id": "stove",
       "settings": [
+        {
+          "id": "multiair_override",
+          "type": "checkbox",
+          "label": {
+            "en": "MultiAir installed on another model",
+            "fr": "MultiAir installé sur un autre modèle",
+            "de": "MultiAir auf anderem Modell installiert",
+            "it": "MultiAir installato su un altro modello",
+            "es": "MultiAir instalado en otro modelo",
+            "nl": "MultiAir geïnstalleerd op een ander model"
+          },
+          "value": false
+        },
         {
           "id": "poll_interval",
           "type": "number",
@@ -1869,6 +2167,60 @@
       "units": {
         "en": "min"
       }
+    },
+    "multiair_auto": {
+      "type": "boolean",
+      "title": {
+        "en": "Automatic speed",
+        "fr": "Vitesse automatique",
+        "de": "Automatische Drehzahl",
+        "it": "Velocità automatica",
+        "es": "Velocidad automática",
+        "nl": "Automatische snelheid"
+      },
+      "uiComponent": "toggle",
+      "getable": true,
+      "setable": true
+    },
+    "multiair_speed": {
+      "type": "number",
+      "title": {
+        "en": "Fan speed",
+        "fr": "Vitesse du ventilateur",
+        "de": "Lüfterdrehzahl",
+        "it": "Velocità ventola",
+        "es": "Velocidad del ventilador",
+        "nl": "Ventilatorsnelheid"
+      },
+      "units": {
+        "en": "%"
+      },
+      "uiComponent": "slider",
+      "min": 20,
+      "max": 100,
+      "step": 20,
+      "getable": true,
+      "setable": true
+    },
+    "multiair_trim": {
+      "type": "number",
+      "title": {
+        "en": "Convection trim",
+        "fr": "Ajustement de convection",
+        "de": "Konvektionskorrektur",
+        "it": "Correzione convezione",
+        "es": "Corrección de convección",
+        "nl": "Convectiecorrectie"
+      },
+      "units": {
+        "en": "%"
+      },
+      "uiComponent": "slider",
+      "min": -30,
+      "max": 30,
+      "step": 5,
+      "getable": true,
+      "setable": true
     },
     "operating_mode": {
       "type": "enum",

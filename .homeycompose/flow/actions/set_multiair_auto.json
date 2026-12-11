@@ -1,0 +1,53 @@
+{
+  "title": {
+    "en": "Set MultiAir mode",
+    "fr": "Régler le mode MultiAir",
+    "de": "MultiAir-Modus einstellen",
+    "it": "Imposta modalità MultiAir",
+    "es": "Ajustar modo MultiAir",
+    "nl": "MultiAir-modus instellen"
+  },
+  "titleFormatted": {
+    "en": "Set MultiAir mode [[value]]",
+    "fr": "Régler le mode MultiAir [[value]]",
+    "de": "MultiAir-Modus einstellen [[value]]",
+    "it": "Imposta modalità MultiAir [[value]]",
+    "es": "Ajustar modo MultiAir [[value]]",
+    "nl": "MultiAir-modus instellen [[value]]"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=multiair"
+    },
+    {
+      "name": "value",
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "it": "Automatica",
+            "es": "Automático",
+            "nl": "Automatisch"
+          }
+        },
+        {
+          "id": "manual",
+          "label": {
+            "en": "Manual",
+            "fr": "Manuel",
+            "de": "Manuell",
+            "it": "Manuale",
+            "es": "Manual",
+            "nl": "Handmatig"
+          }
+        }
+      ]
+    }
+  ]
+}

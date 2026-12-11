@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Automatic speed",
+    "fr": "Vitesse automatique",
+    "de": "Automatische Drehzahl",
+    "it": "Velocità automatica",
+    "es": "Velocidad automática",
+    "nl": "Automatische snelheid"
+  },
+  "uiComponent": "toggle",
+  "getable": true,
+  "setable": true
+}

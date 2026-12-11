@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Fan speed",
+    "fr": "Vitesse du ventilateur",
+    "de": "Lüfterdrehzahl",
+    "it": "Velocità ventola",
+    "es": "Velocidad del ventilador",
+    "nl": "Ventilatorsnelheid"
+  },
+  "units": {
+    "en": "%"
+  },
+  "uiComponent": "slider",
+  "min": 20,
+  "max": 100,
+  "step": 20,
+  "getable": true,
+  "setable": true
+}

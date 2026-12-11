@@ -1,0 +1,20 @@
+{
+  "stove": {
+    "name": "Open Firenet-kachel"
+  },
+  "pair": {
+    "address": "IP-adres of hostnaam van de bridge",
+    "submit": "Doorgaan"
+  },
+  "errors": {
+    "invalid_endpoint": "Voer een geldig IP-adres of een geldige hostnaam in.",
+    "incompatible_api": "Op dit adres reageert geen Open Firenet-bridge.",
+    "missing_identity": "De bridge heeft geen geldig MAC-adres gemeld.",
+    "identity_mismatch": "Dit adres hoort bij een andere bridge.",
+    "duplicate_bridge": "Deze bridge is al gekoppeld.",
+    "hostname_refused": "De bridge heeft de hostnaam geweigerd. Controleer de toegangsinstellingen.",
+    "busy": "Er is al een verzoek bezig.",
+    "connection": "Kan de bridge of kachel niet bereiken.",
+    "poll_interval": "Voer een peilinterval tussen 1000 en 60000 milliseconden in."
+  }
+}

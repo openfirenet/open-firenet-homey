@@ -1,0 +1,20 @@
+{
+  "stove": {
+    "name": "Poêle Open Firenet"
+  },
+  "pair": {
+    "address": "Adresse IP ou nom d’hôte de la passerelle",
+    "submit": "Continuer"
+  },
+  "errors": {
+    "invalid_endpoint": "Saisissez une adresse IP ou un nom d’hôte valide.",
+    "incompatible_api": "Cette adresse ne correspond pas à une passerelle Open Firenet.",
+    "missing_identity": "La passerelle n’a pas fourni d’adresse MAC valide.",
+    "identity_mismatch": "Cette adresse appartient à une autre passerelle.",
+    "duplicate_bridge": "Cette passerelle est déjà associée.",
+    "hostname_refused": "La passerelle refuse ce nom d’hôte. Vérifiez ses paramètres d’accès.",
+    "busy": "Une requête est déjà en cours.",
+    "connection": "Impossible de joindre la passerelle ou le poêle.",
+    "poll_interval": "Saisissez un intervalle compris entre 1000 et 60000 millisecondes."
+  }
+}

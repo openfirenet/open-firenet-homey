@@ -1,0 +1,20 @@
+{
+  "stove": {
+    "name": "Open Firenet stove"
+  },
+  "pair": {
+    "address": "Bridge IP address or hostname",
+    "submit": "Continue"
+  },
+  "errors": {
+    "invalid_endpoint": "Enter a valid bridge IP address or hostname.",
+    "incompatible_api": "This address did not respond as an Open Firenet bridge.",
+    "missing_identity": "The bridge did not report a valid MAC address.",
+    "identity_mismatch": "This address belongs to a different bridge.",
+    "duplicate_bridge": "This bridge is already paired.",
+    "hostname_refused": "The bridge refused this hostname. Check the bridge access settings.",
+    "busy": "A request is already in progress.",
+    "connection": "Unable to connect to the bridge or stove.",
+    "poll_interval": "Enter a polling interval between 1000 and 60000 milliseconds."
+  }
+}

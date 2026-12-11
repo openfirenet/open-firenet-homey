@@ -1,0 +1,20 @@
+{
+  "stove": {
+    "name": "Open Firenet Ofen"
+  },
+  "pair": {
+    "address": "IP-Adresse oder Hostname der Bridge",
+    "submit": "Weiter"
+  },
+  "errors": {
+    "invalid_endpoint": "Gib eine gültige IP-Adresse oder einen gültigen Hostnamen ein.",
+    "incompatible_api": "Unter dieser Adresse antwortet keine Open Firenet Bridge.",
+    "missing_identity": "Die Bridge meldet keine gültige MAC-Adresse.",
+    "identity_mismatch": "Diese Adresse gehört zu einer anderen Bridge.",
+    "duplicate_bridge": "Diese Bridge ist bereits gekoppelt.",
+    "hostname_refused": "Die Bridge lehnt den Hostnamen ab. Prüfe ihre Zugriffseinstellungen.",
+    "busy": "Eine Anfrage läuft bereits.",
+    "connection": "Bridge oder Ofen ist nicht erreichbar.",
+    "poll_interval": "Gib ein Abfrageintervall von 1000 bis 60000 Millisekunden ein."
+  }
+}

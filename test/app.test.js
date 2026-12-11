@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
+const { createRequire } = require('node:module');
 const { test } = require('node:test');
 const { runInNewContext } = require('node:vm');
 
@@ -8,18 +9,22 @@ test('the entry point exports an instantiable Homey app', () => {
 
   const appModule = { exports: {} };
   const entryPoint = require.resolve('..');
+  const requireFromApp = createRequire(entryPoint);
   runInNewContext(
     readFileSync(entryPoint, 'utf8'),
     {
       module: appModule,
       require(moduleName) {
-        assert.equal(moduleName, 'homey');
-        return { App };
+        return moduleName === 'homey' ? { App } : requireFromApp(moduleName);
       },
     },
     { filename: entryPoint },
   );
 
   const HomeyApp = appModule.exports;
-  assert.ok(new HomeyApp() instanceof App);
+  const app = new HomeyApp();
+  assert.ok(app instanceof App);
+  app.onInit();
+  assert.equal(app.bridges.get('unknown'), undefined);
+  app.onUninit();
 });

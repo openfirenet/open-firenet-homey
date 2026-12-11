@@ -1,0 +1,73 @@
+const Homey = require('homey');
+const { OpenFirenetError } = require('../../lib/open-firenet-error');
+
+class StoveDriver extends Homey.Driver {
+  onPair(session) {
+    this.bindAddress(session, async (address, signal) => {
+      const { bridge, stove } = await this.homey.app.bridges.verify(address, {
+        signal,
+      });
+      if (
+        this.getDevices().some((device) => device.getData().id === bridge.mac)
+      ) {
+        throw new OpenFirenetError(
+          'duplicate_bridge',
+          'This bridge is already paired.',
+        );
+      }
+      return {
+        name:
+          [stove.brand, stove.modelName].filter(Boolean).join(' ') ||
+          this.homey.__('stove.name'),
+        data: { id: bridge.mac },
+        store: { address },
+      };
+    });
+  }
+
+  onRepair(session, device) {
+    this.bindAddress(session, async (address, signal) => {
+      await this.homey.app.bridges.repair(device.getData().id, address, {
+        persist: (value) => device.setStoreValue('address', value),
+        signal,
+      });
+    });
+  }
+
+  bindAddress(session, submit) {
+    const lifetime = new globalThis.AbortController();
+    let pending = false;
+    session.setHandler('disconnect', () => lifetime.abort());
+    session.setHandler('address', async (value) => {
+      if (pending) throw new Error(this.homey.__('errors.busy'));
+      pending = true;
+      try {
+        return await submit(
+          typeof value === 'string' ? value.trim() : value,
+          lifetime.signal,
+        );
+      } catch (error) {
+        if (!(error instanceof OpenFirenetError)) this.error(error);
+        const messages = [
+          'invalid_endpoint',
+          'incompatible_api',
+          'missing_identity',
+          'identity_mismatch',
+          'duplicate_bridge',
+          'hostname_refused',
+          'busy',
+        ];
+        throw new Error(
+          this.homey.__(
+            `errors.${messages.includes(error.code) ? error.code : 'connection'}`,
+          ),
+          { cause: error },
+        );
+      } finally {
+        pending = false;
+      }
+    });
+  }
+}
+
+module.exports = StoveDriver;

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "poll_interval",
+    "type": "number",
+    "label": {
+      "en": "Polling interval (ms)",
+      "fr": "Intervalle de mesure (ms)",
+      "de": "Abfrageintervall (ms)",
+      "it": "Intervallo di lettura (ms)",
+      "es": "Intervalo de consulta (ms)",
+      "nl": "Peilinterval (ms)"
+    },
+    "value": 2000,
+    "min": 1000,
+    "max": 60000,
+    "step": 100
+  }
+]

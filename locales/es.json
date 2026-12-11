@@ -1,0 +1,20 @@
+{
+  "stove": {
+    "name": "Estufa Open Firenet"
+  },
+  "pair": {
+    "address": "Dirección IP o nombre de host del puente",
+    "submit": "Continuar"
+  },
+  "errors": {
+    "invalid_endpoint": "Introduce una dirección IP o un nombre de host válido.",
+    "incompatible_api": "En esta dirección no responde un puente Open Firenet.",
+    "missing_identity": "El puente no proporcionó una dirección MAC válida.",
+    "identity_mismatch": "Esta dirección pertenece a otro puente.",
+    "duplicate_bridge": "Este puente ya está vinculado.",
+    "hostname_refused": "El puente rechazó el nombre de host. Revisa sus ajustes de acceso.",
+    "busy": "Ya hay una solicitud en curso.",
+    "connection": "No se puede conectar con el puente o la estufa.",
+    "poll_interval": "Introduce un intervalo entre 1000 y 60000 milisegundos."
+  }
+}

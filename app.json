@@ -23,5 +23,54 @@
   "permissions": [],
   "author": {
     "name": "Open Firenet for Homey contributors"
-  }
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Open Firenet stove",
+        "fr": "Poêle Open Firenet",
+        "de": "Open Firenet Ofen",
+        "it": "Stufa Open Firenet",
+        "es": "Estufa Open Firenet",
+        "nl": "Open Firenet-kachel"
+      },
+      "class": "thermostat",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [],
+      "pair": [
+        {
+          "id": "address"
+        }
+      ],
+      "repair": [
+        {
+          "id": "address"
+        }
+      ],
+      "id": "stove",
+      "settings": [
+        {
+          "id": "poll_interval",
+          "type": "number",
+          "label": {
+            "en": "Polling interval (ms)",
+            "fr": "Intervalle de mesure (ms)",
+            "de": "Abfrageintervall (ms)",
+            "it": "Intervallo di lettura (ms)",
+            "es": "Intervalo de consulta (ms)",
+            "nl": "Peilinterval (ms)"
+          },
+          "value": 2000,
+          "min": 1000,
+          "max": 60000,
+          "step": 100
+        }
+      ]
+    }
+  ]
 }

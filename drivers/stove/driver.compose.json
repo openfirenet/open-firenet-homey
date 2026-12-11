@@ -1,0 +1,16 @@
+{
+  "name": {
+    "en": "Open Firenet stove",
+    "fr": "Poêle Open Firenet",
+    "de": "Open Firenet Ofen",
+    "it": "Stufa Open Firenet",
+    "es": "Estufa Open Firenet",
+    "nl": "Open Firenet-kachel"
+  },
+  "class": "thermostat",
+  "platforms": ["local"],
+  "connectivity": ["lan"],
+  "capabilities": [],
+  "pair": [{ "id": "address" }],
+  "repair": [{ "id": "address" }]
+}

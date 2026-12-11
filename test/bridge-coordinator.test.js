@@ -114,6 +114,24 @@ test('backs off with jitter, keeps stale readings, and resets polling on recover
   assert.equal(fetchState.mock.callCount(), 5);
 });
 
+test('delivers cached state to a late subscriber without polling or generating transitions', async (t) => {
+  const { coordinator, fetchState } = setup(t);
+  const current = await coordinator.refresh();
+  const listener = t.mock.fn();
+  coordinator.subscribe(listener);
+  assert.deepEqual(listener.mock.calls[0].arguments, [
+    current,
+    {
+      previousLinkedState: null,
+      bridgeReachabilityChange: null,
+      stoveConnectionChange: null,
+    },
+  ]);
+  assert.equal(fetchState.mock.callCount(), 1);
+  await coordinator.refresh();
+  assert.equal(listener.mock.callCount(), 1);
+});
+
 test('expires stale observations while a new request is pending', async (t) => {
   const stalled = Promise.withResolvers();
   let transport = Promise.resolve(state);

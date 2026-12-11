@@ -58,19 +58,22 @@ class MultiAirDevice extends Homey.Device {
     }
     const stove = this.parentStove();
     if (!stove) return;
+    let capabilityUpdate;
     this.#detach = this.homey.app.bridges.attach(
       mac,
       {
         address: stove.getStoreValue('address'),
         interval: stove.getSetting('poll_interval'),
       },
-      (snapshot, event) =>
-        Promise.all([
-          this.onObservation(snapshot),
+      (snapshot, event) => {
+        capabilityUpdate = this.onObservation(snapshot);
+        return Promise.all([
+          capabilityUpdate,
           this.triggerChanges(snapshot, event),
-        ]),
+        ]);
+      },
     );
-    await this.onObservation(stove.bridgeSnapshot());
+    await capabilityUpdate;
   }
 
   parentStove() {

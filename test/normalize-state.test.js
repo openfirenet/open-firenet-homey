@@ -1,6 +1,22 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { normalizeState } = require('../lib/normalize-state');
+
+test('keeps malformed MultiAir levels unknown while preserving automatic regulation', () => {
+  const state = require('./fixtures/state-5.4.0.json');
+  for (const invalidLevel of [-1, 6, 1.5, '3', null]) {
+    const { controls } = normalizeState({
+      ...state,
+      controls: {
+        ...state.controls,
+        convection_fan1_level: invalidLevel,
+        convection_fan2_level: 0,
+      },
+    });
+    assert.equal(controls.multiAir.fan1.level, null);
+    assert.equal(controls.multiAir.fan2.level, 0);
+  }
+});
 const state = require('./fixtures/state-5.4.0.json');
 const legacyState = require('./fixtures/state-legacy.json');
 

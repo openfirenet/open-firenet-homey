@@ -5,22 +5,76 @@ const { BridgeCoordinator } = require('../lib/bridge-coordinator');
 const { OpenFirenetError } = require('../lib/open-firenet-error');
 const fixture = require('./fixtures/state-5.4.0.json');
 
-function setup(t, postControls, mac = '02:ab:00:00:00:21') {
+function setup(
+  t,
+  postControls,
+  mac = '02:ab:00:00:00:21',
+  wait = async () => {},
+) {
   const controls = { ...fixture.controls };
   const client = {
     fetchState: async () => ({ ...fixture, controls }),
-    postControls: t.mock.fn((changes) => postControls(changes, controls)),
+    postControls: t.mock.fn((changes, options) =>
+      postControls(changes, controls, options),
+    ),
   };
   const coordinator = new BridgeCoordinator(client, { expectedMac: mac });
   const commands = new BridgeCommands(client, coordinator, mac, {
-    wait: async () => {},
+    wait,
   });
   t.after(() => {
     commands.dispose();
     coordinator.dispose();
   });
-  return { client, commands };
+  return { client, commands, coordinator };
 }
+
+test('cancelling before dispatch leaves the bridge untouched', async (t) => {
+  const { client, commands } = setup(t, () => {});
+  const result = commands.execute({ mode: 'manual' });
+  commands.dispose();
+  await assert.rejects(result, { code: 'cancelled' });
+  assert.equal(client.postControls.mock.callCount(), 0);
+});
+
+test('cancelling a dispatched POST reports an unconfirmed write', async (t) => {
+  const dispatched = Promise.withResolvers();
+  const { client, commands, coordinator } = setup(t, (_, __, { signal }) => {
+    return new Promise((resolve, reject) => {
+      signal.addEventListener('abort', () => reject(signal.reason), {
+        once: true,
+      });
+      dispatched.resolve();
+    });
+  });
+  const result = commands.execute({ mode: 'manual' });
+  await dispatched.promise;
+  coordinator.stop();
+  await assert.rejects(result, { code: 'unconfirmed' });
+  assert.equal(client.postControls.mock.callCount(), 1);
+});
+
+test('cancelling readback after acknowledgement reports an unconfirmed write', async (t) => {
+  const confirming = Promise.withResolvers();
+  const { client, commands } = setup(
+    t,
+    () => {},
+    undefined,
+    (_, __, { signal }) => {
+      return new Promise((resolve, reject) => {
+        signal.addEventListener('abort', () => reject(signal.reason), {
+          once: true,
+        });
+        confirming.resolve();
+      });
+    },
+  );
+  const result = commands.execute({ mode: 'manual' });
+  await confirming.promise;
+  commands.dispose();
+  await assert.rejects(result, { code: 'unconfirmed' });
+  assert.equal(client.postControls.mock.callCount(), 1);
+});
 
 test('validates the entire command before dispatch and reads back settings in order', async (t) => {
   const { client, commands } = setup(t, (changes, controls) =>

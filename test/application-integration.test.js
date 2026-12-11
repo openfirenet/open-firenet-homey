@@ -280,6 +280,9 @@ async function exerciseBridge(t, fixture) {
   multiAirDriver.onInit();
   const setMode = (device, value) =>
     runListeners.get('set_multiair_auto')({ device, value });
+  const requestsBeforeInvalidMode = first.requests.length;
+  await assert.rejects(setMode(fan, 'invalid'), /invalid_command/);
+  assert.equal(first.requests.length, requestsBeforeInvalidMode);
   await setMode(fan, 'manual');
   assert.equal(first.state.controls.convection_fan1_level, 1);
   for (const level of [1, 2, 3, 4, 5]) {

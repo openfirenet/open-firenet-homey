@@ -1,4 +1,5 @@
 const { capabilities } = require('../../app.json');
+const { PACKED_TIME_BASE } = require('../../lib/command-values');
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const weekend = ['Sat', 'Sun'];
 const scheduleDays = [...weekdays, ...weekend];
@@ -33,7 +34,7 @@ function registerScheduleActions(flow, homey) {
             throw new Error(homey.__('errors.schedule_time'));
           }
           packed =
-            Number(start.replace(':', '')) * 10000 +
+            Number(start.replace(':', '')) * PACKED_TIME_BASE +
             Number(end.replace(':', ''));
         }
         const slots = Object.fromEntries(

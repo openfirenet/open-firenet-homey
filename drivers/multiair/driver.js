@@ -20,6 +20,8 @@ class MultiAirDriver extends Homey.Driver {
       flow
         .getActionCard(`set_${id}`)
         .registerRunListener(async ({ device, value }) => {
+          if (id === 'multiair_auto' && !['auto', 'manual'].includes(value))
+            throw new Error(this.homey.__('errors.invalid_command'));
           await device.triggerCapabilityListener(
             id,
             id === 'multiair_auto' ? value === 'auto' : value,

@@ -42,6 +42,37 @@ for (const [method, path, payload] of [
   });
 }
 
+test('posts only validated control or schedule JSON and surfaces explicit refusal', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () =>
+    globalThis.Response.json({ error: 'not_accepted' }, { status: 422 }),
+  );
+  const client = new OpenFirenetClient(ENDPOINT);
+  await assert.rejects(client.postControls({ mode: 'auto', arbitrary: true }), {
+    code: 'invalid_command',
+  });
+  await assert.rejects(client.postSchedule({ heatTimeMon1: 24002300 }), {
+    code: 'invalid_command',
+  });
+  assert.equal(fetch.mock.callCount(), 0);
+  await assert.rejects(client.postControls({ mode: 'auto' }), {
+    code: 'not_accepted',
+  });
+  await assert.rejects(client.postSchedule({ heatTimeMon1: 7002400 }), {
+    code: 'not_accepted',
+  });
+  assert.deepEqual(
+    fetch.mock.calls.map(({ arguments: [url, options] }) => [
+      url,
+      options.method,
+      JSON.parse(options.body),
+    ]),
+    [
+      [`http://${ENDPOINT}/api/controls`, 'POST', { mode: 'auto' }],
+      [`http://${ENDPOINT}/api/schedule`, 'POST', { heatTimeMon1: 7002400 }],
+    ],
+  );
+});
+
 test('uses only the configured HTTP authority for hostnames, IPv4 and IPv6', async (t) => {
   const fetch = t.mock.method(globalThis, 'fetch', async () =>
     globalThis.Response.json(VERSION),

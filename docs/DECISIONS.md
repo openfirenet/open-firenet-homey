@@ -29,3 +29,7 @@ See [API mapping](API_MAPPING.md) for upstream revisions and discrepancies, and 
 ## Polling defaults
 
 The coordinator defaults to two seconds between completed reads, configurable from one to 60 seconds. Each request has the REST client's five-second default deadline. Failures double the delay with up to 25% jitter and a 60-second ceiling. A successful read resets the delay. A failed observation immediately invalidates freshness. Observations also expire after the greater of ten seconds or twice the polling interval. These values remain provisional until hardware testing.
+
+## Command confirmation
+
+The command queue allows eight pending requests per bridge, including the active request, and expires requests that have waited more than ten seconds before execution. State is refreshed before dispatch and the configured MAC must match. Commands wait for up to five bridge observations, spaced by 750 ms after each completed observation, with each HTTP operation subject to the client deadline. Report matching settings as bridge-reported because the firmware cache can precede physical readback. Acknowledgement alone cannot establish combustion or physical execution. All refusals and transport failures are returned without replay. Write compatibility starts at the exact 5.4.0 research baseline. Extended text controls and schedule writes are conservatively gated to the 2.29 V3 profile, numeric writes to 2.25, and fan writes await installed-hardware eligibility checks.

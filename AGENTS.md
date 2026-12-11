@@ -19,5 +19,15 @@ Open Firenet for Homey is a local-first Homey Apps SDK v3 integration. Keep V1 R
 
 - Use deterministic, isolated tests of observable behavior. Cover normal cases, edge cases and failures using mocks at external boundaries. Never send commands to a physical stove during automated tests or weaken a test simply to pass.
 - Keep changes scoped. Run linting, formatting, tests and available Homey validation. Report failures, unexecuted checks, known limitations and unresolved issues.
-- Never automatically push, merge, publish or release. Keep the app identifier, licensing and branding provisional until approved by the maintainers.
+- Keep the app identifier, licensing and branding provisional until approved by the maintainers.
 - V1 excludes MQTT, external cloud services, firmware updates, OTA and release checks, bridge restart and factory reset, pellet stock, heating costs and additional stove management outside the reference feature set. Installed firmware display and API compatibility checks are in scope.
+
+## Git branching and releases
+
+- `main` contains stable, released versions only. Never commit or push directly to `main`.
+- `dev` is the integration branch for ongoing development. Integrate development changes into `dev` only after approval.
+- Create all feature and fix branches from `dev`. Use `feature/OFH-XXX-description` for development tasks and `fix/description` for bug fixes.
+- Push only when explicitly authorized. Never rebase shared branches or force-push without explicit owner approval.
+- The project owner performs the final local review and release preparation and exclusively opens release pull requests from `dev` to `main`.
+- Never automatically open a release pull request or merge `dev` into `main`. The project owner squash-merges each release into `main` as a single commit.
+- Create tags and GitHub releases or publish to the Homey App Store only with explicit approval.

@@ -32,6 +32,7 @@ test('normalizes a populated 5.4.0 state without changing its observed units', (
       protocolGeneration: 1,
       versionProfile: 'V3',
       scheduleSlotsPerDay: 2,
+      reportedScheduleSlotsPerDay: 2,
       operatingState: 'burn_off',
       stateCode: 6,
       subStateCode: 0,
@@ -129,9 +130,49 @@ test('keeps bridge and USB observations when the stove link is down', () => {
   assert.equal(stove.operatingState, null);
   assert.equal(stove.isBurning, null);
   assert.equal(stove.scheduleSlotsPerDay, null);
+  assert.equal(stove.reportedScheduleSlotsPerDay, null);
   assert.equal(controls.requestedOn, null);
   assert.equal(telemetry.roomTemperatureC, null);
   assert.equal(telemetry.pelletsConsumedKg, null);
+});
+
+test('unknown stove connectivity suppresses readings and preserves bridge diagnostics', () => {
+  for (const reportedConnected of [undefined, null, 'true']) {
+    const raw = {
+      ...state,
+      device: { ...state.device, connected: reportedConnected },
+      version_ack: undefined,
+    };
+    const { bridge, stove, controls, telemetry, diagnostics } =
+      normalizeState(raw);
+    assert.equal(stove.connected, null);
+    assert.equal(stove.operatingState, null);
+    assert.equal(stove.isBurning, null);
+    assert.equal(stove.scheduleSlotsPerDay, null);
+    assert.equal(controls.requestedOn, null);
+    assert.equal(controls.targetTemperatureC, null);
+    assert.equal(telemetry.roomTemperatureC, null);
+    assert.equal(telemetry.pelletsConsumedKg, null);
+    assert.equal(bridge.mac, '02:ab:00:00:00:21');
+    assert.equal(diagnostics.usbHostConnected, true);
+    assert.equal(diagnostics.lastStoveFrameAgeSeconds, 1);
+  }
+});
+
+test('uses a verified legacy acknowledgement when the canonical link flag is unavailable', () => {
+  for (const connected of [undefined, null, 'true']) {
+    const raw = { ...state, device: { ...state.device, connected } };
+    const linked = normalizeState(raw);
+    assert.equal(linked.stove.connected, true);
+    assert.equal(linked.telemetry.roomTemperatureC, 22.5);
+
+    const disconnected = normalizeState({ ...raw, version_ack: false });
+    assert.equal(disconnected.stove.connected, false);
+    assert.equal(disconnected.telemetry.roomTemperatureC, null);
+  }
+  const canonical = normalizeState({ ...state, version_ack: false });
+  assert.equal(canonical.stove.connected, true);
+  assert.equal(canonical.telemetry.roomTemperatureC, 22.5);
 });
 
 test('preserves a reported link with null identity and keeps absent data unknown', () => {
@@ -259,6 +300,7 @@ test('respects an absent room sensor and both published legacy sentinels', () =>
     [null, false],
   ]) {
     const { telemetry } = normalizeState({
+      device: { connected: true },
       sensors: {
         room_temperature: reportedTemperature,
         room_sensor_connected: reportedConnected,
@@ -268,6 +310,7 @@ test('respects an absent room sensor and both published legacy sentinels', () =>
     assert.equal(telemetry.roomTemperatureC, null);
   }
   const { telemetry } = normalizeState({
+    device: { connected: true },
     sensors: { room_temperature: 0, room_sensor_connected: true },
   });
   assert.equal(telemetry.roomSensorConnected, true);
@@ -305,7 +348,7 @@ test('prioritizes canonical observations, including false, zero and null', () =>
 
 test('rejects invalid types without clamping observed sensor values', () => {
   const normalized = normalizeState({
-    device: { connected: 'true', uptime_seconds: Number.NaN },
+    device: { connected: true, uptime_seconds: Number.NaN },
     stove: { model: '23', is_burning: 1, has_error: 'false', error_code: 0 },
     controls: {
       on: 'false',
@@ -323,7 +366,7 @@ test('rejects invalid types without clamping observed sensor values', () => {
     },
   });
   assert.equal(normalized.bridge.uptimeSeconds, null);
-  assert.equal(normalized.stove.connected, null);
+  assert.equal(normalized.stove.connected, true);
   assert.equal(normalized.stove.modelId, null);
   assert.equal(normalized.stove.isBurning, null);
   assert.equal(normalized.stove.hasError, null);
@@ -392,7 +435,32 @@ test('keeps numeric and text mainboard profiles and their reported schedule capa
     assert.equal(normalized.stove.numericLink, numericLink);
     assert.equal(normalized.stove.protocolGeneration, protocolGeneration);
     assert.equal(normalized.stove.scheduleSlotsPerDay, slotsPerDay);
+    assert.equal(normalized.stove.reportedScheduleSlotsPerDay, slotsPerDay);
   }
+});
+
+test('only exposes one or two slots as supported and retains unknown positive counts', () => {
+  for (const value of [
+    undefined,
+    null,
+    '2',
+    0,
+    -1,
+    1.5,
+    Number.NaN,
+    Number.POSITIVE_INFINITY,
+  ]) {
+    const { stove } = normalizeState({
+      ...state,
+      schedule_slots_per_day: value,
+    });
+    assert.equal(stove.scheduleSlotsPerDay, null);
+    assert.equal(stove.reportedScheduleSlotsPerDay, null);
+  }
+
+  const { stove } = normalizeState({ ...state, schedule_slots_per_day: 3 });
+  assert.equal(stove.scheduleSlotsPerDay, null);
+  assert.equal(stove.reportedScheduleSlotsPerDay, 3);
 });
 
 test('ignores additional data and maps unknown operating states without mutating input', () => {

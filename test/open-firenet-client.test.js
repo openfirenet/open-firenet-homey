@@ -1,15 +1,19 @@
 const assert = require('node:assert/strict');
 const { Buffer } = require('node:buffer');
+const { ReadableStream } = require('node:stream/web');
 const { test } = require('node:test');
+const { normalizeState } = require('../lib/normalize-state');
 const {
   OpenFirenetClient,
   OpenFirenetError,
 } = require('../lib/open-firenet-client');
 const state = require('./fixtures/state-5.4.0.json');
+const legacyState = require('./fixtures/state-legacy.json');
 const controls = require('./fixtures/controls.json');
 const schedule = require('./fixtures/schedule.json');
 
 const ENDPOINT = 'bridge.example';
+const RESPONSE_LIMIT_BYTES = 32 * 1024;
 const VERSION = {
   app: 'Open Firenet',
   version: '5.4.0',
@@ -175,21 +179,29 @@ test('enforces the default 5000 ms deadline without retrying', async (t) => {
 
 test('applies the configured timeout through JSON body reading', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
-  const readBody = t.mock.fn();
-  t.mock.method(globalThis, 'fetch', async (_, { signal }) => ({
-    status: 200,
-    json() {
-      readBody();
-      return waitForAbort(signal);
-    },
-  }));
+  const bodyReading = Promise.withResolvers();
+  t.mock.method(
+    globalThis,
+    'fetch',
+    async (_, { signal }) =>
+      new globalThis.Response(
+        new ReadableStream(
+          {
+            pull() {
+              bodyReading.resolve();
+              return waitForAbort(signal);
+            },
+          },
+          { highWaterMark: 0 },
+        ),
+      ),
+  );
 
   const request = new OpenFirenetClient(ENDPOINT, {
     timeoutMs: 35,
   }).fetchState();
   const rejected = assert.rejects(request, { code: 'timeout', status: 200 });
-  await Promise.resolve();
-  assert.equal(readBody.mock.callCount(), 1);
+  await Promise.race([bodyReading.promise, rejected]);
   t.mock.timers.tick(35);
   await rejected;
 });
@@ -376,6 +388,123 @@ test('rejects an explicitly unrelated responder without enforcing a minimum firm
     globalThis.Response.json(olderVersion),
   );
   assert.deepEqual(await client.fetchVersion(), olderVersion);
+});
+
+test('requires a recognized product label even when the state structure or MAC looks valid', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', () =>
+    assert.fail('Unexpected extra fetch call.'),
+  );
+  const client = new OpenFirenetClient(ENDPOINT);
+  for (const payload of [
+    { device: {}, stove: {}, sensors: {}, controls: {} },
+    {
+      ...state,
+      device: { mac: state.device.mac, version: state.device.version },
+    },
+    { ...state, device: { ...state.device, name: 'Another bridge' } },
+  ]) {
+    fetch.mock.mockImplementationOnce(async () =>
+      globalThis.Response.json(payload),
+    );
+    await assert.rejects(client.fetchState(), {
+      code: 'incompatible_api',
+      status: 200,
+    });
+  }
+  assert.equal(fetch.mock.callCount(), 3);
+});
+
+test('recognizes the bridge separately from its persistent MAC and stove link', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', () =>
+    assert.fail('Unexpected extra fetch call.'),
+  );
+  const client = new OpenFirenetClient(ENDPOINT);
+  const disconnected = {
+    ...state,
+    device: { ...state.device, connected: false },
+    version_ack: false,
+    stove: { model: null, mainboard_version: null },
+  };
+
+  for (const [payload, mac, connected] of [
+    [disconnected, '02:ab:00:00:00:21', false],
+    [
+      { ...disconnected, device: { name: 'Open Firenet', connected: false } },
+      null,
+      false,
+    ],
+    [
+      {
+        ...disconnected,
+        device: { ...disconnected.device, mac: '00:00:00:00:00:00' },
+      },
+      null,
+      false,
+    ],
+    [legacyState, '02:ab:00:00:00:22', true],
+  ]) {
+    fetch.mock.mockImplementationOnce(async () =>
+      globalThis.Response.json(payload),
+    );
+    const raw = await client.fetchState();
+    assert.deepEqual(raw, payload);
+    const normalized = normalizeState(raw);
+    assert.equal(normalized.bridge.mac, mac);
+    assert.equal(normalized.stove.connected, connected);
+  }
+  assert.equal(fetch.mock.callCount(), 4);
+});
+
+test('accepts a response at the byte limit with no Content-Length and split UTF-8', async (t) => {
+  const payload = { ...state, status: { ssid: 'Exemple-é' } };
+  const json = Buffer.from(JSON.stringify(payload));
+  const split = json.indexOf(Buffer.from('é')) + 1;
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(json.subarray(0, split));
+      controller.enqueue(json.subarray(split));
+      controller.enqueue(
+        Buffer.alloc(RESPONSE_LIMIT_BYTES - json.length, 0x20),
+      );
+      controller.close();
+    },
+  });
+  const response = new globalThis.Response(body);
+  assert.equal(response.headers.get('Content-Length'), null);
+  t.mock.method(globalThis, 'fetch', async () => response);
+
+  assert.deepEqual(await new OpenFirenetClient(ENDPOINT).fetchState(), payload);
+});
+
+test('rejects and cancels oversized bodies independently of Content-Length', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', () =>
+    assert.fail('Unexpected extra fetch call.'),
+  );
+  const client = new OpenFirenetClient(ENDPOINT);
+
+  for (const [status, headers] of [
+    [200, {}],
+    [200, { 'Content-Length': '10' }],
+    [503, {}],
+  ]) {
+    const cancel = t.mock.fn();
+    const body = new ReadableStream({
+      start(controller) {
+        controller.enqueue(Buffer.alloc(RESPONSE_LIMIT_BYTES, 0x20));
+        controller.enqueue(Buffer.from(' '));
+      },
+      cancel,
+    });
+    fetch.mock.mockImplementationOnce(
+      async () => new globalThis.Response(body, { status, headers }),
+    );
+    await assert.rejects(client.fetchState(), {
+      code: 'response_too_large',
+      status,
+    });
+    assert.equal(cancel.mock.callCount(), 1);
+  }
+  assert.equal(fetch.mock.callCount(), 3);
 });
 
 test('decodes a legacy invalid UTF-8 byte inside an otherwise valid state response', async (t) => {

@@ -21,7 +21,7 @@
 | Factory station MAC as bridge identity                    | Test two bridges with fixed mDNS names, DHCP renewal, Wi-Fi and Ethernet. Agree on identity for missing-MAC payloads and replacement hardware.                                                |
 | Bridge 5.4.0 as initial research/test baseline            | Choose the V1 minimum bridge version and legacy stove profile matrix from evidence. Gate controls on verified support and readback.                                                           |
 | Native controls, schedule editor and optional fan devices | Confirm native fan UX, actual fan count and owner override. Confirm external room sensor display and permissions, schedule editing surface and midnight semantics.                            |
-| One retry for explicit `503 stove_not_ready`              | Validate retry bounds and stale command handling. Verify numeric-link readback and partial/no-op schedule responses.                                                                          |
+| Explicit `503 stove_not_ready` returned to user           | Verify numeric-link readback and partial/no-op schedule responses. Reconsider a single retry only if hardware testing demonstrates a benefit.                                                 |
 | Provisional two-second polling interval                   | Compare slower intervals under real concurrent load. Agree on polling bounds, timeout, backoff and stale thresholds after measurement.                                                        |
 
 See [API mapping](API_MAPPING.md) for upstream revisions and discrepancies, and [architecture](ARCHITECTURE.md) for platform constraints.

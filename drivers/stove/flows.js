@@ -1,3 +1,5 @@
+const { capabilities } = require('../../app.json');
+
 const comparable = (before, after) =>
   before != null && after != null && before !== after;
 
@@ -61,8 +63,10 @@ function observationEvents(snapshot, event) {
     ['state', before.stove.operatingState, after.stove.operatingState],
     ['error_code', before.stove.errorCode, after.stove.errorCode],
   ];
-  for (const [key, from, to] of changes)
+  for (const [key, from, to] of changes) {
+    if (key === 'state' && [from, to].includes('unknown')) continue;
     if (comparable(from, to)) events.push(key);
+  }
   if (events.includes('requested'))
     events.push(after.controls.requestedOn ? 'turned_on' : 'turned_off');
   if (events.includes('state')) {
@@ -222,12 +226,21 @@ async function triggerStoveFlows(device, snapshot, event) {
     triggers.push(
       flow.getDeviceTriggerCard('stove_event').trigger(device, {}, state),
     );
-  if (state.operatingState)
+  if (state.operatingState) {
+    const language = device.homey.i18n.getLanguage();
+    const value = capabilities.stove_state.values.find(
+      ({ id }) => id === state.operatingState,
+    );
     triggers.push(
       flow
         .getDeviceTriggerCard('stove_enters_state')
-        .trigger(device, {}, state),
+        .trigger(
+          device,
+          { operating_state: value.title[language] ?? value.title.en },
+          state,
+        ),
     );
+  }
   if (
     state.readings &&
     Object.values(state.readings).some(([a, b]) => comparable(a, b))

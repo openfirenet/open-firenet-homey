@@ -81,6 +81,8 @@ test('Compose exposes translated device, widget, capability and Flow labels', ()
     for (const card of group) {
       checkTranslations(card.title, card.id);
       checkTranslations(card.titleFormatted, `${card.id}.titleFormatted`);
+      for (const token of card.tokens ?? [])
+        checkTranslations(token.title, `${card.id}.${token.name}`);
       for (const arg of card.args) {
         if (arg.title) checkTranslations(arg.title, `${card.id}.${arg.name}`);
         for (const option of arg.values ?? [])

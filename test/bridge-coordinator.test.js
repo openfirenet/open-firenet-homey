@@ -195,6 +195,18 @@ test('aborts stop and disposal, and ignores late responses even after restarting
   assert.equal(fetchState.mock.callCount(), 3);
 });
 
+test('stopping rejects a refresh that was waiting for an exclusive request', async (t) => {
+  const { coordinator, fetchState } = setup(t);
+  const release = Promise.withResolvers();
+  const writing = coordinator.write(() => release.promise);
+  const refresh = assert.rejects(coordinator.refresh(), { code: 'cancelled' });
+  const cancelledWrite = assert.rejects(writing, { code: 'cancelled' });
+  coordinator.stop();
+  release.resolve();
+  await Promise.all([refresh, cancelledWrite]);
+  assert.equal(fetchState.mock.callCount(), 0);
+});
+
 test('rejects mismatched identity and keeps independent bridges isolated', async (t) => {
   const { coordinator } = setup(t, async () => state, {
     expectedMac: '02:ab:00:00:00:99',

@@ -62,7 +62,11 @@ test('never replays an ambiguous write', async (t) => {
   const { commands, client } = setup(t, () => {
     throw new OpenFirenetError('timeout', 'Timeout');
   });
-  await assert.rejects(commands.execute({ mode: 'auto' }), { code: 'timeout' });
+  await assert.rejects(commands.execute({ mode: 'auto' }), (error) => {
+    assert.equal(error.code, 'unconfirmed');
+    assert.equal(error.cause.code, 'timeout');
+    return true;
+  });
   assert.equal(client.postControls.mock.callCount(), 1);
 });
 

@@ -1,6 +1,25 @@
 # Feature matrix
 
-Inventory from the Home Assistant integration at [`7d7922b60fd8028c65a2409e79926667625c02e3`](https://github.com/openfirenet/open-firenet-ha/tree/7d7922b60fd8028c65a2409e79926667625c02e3). Status refers to V1 intent. [API mapping](API_MAPPING.md) lists wire details and compatibility evidence.
+Inventory from the Home Assistant integration at [`7d7922b60fd8028c65a2409e79926667625c02e3`](https://github.com/openfirenet/open-firenet-ha/tree/7d7922b60fd8028c65a2409e79926667625c02e3). The first table describes the implementation. The second records the original parity targets. [API mapping](API_MAPPING.md) lists wire details and compatibility evidence.
+
+## Development build
+
+| Surface         | Available behavior                                                                                                                                                                                                                                                                                        |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Stove driver    | Manual IP/hostname pairing, duplicate protection, same-MAC repair, per-bridge polling settings, two standard temperature readings for diagnostics in addition to the room measurement, requested power, target, mode, heating power and live telemetry.                                                   |
+| MultiAir driver | Pair each installed fan separately, including owner-declared installations. Native on/off and zone assignment with Auto, manual speed as a percentage and convection trim. See [decisions](DECISIONS.md#multiair-devices) for profile gating and removal behavior.                                        |
+| Flow triggers   | Stove event selector for requested power, operating state, ignition, heating, combustion, target reached, mode, power, faults, warning, hopper lid, bridge/stove link, Eco and schedule activation. Separate state-entry and threshold-crossing cards. MultiAir changes select power, speed/mode or trim. |
+| Flow conditions | Stove state, mode and status selectors, plus comparisons for room/target temperature, requested/actual heating power, pellet total and service countdown. MultiAir conditions cover power and Auto/manual mode. Use the below comparison for a service threshold.                                         |
+| Flow actions    | Native power and target actions, plus mode, heating power, schedule activation, setback, Eco, frost protection and target, room offset, thermostat power, bake target, and MultiAir Auto/manual, speed and trim. Unsupported profile/model combinations return a localized error.                         |
+| Schedule        | App settings editor for the stove's week, with explicit submit, discard, overlap validation, midnight and disabled slot handling, profile-specific capacity, separate activation and bridge readback. Whole-week changes are available through the editor.                                                |
+| Widgets         | Status, controls and diagnostics. Each stores a chosen stove in its settings and reads the app's observations. Control sends only supported stove intents through the shared command queue.                                                                                                               |
+| Insights        | Native capability history for eligible measurements including temperatures, powers, runtime, fuel, service countdown, and fan readings. Graph behavior on Homey requires hardware verification.                                                                                                           |
+
+The **Target temperature reached** event compares two successive fresh room-temperature observations against the same observed setpoint and fires on an upward crossing, including a value equal to the setpoint. Requested power changes reflect the bridge setting. Combustion and heating are separate observations.
+
+Automatic discovery is unavailable with the current firmware announcement and the SDK's stable discovery identity requirement. There is no Home Assistant Schedule-helper import, separate file diagnostics export or external room sensor selection. Weekly schedule changes use the editor. Text-link 2.26 through 2.28 extended writes are deferred until the real control frames and readback can be verified. Available reads on other bridge versions do not establish write compatibility. See the [test plan](HARDWARE_TEST_PLAN.md) for physical verification.
+
+## Original parity targets
 
 | Home Assistant behavior                                                         | Proposed Homey behavior                                                                                                                               | Status                    |
 | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |

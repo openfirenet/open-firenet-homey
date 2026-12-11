@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Insertion current",
+    "fr": "Courant d’insertion",
+    "de": "Einschubstrom",
+    "it": "Corrente di inserimento",
+    "es": "Corriente de inserción",
+    "nl": "Invoerstroom"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

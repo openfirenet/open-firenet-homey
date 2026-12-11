@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Insertion motor",
+    "fr": "Moteur d’insertion",
+    "de": "Einschubmotor",
+    "it": "Motore di inserimento",
+    "es": "Motor de inserción",
+    "nl": "Invoermotor"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "‰"
+  }
+}

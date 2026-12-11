@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Eco available",
+    "fr": "Mode éco disponible",
+    "de": "Eco verfügbar",
+    "it": "Eco disponibile",
+    "es": "Eco disponible",
+    "nl": "Eco beschikbaar"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

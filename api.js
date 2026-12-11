@@ -18,6 +18,7 @@ async function scheduleRequest(homey, id, run) {
       'not_accepted',
       'busy',
       'schedule_changed',
+      'unconfirmed',
     ];
     throw new Error(
       homey.__(

@@ -1,0 +1,298 @@
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { createServer } = require('node:http');
+const { createRequire } = require('node:module');
+const { setImmediate } = require('node:timers/promises');
+const { test } = require('node:test');
+const { runInNewContext } = require('node:vm');
+const api = require('../api');
+const widget = require('../widgets/stove_control/api');
+const example = require('./fixtures/state-5.4.0.json');
+const week = require('./fixtures/schedule.json');
+
+function loadHomeyClass(path, sdk) {
+  const filename = require.resolve(path);
+  const localRequire = createRequire(filename);
+  const module = { exports: {} };
+  runInNewContext(
+    readFileSync(filename, 'utf8'),
+    {
+      module,
+      globalThis,
+      require: (id) => (id === 'homey' ? sdk : localRequire(id)),
+    },
+    { filename },
+  );
+  return module.exports;
+}
+
+async function mockBridge(t, mac) {
+  const state = globalThis.structuredClone(example);
+  const schedule = globalThis.structuredClone(week);
+  const requests = [];
+  state.device.mac = mac;
+  let pending;
+  let delayReads = 0;
+  let offline = false;
+  const server = createServer(async (request, response) => {
+    requests.push(`${request.method} ${request.url}`);
+    if (offline) {
+      request.socket.destroy();
+      return;
+    }
+    let body;
+    if (request.method === 'GET' && request.url === '/api/state') {
+      if (pending && delayReads-- === 0) {
+        Object.assign(state.controls, pending);
+        pending = null;
+      }
+      body = state;
+    } else if (request.method === 'GET' && request.url === '/api/schedule') {
+      body = schedule;
+    } else if (
+      request.method === 'POST' &&
+      ['/api/controls', '/api/schedule'].includes(request.url)
+    ) {
+      request.setEncoding('utf8');
+      let text = '';
+      for await (const chunk of request) text += chunk;
+      const change = JSON.parse(text);
+      if (request.url === '/api/controls') {
+        pending = change;
+        delayReads = Object.hasOwn(change, 'target_temperature') ? 1 : 0;
+      } else Object.assign(schedule.slots, change);
+      body = { ok: true };
+    } else {
+      response.writeHead(404).end();
+      return;
+    }
+    response
+      .writeHead(200, { 'Content-Type': 'application/json' })
+      .end(JSON.stringify(body));
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(
+    () =>
+      new Promise((resolve) => {
+        server.close(resolve);
+        server.closeAllConnections();
+      }),
+  );
+  return {
+    state,
+    requests,
+    address: `127.0.0.1:${server.address().port}`,
+    offline: (value) => {
+      offline = value;
+    },
+  };
+}
+
+class Device {
+  #capabilities = new Map();
+  #listeners = new Map();
+  #available = true;
+  constructor(homey, paired) {
+    this.homey = homey;
+    this.paired = paired;
+  }
+  getName() {
+    return this.paired.name;
+  }
+  getData() {
+    return this.paired.data;
+  }
+  getStoreValue(key) {
+    return this.paired.store[key];
+  }
+  async setStoreValue(key, value) {
+    this.paired.store[key] = value;
+  }
+  getSetting() {
+    return undefined;
+  }
+  getAvailable() {
+    return this.#available;
+  }
+  async setAvailable() {
+    this.#available = true;
+  }
+  async setUnavailable() {
+    this.#available = false;
+  }
+  getCapabilityValue(id) {
+    return this.#capabilities.get(id) ?? null;
+  }
+  async setCapabilityValue(id, value) {
+    this.#capabilities.set(id, value);
+  }
+  registerCapabilityListener(id, listener) {
+    this.#listeners.set(id, listener);
+  }
+  triggerCapabilityListener(id, value) {
+    return this.#listeners.get(id)(value);
+  }
+  error(error) {
+    throw error;
+  }
+}
+
+function session() {
+  const handlers = new Map();
+  return {
+    setHandler: (id, fn) => handlers.set(id, fn),
+    submit: (address) => handlers.get('address')(address),
+  };
+}
+
+test('paired stoves, fan, Flow, schedule and widget share isolated bridge state through HTTP', async (t) => {
+  const first = await mockBridge(t, '02:ab:00:00:00:21');
+  const second = await mockBridge(t, '02:ab:00:00:00:22');
+  const stoves = [];
+  const fans = [];
+  const events = [];
+  const runListeners = new Map();
+  const card = (id) => ({
+    registerRunListener: (fn) => runListeners.set(id, fn),
+    trigger: async (device, tokens, state) => {
+      events.push({ id, device, state });
+    },
+  });
+  const homey = {
+    __: (key) => key,
+    i18n: { getLanguage: () => 'en' },
+    dashboards: {
+      getWidget: () => ({ registerSettingAutocompleteListener() {} }),
+    },
+    flow: {
+      getConditionCard: card,
+      getActionCard: card,
+      getDeviceTriggerCard: card,
+    },
+    drivers: {
+      getDriver: (id) => ({
+        getDevices: () => (id === 'stove' ? stoves : fans),
+      }),
+    },
+  };
+  const appClass = loadHomeyClass('../app', { App: class {} });
+  const app = new appClass();
+  homey.app = app;
+  app.homey = homey;
+  app.error = (error) => {
+    throw error;
+  };
+  app.onInit();
+  t.after(() => app.onUninit());
+  const StoveDriver = loadHomeyClass('../drivers/stove/driver', {
+    Driver: class {},
+  });
+  const StoveDevice = loadHomeyClass('../drivers/stove/device', { Device });
+  const FanDevice = loadHomeyClass('../drivers/multiair/device', { Device });
+  const driver = new StoveDriver();
+  driver.homey = homey;
+  driver.getDevices = () => stoves;
+  const pairing = session();
+  driver.onPair(pairing);
+  for (const target of [first, second]) {
+    const paired = await pairing.submit(target.address);
+    assert.equal(paired.data.id, target.state.device.mac);
+    const device = new StoveDevice(homey, paired);
+    stoves.push(device);
+    await device.onInit();
+  }
+  const [stove, independent] = stoves;
+  const id = stove.getData().id;
+  const bridge = app.bridges.get(id);
+  await Promise.all(
+    stoves.map((device) =>
+      app.bridges.get(device.getData().id).coordinator.refresh(),
+    ),
+  );
+  await setImmediate();
+  assert.equal(stove.getCapabilityValue('measure_temperature'), 22.5);
+  assert.equal(stove.getAvailable(), true);
+  assert.equal(events.length, 0);
+  await assert.rejects(pairing.submit(first.address), /duplicate_bridge/);
+  const repair = session();
+  driver.onRepair(repair, stove);
+  await assert.rejects(repair.submit(second.address), /identity_mismatch/);
+
+  const fan = new FanDevice(homey, {
+    data: { id: `${id}/fan/1`, mac: id, index: 1 },
+  });
+  fans.push(fan);
+  await fan.onInit();
+  assert.equal(app.bridges.get(id).coordinator, bridge.coordinator);
+  assert.equal(fan.getCapabilityValue('multiair_auto'), true);
+  const reads = first.requests.length;
+  assert.equal((await widget.read({ homey, query: { id } })).status, 'live');
+  assert.equal(first.requests.length, reads);
+  await assert.rejects(
+    widget.send({ homey, body: { id, control: 'heating_power', value: 37 } }),
+    /invalid_command/,
+  );
+  await widget.send({
+    homey,
+    body: { id, control: 'target_temperature', value: 22 },
+  });
+  await setImmediate();
+  assert.equal(stove.getCapabilityValue('target_temperature'), 22);
+  assert.equal(independent.getCapabilityValue('target_temperature'), 21);
+  assert.equal(
+    first.requests.filter((path) => path === 'POST /api/controls').length,
+    1,
+  );
+  await fan.triggerCapabilityListener('multiair_trim', 10);
+  await setImmediate();
+  assert.equal(fan.getCapabilityValue('multiair_trim'), 10);
+  assert.equal(first.state.controls.convection_fan1_area, 10);
+  assert.equal(second.state.controls.convection_fan1_area, 5);
+
+  const current = await api.getSchedule({ homey, params: { id } });
+  const report = await api.applySchedule({
+    homey,
+    params: { id },
+    body: {
+      slots: { ...current.slots, heatTimeFri1: 6000900 },
+      expected: current.slots,
+    },
+  });
+  assert.equal(report.status, 'bridge_reported');
+  first.state.stove.state = 'heating';
+  await bridge.coordinator.refresh();
+  assert.ok(
+    events.some(({ state }) => state.events?.includes('heating_started')),
+  );
+  assert.equal(
+    runListeners.get('stove_status')({ device: stove, selection: 'heating' }),
+    true,
+  );
+
+  first.offline(true);
+  await assert.rejects(bridge.coordinator.refresh(), {
+    code: 'network_failure',
+  });
+  await setImmediate();
+  assert.equal(stove.getAvailable(), false);
+  assert.equal((await widget.read({ homey, query: { id } })).status, 'stale');
+  assert.equal(independent.getAvailable(), true);
+  first.offline(false);
+  first.state.device.connected = false;
+  await bridge.coordinator.refresh();
+  assert.equal(
+    (await widget.read({ homey, query: { id } })).status,
+    'disconnected',
+  );
+  first.state.device.connected = true;
+  first.state.sensors.room_temperature = null;
+  await bridge.coordinator.refresh();
+  await setImmediate();
+  assert.equal(stove.getCapabilityValue('measure_temperature'), null);
+
+  await stove.onDeleted();
+  assert.equal(app.bridges.get(id), undefined);
+  assert.equal(fan.getAvailable(), false);
+  app.onUninit();
+  assert.equal(app.bridges.get(second.state.device.mac), undefined);
+});

@@ -256,6 +256,20 @@
           "es": "La estufa entra en un estado",
           "nl": "Kachel bereikt een status"
         },
+        "tokens": [
+          {
+            "name": "operating_state",
+            "type": "string",
+            "title": {
+              "en": "Stove state",
+              "fr": "État du poêle",
+              "de": "Ofenzustand",
+              "it": "Stato della stufa",
+              "es": "Estado de la estufa",
+              "nl": "Kachelstatus"
+            }
+          }
+        ],
         "args": [
           {
             "name": "device",
@@ -1976,6 +1990,9 @@
         "bridge_reachable",
         "stove_connected",
         "external_request",
+        "eco_eligible",
+        "insertion_motor",
+        "insertion_current",
         "pellets_consumed",
         "pellet_hours",
         "log_runtime",
@@ -2367,6 +2384,20 @@
       },
       "uiComponent": "sensor"
     },
+    "eco_eligible": {
+      "type": "boolean",
+      "title": {
+        "en": "Eco available",
+        "fr": "Mode éco disponible",
+        "de": "Eco verfügbar",
+        "it": "Eco disponibile",
+        "es": "Eco disponible",
+        "nl": "Eco beschikbaar"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
     "error_code": {
       "type": "number",
       "title": {
@@ -2442,6 +2473,37 @@
       "getable": true,
       "setable": false,
       "uiComponent": "sensor"
+    },
+    "insertion_current": {
+      "type": "number",
+      "title": {
+        "en": "Insertion current",
+        "fr": "Courant d’insertion",
+        "de": "Einschubstrom",
+        "it": "Corrente di inserimento",
+        "es": "Corriente de inserción",
+        "nl": "Invoerstroom"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "insertion_motor": {
+      "type": "number",
+      "title": {
+        "en": "Insertion motor",
+        "fr": "Moteur d’insertion",
+        "de": "Einschubmotor",
+        "it": "Motore di inserimento",
+        "es": "Motor de inserción",
+        "nl": "Invoermotor"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "‰"
+      }
     },
     "log_runtime": {
       "type": "number",

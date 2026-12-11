@@ -222,6 +222,7 @@ test('normalizes only valid MAC addresses and never substitutes an IP or hostnam
     '02:AB:ZZ:00:00:01',
     '02:ab:00:00:01',
     '00:00:00:00:00:00',
+    '01:ab:00:00:00:01',
     'ff-ff-ff-ff-ff-ff',
     'ffffffffffff',
   ]) {

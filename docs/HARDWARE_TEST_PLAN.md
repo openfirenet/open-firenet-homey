@@ -1,0 +1,61 @@
+# Supervised hardware test plan
+
+The development build passes local validation and automated simulation. Record the Homey model and firmware, bridge firmware, stove brand/model and mainboard version before testing. Use a trusted LAN. The bridge accepts unauthenticated HTTP, and a matching station MAC provides identity continuity without authenticating the responder.
+
+## Install and collect logs
+
+Run these commands in the project directory with Node.js 24. The pinned Homey CLI uses the current Homey selection for `install` and `run`. Use the CLI's interactive account and Homey selection when prompted. `run --remote` streams app logs while running on the selected Homey. `install` leaves the app installed for longer tests. Verify your Homey selection before running either command.
+
+```sh
+git fetch origin
+git switch dev
+git merge --ff-only origin/dev
+npm ci
+npm run validate:homey
+npx --yes --package=homey@4.6.4 -- homey login
+npx --yes --package=homey@4.6.4 -- homey select
+npx --yes --package=homey@4.6.4 -- homey app install
+```
+
+For a supervised session with logs, use this command in place of the install command. The Homey CLI removes the development instance after stopping a run. Save the terminal output before stopping. [Homey CLI install and run](https://apps.developer.homey.app/the-basics/getting-started/homey-cli)
+
+```sh
+npx --yes --package=homey@4.6.4 -- homey app run --remote
+```
+
+## Provisional test matrix
+
+| Component                                     | Test coverage to establish                                                                                                                       |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Homey Pro running Homey 12.9.0 or later       | Start with the available Homey Pro. Verify dashboards and capability UI on each model before claiming support. Homey Cloud is outside scope.     |
+| Open Firenet 5.4.0                            | Initial write baseline. Other bridge versions are read-only when they provide a compatible payload and identity. The final minimum is undecided. |
+| Numeric link, stove mainboard 2.25            | Core controls, numeric setback rules, frost, thermostat power and one schedule slot per day.                                                     |
+| Text link, stove mainboard 2.26/2.27 and 2.28 | Verify core controls on each real version. Extended writes remain gated.                                                                         |
+| Text link 2.29 V3                             | Verify core and extended controls, two schedule slots, MultiAir on eligible installations and the DOMO BACK baking target.                       |
+
+## Checklist
+
+1. Install the development app on Homey Pro. Record the commit and Homey firmware.
+2. Add **Open Firenet stove** using a bridge IP. Repeat with a resolvable hostname on a second installation if available. Verify the app rejects unrelated HTTP responders and duplicate pairing.
+3. Change the bridge address, use **Repair**, and confirm existing Flows still reference the same Homey device. Try another bridge address and verify the repair refuses it.
+4. Compare reported temperatures, fuel total, runtime, maintenance countdown, counters, fan and auger speeds, flap positions, external request, hopper lid, diagnostics and versions with the bridge UI. Record missing values and distinguish bridge firmware from mainboard firmware.
+5. Test target temperature and Manual, Auto and Comfort modes. Compare the bridge settings with the physical stove display.
+6. Supervise any start and stop tests in accordance with the stove operating manual. Verify the fireplace area is safe before requesting a start. Check the stove display directly and avoid starting through an unattended Flow.
+7. Record the time of the request, HTTP acknowledgement or refusal, bridge setting readback, and physical stove response. Include an unready case when safely available. Verify an on request and actual ignition/heating are distinguishable.
+8. Create Flow and Advanced Flow examples for a state change, connection, threshold crossing and supported action. Verify no startup or duplicate heating event after reconnecting. Check the native on/off and setpoint cards.
+9. Pair only installed MultiAir fan positions. Compare on/off, Auto, all five manual speeds and trim against the bridge and stove. Change a fan's zone and verify it still follows only the original bridge.
+10. In app settings, open the weekly schedule. Test pending changes, discard, apply, activation, one- or two-slot capacity, adjacent times, overlapping times, a disabled slot and `24:00` end readback. Record if text-link cache and physical stove display disagree. Restore the original schedule at the end.
+11. Add all three widgets. Verify device selection, status and diagnostics, stale/unavailable states, light and dark mode, a narrow layout and control feedback. Test that selecting a second stove addresses that stove only.
+12. Check English, French, German, Italian, Spanish and Dutch where supported by the client. Look for clipped Flow arguments, mistranslated states, missing keys and broken placeholders.
+13. Verify Insights graphs for temperature, setpoint, heating percentages, fuel, operating time, maintenance and applicable fan values. Confirm disconnections produce gaps without synthetic zeros.
+14. With the stove in a safe state, disconnect and reconnect the bridge's network. Check backoff, stale indication and recovery events.
+15. If the hardware manual permits, simulate loss of the bridge-to-stove link while leaving the network up. Verify the bridge remains reachable and command attempts are refused.
+16. Measure continuous two-second polling for a sustained period and compare one- and five-second settings. Record request latency, failure rate and recovery with and without the firmware web UI open.
+17. Record ESP32 free heap, minimum free heap, link stability and web UI responsiveness before and after the polling trial.
+18. Record Homey app memory and CPU before and after the trial, including with all widgets visible. Check for growth after repeated repair or device removal.
+19. Repeat with two bridges, where available. Disconnect one and verify the other stove, fans, Flows and widgets continue operating.
+20. Restart the app and verify paired devices retain their identities and settings. Remove a fan, then a stove, and verify polling ownership and remaining fan availability match the documented lifecycle.
+
+## Report results
+
+Include the commit SHA, Homey model and firmware, Open Firenet and stove versions, model and fan count, polling interval, applicable checklist item, expected result, actual result and timestamped CLI output. For commands, note the operation, whether the bridge reported it and what the physical stove did. Redact addresses, MACs, Wi-Fi details and account data from shared logs. Capture a screenshot for widget, pairing or translation issues where practical.

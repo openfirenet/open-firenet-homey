@@ -7,6 +7,20 @@
     "es": "La estufa entra en un estado",
     "nl": "Kachel bereikt een status"
   },
+  "tokens": [
+    {
+      "name": "operating_state",
+      "type": "string",
+      "title": {
+        "en": "Stove state",
+        "fr": "État du poêle",
+        "de": "Ofenzustand",
+        "it": "Stato della stufa",
+        "es": "Estado de la estufa",
+        "nl": "Kachelstatus"
+      }
+    }
+  ],
   "args": [
     {
       "name": "device",

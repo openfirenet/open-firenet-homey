@@ -6,3 +6,7 @@
 - Document the firmware contract, Home Assistant feature inventory, Homey platform constraints and implementation plan.
 - Add a cancellable read-only REST client and normalize bridge and stove state independently of Homey.
 - Require a recognized bridge product label, cap REST response bodies, and suppress stove readings without a confirmed link.
+- Share completion-based polling and bounded command execution across devices, with explicit acknowledgement and bridge readback outcomes.
+- Pair and repair a thermostat-style stove by verified MAC, with configurable polling and optional separate MultiAir fan devices.
+- Add device-scoped Flow cards, weekly schedules, Insights and three dashboard widgets in six languages.
+- Validate the application with two simulated bridges and provide a supervised hardware test plan.

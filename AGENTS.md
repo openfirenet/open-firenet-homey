@@ -24,10 +24,23 @@ Open Firenet for Homey is a local-first Homey Apps SDK v3 integration. Keep V1 R
 
 ## Git branching and releases
 
-- `main` contains stable, released versions only. Never commit or push directly to `main`.
-- `dev` is the integration branch for ongoing development. Integrate development changes into `dev` only after approval.
-- Create all feature and fix branches from `dev`. Use `feature/OFH-XXX-description` for development tasks and `fix/description` for bug fixes.
-- Push only when explicitly authorized. Never rebase shared branches or force-push without explicit owner approval.
-- The project owner performs the final local review and release preparation and exclusively opens release pull requests from `dev` to `main`.
-- Never automatically open a release pull request or merge `dev` into `main`. The project owner squash-merges each release into `main` as a single commit.
-- Create tags and GitHub releases or publish to the Homey App Store only with explicit approval.
+- `main` contains stable, released versions only.
+- `dev` is the primary development and integration branch.
+- Perform normal development directly on `dev`.
+- Do not create feature or fix branches unless explicitly requested by the project owner.
+- Before starting a task, verify the working tree and synchronize `dev` with `origin/dev` using a non-destructive strategy.
+- Never overwrite or discard uncommitted owner changes.
+- Keep each implementation task focused.
+- Create meaningful commits for completed changes.
+- Run the required quality gates before committing and pushing.
+- Development tasks may commit and push directly to `dev` unless the task explicitly restricts delivery.
+- Never push failing or knowingly broken implementations.
+- Never force-push.
+- Never rebase shared branches without explicit owner approval.
+- Never commit or push directly to `main`.
+- Never automatically merge `dev` into `main`.
+- Never automatically open a release pull request.
+- The project owner exclusively performs final release review, history cleanup, rebasing and release preparation.
+- The project owner exclusively opens the release pull request from `dev` to `main`.
+- Releases are integrated into `main` as a single squash commit.
+- Never create release tags, GitHub releases or publish to the Homey App Store without explicit approval.

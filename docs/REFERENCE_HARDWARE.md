@@ -1,10 +1,10 @@
 # Reference hardware compatibility
 
-The owner's reference installation is Homey Self-Hosted Server, RIKA PARO (RIKA model 17), bridge firmware 5.3.0, stove mainboard 2.28 (V28) and two physically installed MultiAir fans. Compatibility below is source-verified and simulated. Hardware tests are pending on this installation.
+The owner's reference installation is Homey Self-Hosted Server, RIKA PARO (RIKA model 17), bridge firmware 5.3.0, stove mainboard 2.28 (V28) and two physically installed MultiAir fans. See the [owner-reported hardware results](HARDWARE_TEST_PLAN.md#owner-reported-physical-results). The new schedule Flow cards and MultiAir picker have automated coverage and await physical validation.
 
 ## Homey Self-Hosted Server
 
-Athom documents LAN API devices, Apps, Flow, Advanced Flow, Insights and Dashboards on Self-Hosted Server. Its local app platform uses Apps SDK v3 and the existing `platforms: ["local"]`, `runtime: "nodejs"`, `sdk: 3` declaration. The app uses standard SDK driver Pair and Repair sessions, device Flow cards, native capability history and the local widget API. No additional manifest permission or required hardware feature is needed for this LAN integration. The SDK documents Node.js 22 for Homey app runtimes from Homey 12.9.0 and widgets from Homey 12.3.0. The project keeps its 12.9.0 compatibility floor. Node.js 24 runs the pinned CLI on the development workstation. Actual pairing, repair, Flow, Insights and widget behavior on the owner's server still need an on-device check. [Self-Hosted Server features](https://homey.app/en-us/homey-self-hosted-server/) · [Manifest](https://apps.developer.homey.app/the-basics/app/manifest) · [Runtime](https://apps.developer.homey.app/the-basics/app#nodejs) · [Pairing and repair](https://apps.developer.homey.app/the-basics/devices/pairing) · [Widgets](https://apps.developer.homey.app/the-basics/widgets)
+Athom documents LAN API devices, Apps, Flow, Advanced Flow, Insights and Dashboards on Self-Hosted Server. Its local app platform uses Apps SDK v3 and the existing `platforms: ["local"]`, `runtime: "nodejs"`, `sdk: 3` declaration. The app uses standard SDK driver Pair and Repair sessions, device Flow cards, native capability history and the local widget API. No additional manifest permission or required hardware feature is needed for this LAN integration. The SDK documents Node.js 22 for Homey app runtimes from Homey 12.9.0 and widgets from Homey 12.3.0. The project keeps its 12.9.0 compatibility floor. Node.js 24 runs the pinned CLI on the development workstation. The owner has verified installation and pairing. The remaining device presentation and schedule Flow checks are listed in the hardware test plan. [Self-Hosted Server features](https://homey.app/en-us/homey-self-hosted-server/) · [Manifest](https://apps.developer.homey.app/the-basics/app/manifest) · [Runtime](https://apps.developer.homey.app/the-basics/app#nodejs) · [Pairing and repair](https://apps.developer.homey.app/the-basics/devices/pairing) · [Widgets](https://apps.developer.homey.app/the-basics/widgets)
 
 Use Athom's instructions for the host OS. The Linux Docker setup uses host networking and a persistent `/homey/user` volume. A virtual machine needs bridged networking and a dedicated LAN IP. Complete Self-Hosted Server onboarding in the mobile app. Ensure the server environment can reach the bridge IP over HTTP. A Homey Bridge is unnecessary for this LAN app. Use the bridge IP for the first test to avoid depending on host or container mDNS. [Athom Linux installation](https://support.homey.app/hc/en-us/articles/23975096785948-How-to-install-Homey-Self-Hosted-Server-on-Linux)
 
@@ -12,7 +12,8 @@ On a development workstation with Node.js 24, run these commands in the reposito
 
 ```sh
 git fetch origin
-git switch --track origin/feature/OFH-012-hardware-compatibility
+git switch dev
+git merge --ff-only origin/dev
 npm ci
 npm run validate:homey
 npx --yes --package=homey@4.6.4 -- homey login
@@ -21,7 +22,7 @@ npx --yes --package=homey@4.6.4 -- homey select current
 npx --yes --package=homey@4.6.4 -- homey app install
 ```
 
-If the branch already exists locally, switch to `feature/OFH-012-hardware-compatibility` and fast-forward it from its remote instead. For a supervised session with streamed logs, use `npx --yes --package=homey@4.6.4 -- homey app run --remote` in place of `app install`. In Homey, pair the stove by its bridge IP, then pair fan positions 1 and 2 separately. Use the [hardware test plan](HARDWARE_TEST_PLAN.md) before testing writes.
+For a supervised session with streamed logs, use `npx --yes --package=homey@4.6.4 -- homey app run --remote` in place of `app install`. In Homey, pair the stove by its bridge IP, then pair fan positions 1 and 2 separately. Use the [hardware test plan](HARDWARE_TEST_PLAN.md) before testing writes.
 
 ## Firmware evidence
 

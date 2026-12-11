@@ -4,16 +4,11 @@ const { dirname, join, resolve } = require('node:path');
 const process = require('node:process');
 
 const sharp = require(resolve(process.argv[2] ?? 'node_modules/sharp'));
-const sourceDirectory = dirname(require.resolve('./app.svg'));
+const sourceDirectory = dirname(require.resolve('./brand-logo@2x.png'));
 const root = resolve(sourceDirectory, '../..');
 
 const artwork = [
-  {
-    name: 'app',
-    label: 'Open Firenet',
-    directory: 'assets',
-    small: 250,
-  },
+  { name: 'app', label: 'Open Firenet', directory: 'assets', small: 250 },
   {
     name: 'stove',
     label: 'Stove',
@@ -38,9 +33,12 @@ const capabilities = [
 async function renderVariants({ name, directory, small }) {
   const images = join(root, directory, 'images');
   await mkdir(images, { recursive: true });
-  const source = await sharp(join(sourceDirectory, `${name}.svg`))
-    .png()
-    .toBuffer();
+  const source =
+    name === 'app'
+      ? await renderStoreCover()
+      : await sharp(join(sourceDirectory, `${name}.svg`))
+          .png()
+          .toBuffer();
   for (const [size, targetWidth] of [
     ['xlarge', 1000],
     ['large', 500],
@@ -51,6 +49,37 @@ async function renderVariants({ name, directory, small }) {
       .png()
       .toFile(join(images, `${size}.png`));
   }
+}
+
+async function renderStoreCover() {
+  const wordmark = await sharp(join(sourceDirectory, 'brand-logo@2x.png'))
+    .resize(856)
+    .png()
+    .toBuffer();
+  const stove = await readFile(join(sourceDirectory, 'stove.svg'), 'utf8');
+  const cutout = stove
+    .replace('<path fill="#fff" d="M0 0h1000v1000H0z"/>', '')
+    .replace('fill="#e9ecee"', 'fill="#0b121b" opacity=".75"');
+  const device = await sharp(Buffer.from(cutout)).resize(380).png().toBuffer();
+  const backdrop =
+    Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700">
+    <defs>
+      <radialGradient id="warmth">
+        <stop stop-color="#733c26"/>
+        <stop offset="1" stop-color="#0b121b"/>
+      </radialGradient>
+    </defs>
+    <path fill="#0b121b" d="M0 0h1000v700H0z"/>
+    <ellipse cx="500" cy="515" rx="408" ry="237" fill="url(#warmth)"/>
+    <path d="M72 625h856" stroke="#27313b" stroke-width="2"/>
+  </svg>`);
+  return sharp(backdrop)
+    .composite([
+      { input: wordmark, top: 45, left: 72 },
+      { input: device, top: 313, left: 310 },
+    ])
+    .png()
+    .toBuffer();
 }
 
 function placedImage(buffer, x, y, width, height) {
@@ -66,6 +95,7 @@ async function renderedIcon(file, color, size) {
 }
 
 async function reviewSheet() {
+  const originalIcon = await readFile(join(sourceDirectory, 'brand-icon.png'));
   const sections = await Promise.all(
     artwork.map(async ({ name, label, directory, small }, index) => {
       const x = 30 + index * 390;
@@ -80,6 +110,7 @@ async function reviewSheet() {
       ${placedImage(large, x + (isApp ? 0 : 35), isApp ? 142 : 125, isApp ? 350 : 280, isApp ? 245 : 280)}
       <text x="${x}" y="437" class="caption">Store small · ${small} × ${isApp ? 175 : small}</text>
       ${placedImage(smallImage, x, 453, small, isApp ? 175 : small)}
+      ${isApp ? `${placedImage(originalIcon, x + 275, 453, 70, 70)}<text x="${x + 275}" y="545" class="caption">Source icon</text>` : ''}
       <rect x="${x}" y="658" width="175" height="102" rx="10" fill="#f5f7f8"/>
       <rect x="${x + 180}" y="658" width="170" height="102" rx="10" fill="#172430"/>
       ${placedImage(await renderedIcon(icon, '#172430', 56), x + 24, 681, 56, 56)}

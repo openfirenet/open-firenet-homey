@@ -5,13 +5,13 @@
   "runtime": "nodejs",
   "platforms": ["local"],
   "sdk": 3,
-  "brandColor": "#253441",
+  "brandColor": "#0B121B",
   "name": {
     "en": "Open Firenet"
   },
   "description": {
-    "en": "Make stove heating part of your daily routine.",
-    "fr": "Adaptez le chauffage de votre poêle à votre quotidien."
+    "en": "Local control for compatible RIKA and ANIMO pellet stoves.",
+    "fr": "Pilotage local des poêles à granulés RIKA et ANIMO compatibles."
   },
   "category": "climate",
   "tags": {
@@ -24,7 +24,7 @@
     "xlarge": "/assets/images/xlarge.png"
   },
   "source": "https://github.com/openfirenet/open-firenet-homey",
-  "homepage": "https://github.com/openfirenet/open-firenet-homey/blob/dev/docs/COMPATIBILITY.md",
+  "homepage": "https://openfirenet.github.io/",
   "bugs": {
     "url": "https://github.com/openfirenet/open-firenet-homey/issues"
   },

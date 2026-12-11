@@ -1,0 +1,5 @@
+Open Firenet emblem and wordmark artwork by the Open Firenet authors, reused with permission confirmed by the Homey integration project owner.
+
+The full-color wordmark comes from the Open Firenet website. The application SVG adapts the website's official emblem mask to the transparent monochrome icon format used by Homey. Neither use implies manufacturer endorsement.
+
+Source: https://github.com/openfirenet/openfirenet.github.io/tree/da8f6b744db11054b439d561dfcd8942afcdf9f4/assets/img

@@ -8,7 +8,7 @@
     "es": "Velocidad automática",
     "nl": "Automatische snelheid"
   },
-  "uiComponent": "toggle",
+  "uiComponent": null,
   "getable": true,
   "setable": true
 }

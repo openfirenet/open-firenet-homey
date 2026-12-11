@@ -11,7 +11,7 @@
   "units": {
     "en": "%"
   },
-  "uiComponent": "slider",
+  "uiComponent": null,
   "min": 20,
   "max": 100,
   "step": 20,

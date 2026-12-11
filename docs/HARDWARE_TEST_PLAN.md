@@ -2,7 +2,9 @@
 
 The development build passes local validation and automated simulation. Record the Homey model and firmware, bridge firmware, stove brand/model and mainboard version before testing. Use a trusted LAN. The bridge accepts unauthenticated HTTP, and a matching station MAC provides identity continuity without authenticating the responder.
 
-Start with the owner?s Homey Self-Hosted Server, RIKA PARO, bridge 5.3.0, mainboard 2.28 V28 and both installed MultiAir fans. Follow the [Self-Hosted Server setup](REFERENCE_HARDWARE.md#homey-self-hosted-server). Record when core controls and extended controls become available. Exercise each fan independently and verify Auto, manual speed and trim against the stove. Check PARO split-log states, both schedule slots, frost, offset and Eco eligibility. Keep bridge firmware at 5.3.0 for the reference trial.
+Start with the owner's Homey Self-Hosted Server, RIKA PARO, bridge 5.3.0, mainboard 2.28 V28 and both installed MultiAir fans. Follow the [Self-Hosted Server setup](REFERENCE_HARDWARE.md#homey-self-hosted-server). Record when core controls and extended controls become available. Exercise each fan independently and verify Auto, manual speed and trim against the stove. Check PARO split-log states, both schedule slots, frost, offset and Eco eligibility. Keep bridge firmware at 5.3.0 for the reference trial.
+
+The owner reports all 15 physical MultiAir checks passed on Homey Self-Hosted Server with Open Firenet 5.3.0, RIKA PARO mainboard 2.28 V28 and both installed fans. Those results precede this UI refinement. On the next supervised run, confirm that an existing fan gains the speed picker without re-pairing, that the power control stands alone, and that the picker and trim remain available. Check both fans, including the existing Auto and Manual Flow actions, restoration of a manually selected speed after Auto, independent power and trim, and continuity of numeric speed history.
 
 ## Install and collect logs on Homey Pro
 

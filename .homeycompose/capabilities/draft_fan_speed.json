@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Draft fan speed",
+    "fr": "Vitesse extracteur",
+    "de": "Abgasgebläsedrehzahl",
+    "it": "Velocità estrattore",
+    "es": "Velocidad extractor",
+    "nl": "Rookgasventilatorsnelheid"
+  },
+  "getable": true,
+  "setable": false,
+  "units": {
+    "en": "rpm"
+  }
+}

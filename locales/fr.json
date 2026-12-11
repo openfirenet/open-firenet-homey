@@ -7,6 +7,11 @@
     "submit": "Continuer"
   },
   "errors": {
+    "invalid_command": "Réglage du poêle invalide.",
+    "unsupported_command": "Ce réglage est indisponible pour ce poêle.",
+    "stove_not_ready": "Le poêle n’est pas prêt pour cette commande.",
+    "unconfirmed": "La passerelle n’a pas signalé le réglage demandé.",
+    "not_accepted": "La passerelle a refusé le réglage.",
     "invalid_endpoint": "Saisissez une adresse IP ou un nom d’hôte valide.",
     "incompatible_api": "Cette adresse ne correspond pas à une passerelle Open Firenet.",
     "missing_identity": "La passerelle n’a pas fourni d’adresse MAC valide.",

@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Pellets consumed",
+    "fr": "Granulés consommés",
+    "de": "Pelletverbrauch",
+    "it": "Pellet consumato",
+    "es": "Pellets consumidos",
+    "nl": "Verbruikte pellets"
+  },
+  "getable": true,
+  "setable": false,
+  "units": {
+    "en": "kg"
+  }
+}

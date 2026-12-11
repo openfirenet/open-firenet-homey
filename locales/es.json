@@ -7,6 +7,11 @@
     "submit": "Continuar"
   },
   "errors": {
+    "invalid_command": "Ajuste de estufa no válido.",
+    "unsupported_command": "Este ajuste no está disponible para esta estufa.",
+    "stove_not_ready": "La estufa no está lista para este comando.",
+    "unconfirmed": "El puente no ha informado del ajuste solicitado.",
+    "not_accepted": "El puente rechazó el ajuste.",
     "invalid_endpoint": "Introduce una dirección IP o un nombre de host válido.",
     "incompatible_api": "En esta dirección no responde un puente Open Firenet.",
     "missing_identity": "El puente no proporcionó una dirección MAC válida.",

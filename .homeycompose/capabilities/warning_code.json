@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Warning code",
+    "fr": "Code avertissement",
+    "de": "Warncode",
+    "it": "Codice avviso",
+    "es": "Código de aviso",
+    "nl": "Waarschuwingscode"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false
+}

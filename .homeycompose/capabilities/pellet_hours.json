@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Pellet runtime",
+    "fr": "Durée sur granulés",
+    "de": "Pelletlaufzeit",
+    "it": "Ore a pellet",
+    "es": "Horas con pellets",
+    "nl": "Bedrijfsuren pellets"
+  },
+  "getable": true,
+  "setable": false,
+  "units": {
+    "en": "h"
+  }
+}

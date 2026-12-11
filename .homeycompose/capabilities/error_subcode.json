@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Error subcode",
+    "fr": "Sous-code erreur",
+    "de": "Fehleruntercode",
+    "it": "Sottocodice errore",
+    "es": "Subcódigo de error",
+    "nl": "Foutsubcode"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false
+}

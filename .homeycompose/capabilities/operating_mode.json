@@ -1,0 +1,49 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Operating mode",
+    "fr": "Mode de fonctionnement",
+    "de": "Betriebsmodus",
+    "it": "Modalità operativa",
+    "es": "Modo de funcionamiento",
+    "nl": "Bedrijfsmodus"
+  },
+  "getable": true,
+  "setable": true,
+  "values": [
+    {
+      "id": "manual",
+      "title": {
+        "en": "Manual",
+        "fr": "Manuel",
+        "de": "Manuell",
+        "it": "Manuale",
+        "es": "Manual",
+        "nl": "Handmatig"
+      }
+    },
+    {
+      "id": "auto",
+      "title": {
+        "en": "Auto",
+        "fr": "Auto",
+        "de": "Automatik",
+        "it": "Auto",
+        "es": "Auto",
+        "nl": "Automatisch"
+      }
+    },
+    {
+      "id": "comfort",
+      "title": {
+        "en": "Comfort",
+        "fr": "Confort",
+        "de": "Komfort",
+        "it": "Comfort",
+        "es": "Confort",
+        "nl": "Comfort"
+      }
+    }
+  ],
+  "uiComponent": "picker"
+}

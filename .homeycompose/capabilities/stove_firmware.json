@@ -1,0 +1,14 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Stove firmware",
+    "fr": "Micrologiciel poêle",
+    "de": "Ofen-Firmware",
+    "it": "Firmware stufa",
+    "es": "Firmware de estufa",
+    "nl": "Kachelfirmware"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

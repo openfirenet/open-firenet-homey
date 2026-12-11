@@ -7,6 +7,11 @@
     "submit": "Continue"
   },
   "errors": {
+    "invalid_command": "Invalid stove setting.",
+    "unsupported_command": "This setting is unavailable for this stove.",
+    "stove_not_ready": "The stove is not ready for this command.",
+    "unconfirmed": "The bridge has not reported the requested setting.",
+    "not_accepted": "The bridge refused the setting.",
     "invalid_endpoint": "Enter a valid bridge IP address or hostname.",
     "incompatible_api": "This address did not respond as an Open Firenet bridge.",
     "missing_identity": "The bridge did not report a valid MAC address.",

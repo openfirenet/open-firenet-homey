@@ -7,6 +7,11 @@
     "submit": "Weiter"
   },
   "errors": {
+    "invalid_command": "Ungültige Ofeneinstellung.",
+    "unsupported_command": "Diese Einstellung ist für diesen Ofen nicht verfügbar.",
+    "stove_not_ready": "Der Ofen ist für diesen Befehl noch nicht bereit.",
+    "unconfirmed": "Die Bridge hat die gewünschte Einstellung noch nicht gemeldet.",
+    "not_accepted": "Die Bridge hat die Einstellung abgelehnt.",
     "invalid_endpoint": "Gib eine gültige IP-Adresse oder einen gültigen Hostnamen ein.",
     "incompatible_api": "Unter dieser Adresse antwortet keine Open Firenet Bridge.",
     "missing_identity": "Die Bridge meldet keine gültige MAC-Adresse.",

@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Auger speed",
+    "fr": "Vitesse de vis",
+    "de": "Schneckendrehzahl",
+    "it": "Velocità coclea",
+    "es": "Velocidad sinfín",
+    "nl": "Vijzelsnelheid"
+  },
+  "getable": true,
+  "setable": false,
+  "units": {
+    "en": "rpm"
+  }
+}

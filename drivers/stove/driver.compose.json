@@ -10,7 +10,76 @@
   "class": "thermostat",
   "platforms": ["local"],
   "connectivity": ["lan"],
-  "capabilities": [],
+  "capabilities": [
+    "onoff",
+    "target_temperature",
+    "measure_temperature",
+    "measure_temperature.combustion",
+    "measure_temperature.board",
+    "alarm_generic",
+    "alarm_contact",
+    "measure_signal_strength",
+    "operating_mode",
+    "stove_state",
+    "heating_power",
+    "actual_heating_power",
+    "combustion_active",
+    "bridge_reachable",
+    "stove_connected",
+    "external_request",
+    "pellets_consumed",
+    "pellet_hours",
+    "log_runtime",
+    "service_countdown",
+    "ignition_count",
+    "cycle_count",
+    "draft_fan_speed",
+    "auger_speed",
+    "air_flaps",
+    "air_flaps_target",
+    "error_code",
+    "error_subcode",
+    "warning_code",
+    "bridge_uptime",
+    "bridge_firmware",
+    "stove_firmware",
+    "stove_brand",
+    "stove_model"
+  ],
+  "capabilitiesOptions": {
+    "target_temperature": { "min": 14, "max": 28, "step": 1 },
+    "measure_temperature.combustion": {
+      "title": {
+        "en": "Combustion temperature",
+        "fr": "Température de combustion",
+        "de": "Verbrennungstemperatur",
+        "it": "Temperatura di combustione",
+        "es": "Temperatura de combustión",
+        "nl": "Verbrandingstemperatuur"
+      }
+    },
+    "measure_temperature.board": {
+      "title": {
+        "en": "Mainboard temperature",
+        "fr": "Température de la carte",
+        "de": "Platinentemperatur",
+        "it": "Temperatura della scheda",
+        "es": "Temperatura de la placa",
+        "nl": "Temperatuur hoofdprint"
+      }
+    },
+    "alarm_contact": {
+      "title": {
+        "en": "Hopper lid",
+        "fr": "Couvercle du réservoir",
+        "de": "Behälterdeckel",
+        "it": "Coperchio serbatoio",
+        "es": "Tapa de la tolva",
+        "nl": "Deksel pelletreservoir"
+      }
+    },
+    "measure_signal_strength": { "units": { "en": "dBm" } }
+  },
   "pair": [{ "id": "address" }],
   "repair": [{ "id": "address" }]
 }

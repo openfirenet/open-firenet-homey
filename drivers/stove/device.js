@@ -1,14 +1,24 @@
 const Homey = require('homey');
+const { commandKeys, stoveCapabilities } = require('./capabilities');
+const { OpenFirenetError } = require('../../lib/open-firenet-error');
 const {
   DEFAULT_POLL_INTERVAL_MS,
   validatePollInterval,
 } = require('../../lib/bridge-coordinator');
 
 class StoveDevice extends Homey.Device {
+  #updating = false;
+  #pending = null;
+
   async onInit() {
     const interval =
       this.getSetting('poll_interval') ?? DEFAULT_POLL_INTERVAL_MS;
     await this.setUnavailable(this.homey.__('errors.connection'));
+    for (const [capability, key] of Object.entries(commandKeys)) {
+      this.registerCapabilityListener(capability, (value) =>
+        this.sendCommand({ [key]: value }),
+      );
+    }
     this.detach = this.homey.app.bridges.attach(
       this.getData().id,
       {
@@ -21,10 +31,11 @@ class StoveDevice extends Homey.Device {
 
   onUninit() {
     this.detach?.();
+    this.#pending = null;
   }
 
   onDeleted() {
-    this.detach?.();
+    this.onUninit();
   }
 
   onSettings({ newSettings, changedKeys }) {
@@ -40,11 +51,55 @@ class StoveDevice extends Homey.Device {
     );
   }
 
+  async sendCommand(command) {
+    const bridge = this.homey.app.bridges.get(this.getData().id);
+    if (!bridge) throw new Error(this.homey.__('errors.connection'));
+    try {
+      const result = await bridge.commands.execute(command);
+      if (!['bridge_reported', 'unchanged'].includes(result.status)) {
+        throw new OpenFirenetError(
+          'unconfirmed',
+          'The bridge has not reported the requested setting.',
+        );
+      }
+      return result;
+    } catch (error) {
+      if (!(error instanceof OpenFirenetError)) this.error(error);
+      const key = [
+        'invalid_command',
+        'unsupported_command',
+        'stove_not_ready',
+        'unconfirmed',
+        'not_accepted',
+        'busy',
+      ].includes(error.code)
+        ? error.code
+        : 'connection';
+      throw new Error(this.homey.__(`errors.${key}`), { cause: error });
+    }
+  }
+
   async onObservation(snapshot) {
-    const available = snapshot.fresh && snapshot.stoveConnected === true;
-    if (available === this.getAvailable()) return;
-    if (available) await this.setAvailable();
-    else await this.setUnavailable(this.homey.__('errors.connection'));
+    this.#pending = snapshot;
+    if (this.#updating) return;
+    this.#updating = true;
+    try {
+      while (this.#pending) {
+        const observed = this.#pending;
+        this.#pending = null;
+        for (const [id, value] of Object.entries(stoveCapabilities(observed))) {
+          const next = value ?? null;
+          if ((this.getCapabilityValue(id) ?? null) !== next)
+            await this.setCapabilityValue(id, next);
+        }
+        const available = observed.fresh && observed.stoveConnected === true;
+        if (available && !this.getAvailable()) await this.setAvailable();
+        if (!available && this.getAvailable())
+          await this.setUnavailable(this.homey.__('errors.connection'));
+      }
+    } finally {
+      this.#updating = false;
+    }
   }
 }
 

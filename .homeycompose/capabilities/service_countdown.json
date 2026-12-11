@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Service countdown",
+    "fr": "Avant entretien",
+    "de": "Bis zur Wartung",
+    "it": "Fino alla manutenzione",
+    "es": "Hasta mantenimiento",
+    "nl": "Tot onderhoud"
+  },
+  "getable": true,
+  "setable": false,
+  "units": {
+    "en": "kg"
+  }
+}

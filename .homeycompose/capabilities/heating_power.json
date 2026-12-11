@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Heating power",
+    "fr": "Puissance de chauffe",
+    "de": "Heizleistung",
+    "it": "Potenza termica",
+    "es": "Potencia térmica",
+    "nl": "Verwarmingsvermogen"
+  },
+  "getable": true,
+  "setable": true,
+  "units": {
+    "en": "%"
+  },
+  "min": 30,
+  "max": 100,
+  "step": 5,
+  "uiComponent": "slider"
+}

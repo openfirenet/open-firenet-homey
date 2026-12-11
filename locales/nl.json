@@ -7,6 +7,11 @@
     "submit": "Doorgaan"
   },
   "errors": {
+    "invalid_command": "Ongeldige kachelinstelling.",
+    "unsupported_command": "Deze instelling is niet beschikbaar voor deze kachel.",
+    "stove_not_ready": "De kachel is nog niet gereed voor deze opdracht.",
+    "unconfirmed": "De bridge heeft de gewenste instelling nog niet gemeld.",
+    "not_accepted": "De bridge heeft de instelling geweigerd.",
     "invalid_endpoint": "Voer een geldig IP-adres of een geldige hostnaam in.",
     "incompatible_api": "Op dit adres reageert geen Open Firenet-bridge.",
     "missing_identity": "De bridge heeft geen geldig MAC-adres gemeld.",

@@ -1,0 +1,13 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Combustion",
+    "fr": "Combustion",
+    "de": "Verbrennung",
+    "it": "Combustione",
+    "es": "Combustión",
+    "nl": "Verbranding"
+  },
+  "getable": true,
+  "setable": false
+}

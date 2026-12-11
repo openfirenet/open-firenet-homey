@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Error code",
+    "fr": "Code erreur",
+    "de": "Fehlercode",
+    "it": "Codice errore",
+    "es": "Código de error",
+    "nl": "Foutcode"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false
+}

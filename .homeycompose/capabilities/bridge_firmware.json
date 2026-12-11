@@ -1,0 +1,14 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Bridge firmware",
+    "fr": "Micrologiciel passerelle",
+    "de": "Bridge-Firmware",
+    "it": "Firmware bridge",
+    "es": "Firmware del puente",
+    "nl": "Bridgefirmware"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

@@ -7,6 +7,11 @@
     "submit": "Continua"
   },
   "errors": {
+    "invalid_command": "Impostazione della stufa non valida.",
+    "unsupported_command": "Impostazione non disponibile per questa stufa.",
+    "stove_not_ready": "La stufa non è pronta per questo comando.",
+    "unconfirmed": "Il bridge non ha riportato l’impostazione richiesta.",
+    "not_accepted": "Il bridge ha rifiutato l’impostazione.",
     "invalid_endpoint": "Inserisci un indirizzo IP o un nome host valido.",
     "incompatible_api": "A questo indirizzo non risponde un bridge Open Firenet.",
     "missing_identity": "Il bridge non ha fornito un indirizzo MAC valido.",

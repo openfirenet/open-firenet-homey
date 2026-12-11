@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Air flap position",
+    "fr": "Position du volet",
+    "de": "Luftklappenstellung",
+    "it": "Posizione serranda",
+    "es": "Posición de compuerta",
+    "nl": "Luchtklepstand"
+  },
+  "getable": true,
+  "setable": false,
+  "units": {
+    "en": "%"
+  }
+}

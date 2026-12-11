@@ -41,7 +41,84 @@
       "connectivity": [
         "lan"
       ],
-      "capabilities": [],
+      "capabilities": [
+        "onoff",
+        "target_temperature",
+        "measure_temperature",
+        "measure_temperature.combustion",
+        "measure_temperature.board",
+        "alarm_generic",
+        "alarm_contact",
+        "measure_signal_strength",
+        "operating_mode",
+        "stove_state",
+        "heating_power",
+        "actual_heating_power",
+        "combustion_active",
+        "bridge_reachable",
+        "stove_connected",
+        "external_request",
+        "pellets_consumed",
+        "pellet_hours",
+        "log_runtime",
+        "service_countdown",
+        "ignition_count",
+        "cycle_count",
+        "draft_fan_speed",
+        "auger_speed",
+        "air_flaps",
+        "air_flaps_target",
+        "error_code",
+        "error_subcode",
+        "warning_code",
+        "bridge_uptime",
+        "bridge_firmware",
+        "stove_firmware",
+        "stove_brand",
+        "stove_model"
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": {
+          "min": 14,
+          "max": 28,
+          "step": 1
+        },
+        "measure_temperature.combustion": {
+          "title": {
+            "en": "Combustion temperature",
+            "fr": "Température de combustion",
+            "de": "Verbrennungstemperatur",
+            "it": "Temperatura di combustione",
+            "es": "Temperatura de combustión",
+            "nl": "Verbrandingstemperatuur"
+          }
+        },
+        "measure_temperature.board": {
+          "title": {
+            "en": "Mainboard temperature",
+            "fr": "Température de la carte",
+            "de": "Platinentemperatur",
+            "it": "Temperatura della scheda",
+            "es": "Temperatura de la placa",
+            "nl": "Temperatuur hoofdprint"
+          }
+        },
+        "alarm_contact": {
+          "title": {
+            "en": "Hopper lid",
+            "fr": "Couvercle du réservoir",
+            "de": "Behälterdeckel",
+            "it": "Coperchio serbatoio",
+            "es": "Tapa de la tolva",
+            "nl": "Deksel pelletreservoir"
+          }
+        },
+        "measure_signal_strength": {
+          "units": {
+            "en": "dBm"
+          }
+        }
+      },
       "pair": [
         {
           "id": "address"
@@ -72,5 +149,560 @@
         }
       ]
     }
-  ]
+  ],
+  "capabilities": {
+    "actual_heating_power": {
+      "type": "number",
+      "title": {
+        "en": "Actual heating power",
+        "fr": "Puissance réelle",
+        "de": "Aktuelle Heizleistung",
+        "it": "Potenza effettiva",
+        "es": "Potencia real",
+        "nl": "Actueel vermogen"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "%"
+      }
+    },
+    "air_flaps": {
+      "type": "number",
+      "title": {
+        "en": "Air flap position",
+        "fr": "Position du volet",
+        "de": "Luftklappenstellung",
+        "it": "Posizione serranda",
+        "es": "Posición de compuerta",
+        "nl": "Luchtklepstand"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "%"
+      }
+    },
+    "air_flaps_target": {
+      "type": "number",
+      "title": {
+        "en": "Air flap target",
+        "fr": "Cible du volet",
+        "de": "Luftklappensollwert",
+        "it": "Obiettivo serranda",
+        "es": "Objetivo de compuerta",
+        "nl": "Doelstand luchtklep"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "%"
+      }
+    },
+    "auger_speed": {
+      "type": "number",
+      "title": {
+        "en": "Auger speed",
+        "fr": "Vitesse de vis",
+        "de": "Schneckendrehzahl",
+        "it": "Velocità coclea",
+        "es": "Velocidad sinfín",
+        "nl": "Vijzelsnelheid"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "rpm"
+      }
+    },
+    "bridge_firmware": {
+      "type": "string",
+      "title": {
+        "en": "Bridge firmware",
+        "fr": "Micrologiciel passerelle",
+        "de": "Bridge-Firmware",
+        "it": "Firmware bridge",
+        "es": "Firmware del puente",
+        "nl": "Bridgefirmware"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "bridge_reachable": {
+      "type": "boolean",
+      "title": {
+        "en": "Bridge online",
+        "fr": "Passerelle en ligne",
+        "de": "Bridge erreichbar",
+        "it": "Bridge in linea",
+        "es": "Puente en línea",
+        "nl": "Bridge bereikbaar"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "bridge_uptime": {
+      "type": "number",
+      "title": {
+        "en": "Bridge uptime",
+        "fr": "Durée de fonctionnement",
+        "de": "Bridge-Laufzeit",
+        "it": "Tempo di attività bridge",
+        "es": "Tiempo activo del puente",
+        "nl": "Bedrijfstijd bridge"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "s"
+      },
+      "insights": false
+    },
+    "combustion_active": {
+      "type": "boolean",
+      "title": {
+        "en": "Combustion",
+        "fr": "Combustion",
+        "de": "Verbrennung",
+        "it": "Combustione",
+        "es": "Combustión",
+        "nl": "Verbranding"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "cycle_count": {
+      "type": "number",
+      "title": {
+        "en": "Power cycles",
+        "fr": "Cycles marche arrêt",
+        "de": "Schaltzyklen",
+        "it": "Cicli accensione spegnimento",
+        "es": "Ciclos de encendido",
+        "nl": "Schakelcycli"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "draft_fan_speed": {
+      "type": "number",
+      "title": {
+        "en": "Draft fan speed",
+        "fr": "Vitesse extracteur",
+        "de": "Abgasgebläsedrehzahl",
+        "it": "Velocità estrattore",
+        "es": "Velocidad extractor",
+        "nl": "Rookgasventilatorsnelheid"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "rpm"
+      }
+    },
+    "error_code": {
+      "type": "number",
+      "title": {
+        "en": "Error code",
+        "fr": "Code erreur",
+        "de": "Fehlercode",
+        "it": "Codice errore",
+        "es": "Código de error",
+        "nl": "Foutcode"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false
+    },
+    "error_subcode": {
+      "type": "number",
+      "title": {
+        "en": "Error subcode",
+        "fr": "Sous-code erreur",
+        "de": "Fehleruntercode",
+        "it": "Sottocodice errore",
+        "es": "Subcódigo de error",
+        "nl": "Foutsubcode"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false
+    },
+    "external_request": {
+      "type": "boolean",
+      "title": {
+        "en": "External request",
+        "fr": "Demande externe",
+        "de": "Externe Anforderung",
+        "it": "Richiesta esterna",
+        "es": "Demanda externa",
+        "nl": "Externe vraag"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "heating_power": {
+      "type": "number",
+      "title": {
+        "en": "Heating power",
+        "fr": "Puissance de chauffe",
+        "de": "Heizleistung",
+        "it": "Potenza termica",
+        "es": "Potencia térmica",
+        "nl": "Verwarmingsvermogen"
+      },
+      "getable": true,
+      "setable": true,
+      "units": {
+        "en": "%"
+      },
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "uiComponent": "slider"
+    },
+    "ignition_count": {
+      "type": "number",
+      "title": {
+        "en": "Ignitions",
+        "fr": "Allumages",
+        "de": "Zündungen",
+        "it": "Accensioni",
+        "es": "Encendidos",
+        "nl": "Ontstekingen"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "log_runtime": {
+      "type": "number",
+      "title": {
+        "en": "Log runtime",
+        "fr": "Durée sur bûches",
+        "de": "Scheitholzlaufzeit",
+        "it": "Tempo a legna",
+        "es": "Tiempo con leña",
+        "nl": "Bedrijfstijd hout"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "min"
+      }
+    },
+    "operating_mode": {
+      "type": "enum",
+      "title": {
+        "en": "Operating mode",
+        "fr": "Mode de fonctionnement",
+        "de": "Betriebsmodus",
+        "it": "Modalità operativa",
+        "es": "Modo de funcionamiento",
+        "nl": "Bedrijfsmodus"
+      },
+      "getable": true,
+      "setable": true,
+      "values": [
+        {
+          "id": "manual",
+          "title": {
+            "en": "Manual",
+            "fr": "Manuel",
+            "de": "Manuell",
+            "it": "Manuale",
+            "es": "Manual",
+            "nl": "Handmatig"
+          }
+        },
+        {
+          "id": "auto",
+          "title": {
+            "en": "Auto",
+            "fr": "Auto",
+            "de": "Automatik",
+            "it": "Auto",
+            "es": "Auto",
+            "nl": "Automatisch"
+          }
+        },
+        {
+          "id": "comfort",
+          "title": {
+            "en": "Comfort",
+            "fr": "Confort",
+            "de": "Komfort",
+            "it": "Comfort",
+            "es": "Confort",
+            "nl": "Comfort"
+          }
+        }
+      ],
+      "uiComponent": "picker"
+    },
+    "pellet_hours": {
+      "type": "number",
+      "title": {
+        "en": "Pellet runtime",
+        "fr": "Durée sur granulés",
+        "de": "Pelletlaufzeit",
+        "it": "Ore a pellet",
+        "es": "Horas con pellets",
+        "nl": "Bedrijfsuren pellets"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "h"
+      }
+    },
+    "pellets_consumed": {
+      "type": "number",
+      "title": {
+        "en": "Pellets consumed",
+        "fr": "Granulés consommés",
+        "de": "Pelletverbrauch",
+        "it": "Pellet consumato",
+        "es": "Pellets consumidos",
+        "nl": "Verbruikte pellets"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "kg"
+      }
+    },
+    "service_countdown": {
+      "type": "number",
+      "title": {
+        "en": "Service countdown",
+        "fr": "Avant entretien",
+        "de": "Bis zur Wartung",
+        "it": "Fino alla manutenzione",
+        "es": "Hasta mantenimiento",
+        "nl": "Tot onderhoud"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "kg"
+      }
+    },
+    "stove_brand": {
+      "type": "string",
+      "title": {
+        "en": "Stove brand",
+        "fr": "Marque du poêle",
+        "de": "Ofenmarke",
+        "it": "Marca della stufa",
+        "es": "Marca de estufa",
+        "nl": "Kachelmerk"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "stove_connected": {
+      "type": "boolean",
+      "title": {
+        "en": "Stove connected",
+        "fr": "Poêle connecté",
+        "de": "Ofen verbunden",
+        "it": "Stufa connessa",
+        "es": "Estufa conectada",
+        "nl": "Kachel verbonden"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "stove_firmware": {
+      "type": "string",
+      "title": {
+        "en": "Stove firmware",
+        "fr": "Micrologiciel poêle",
+        "de": "Ofen-Firmware",
+        "it": "Firmware stufa",
+        "es": "Firmware de estufa",
+        "nl": "Kachelfirmware"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "stove_model": {
+      "type": "string",
+      "title": {
+        "en": "Stove model",
+        "fr": "Modèle du poêle",
+        "de": "Ofenmodell",
+        "it": "Modello della stufa",
+        "es": "Modelo de estufa",
+        "nl": "Kachelmodel"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "stove_state": {
+      "type": "enum",
+      "title": {
+        "en": "Stove state",
+        "fr": "État du poêle",
+        "de": "Ofenzustand",
+        "it": "Stato della stufa",
+        "es": "Estado de la estufa",
+        "nl": "Kachelstatus"
+      },
+      "getable": true,
+      "setable": false,
+      "values": [
+        {
+          "id": "off",
+          "title": {
+            "en": "Off",
+            "fr": "Arrêt",
+            "de": "Aus",
+            "it": "Spenta",
+            "es": "Apagada",
+            "nl": "Uit"
+          }
+        },
+        {
+          "id": "standby",
+          "title": {
+            "en": "Standby",
+            "fr": "Veille",
+            "de": "Bereitschaft",
+            "it": "Standby",
+            "es": "En espera",
+            "nl": "Stand-by"
+          }
+        },
+        {
+          "id": "ignition",
+          "title": {
+            "en": "Ignition",
+            "fr": "Allumage",
+            "de": "Zündung",
+            "it": "Accensione",
+            "es": "Encendido",
+            "nl": "Ontsteking"
+          }
+        },
+        {
+          "id": "flame_start",
+          "title": {
+            "en": "Flame start",
+            "fr": "Début de flamme",
+            "de": "Flammenstart",
+            "it": "Avvio fiamma",
+            "es": "Inicio de llama",
+            "nl": "Vlamstart"
+          }
+        },
+        {
+          "id": "heating",
+          "title": {
+            "en": "Heating",
+            "fr": "Chauffage",
+            "de": "Heizen",
+            "it": "Riscaldamento",
+            "es": "Calefacción",
+            "nl": "Verwarmen"
+          }
+        },
+        {
+          "id": "cleaning",
+          "title": {
+            "en": "Cleaning",
+            "fr": "Nettoyage",
+            "de": "Reinigung",
+            "it": "Pulizia",
+            "es": "Limpieza",
+            "nl": "Reinigen"
+          }
+        },
+        {
+          "id": "burn_off",
+          "title": {
+            "en": "Burn-off",
+            "fr": "Fin de combustion",
+            "de": "Ausbrand",
+            "it": "Fine combustione",
+            "es": "Fin de combustión",
+            "nl": "Uitbranden"
+          }
+        },
+        {
+          "id": "splitlog",
+          "title": {
+            "en": "Log burning",
+            "fr": "Combustion de bûches",
+            "de": "Scheitholzbetrieb",
+            "it": "Combustione legna",
+            "es": "Combustión de leña",
+            "nl": "Houtverbranding"
+          }
+        },
+        {
+          "id": "splitlog_check",
+          "title": {
+            "en": "Log check",
+            "fr": "Contrôle des bûches",
+            "de": "Scheitholzprüfung",
+            "it": "Controllo legna",
+            "es": "Comprobación de leña",
+            "nl": "Houtcontrole"
+          }
+        },
+        {
+          "id": "splitlog_refuel",
+          "title": {
+            "en": "Add logs",
+            "fr": "Ajouter des bûches",
+            "de": "Holz nachlegen",
+            "it": "Aggiungere legna",
+            "es": "Añadir leña",
+            "nl": "Hout bijvullen"
+          }
+        },
+        {
+          "id": "splitlog_no_refuel",
+          "title": {
+            "en": "Do not add logs",
+            "fr": "Ne pas ajouter de bûches",
+            "de": "Kein Holz nachlegen",
+            "it": "Non aggiungere legna",
+            "es": "No añadir leña",
+            "nl": "Geen hout bijvullen"
+          }
+        },
+        {
+          "id": "unknown",
+          "title": {
+            "en": "Unknown",
+            "fr": "Inconnu",
+            "de": "Unbekannt",
+            "it": "Sconosciuto",
+            "es": "Desconocido",
+            "nl": "Onbekend"
+          }
+        }
+      ]
+    },
+    "warning_code": {
+      "type": "number",
+      "title": {
+        "en": "Warning code",
+        "fr": "Code avertissement",
+        "de": "Warncode",
+        "it": "Codice avviso",
+        "es": "Código de aviso",
+        "nl": "Waarschuwingscode"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false
+    }
+  }
 }

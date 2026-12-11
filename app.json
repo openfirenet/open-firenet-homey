@@ -1945,6 +1945,108 @@
       ]
     }
   ],
+  "widgets": {
+    "stove_control": {
+      "name": {
+        "en": "Stove controls",
+        "fr": "Commandes du poêle",
+        "de": "Ofensteuerung",
+        "it": "Comandi della stufa",
+        "es": "Controles de la estufa",
+        "nl": "Kachelbediening"
+      },
+      "height": 362,
+      "settings": [
+        {
+          "id": "stove",
+          "type": "autocomplete",
+          "title": {
+            "en": "Stove",
+            "fr": "Poêle",
+            "de": "Ofen",
+            "it": "Stufa",
+            "es": "Estufa",
+            "nl": "Kachel"
+          }
+        }
+      ],
+      "api": {
+        "read": {
+          "method": "GET",
+          "path": "/"
+        },
+        "send": {
+          "method": "POST",
+          "path": "/"
+        }
+      },
+      "id": "stove_control"
+    },
+    "stove_diagnostics": {
+      "name": {
+        "en": "Stove diagnostics",
+        "fr": "Diagnostic du poêle",
+        "de": "Ofendiagnose",
+        "it": "Diagnostica della stufa",
+        "es": "Diagnóstico de la estufa",
+        "nl": "Kacheldiagnostiek"
+      },
+      "height": 420,
+      "settings": [
+        {
+          "id": "stove",
+          "type": "autocomplete",
+          "title": {
+            "en": "Stove",
+            "fr": "Poêle",
+            "de": "Ofen",
+            "it": "Stufa",
+            "es": "Estufa",
+            "nl": "Kachel"
+          }
+        }
+      ],
+      "api": {
+        "read": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "stove_diagnostics"
+    },
+    "stove_status": {
+      "name": {
+        "en": "Stove status",
+        "fr": "État du poêle",
+        "de": "Ofenstatus",
+        "it": "Stato della stufa",
+        "es": "Estado de la estufa",
+        "nl": "Kachelstatus"
+      },
+      "height": 267,
+      "settings": [
+        {
+          "id": "stove",
+          "type": "autocomplete",
+          "title": {
+            "en": "Stove",
+            "fr": "Poêle",
+            "de": "Ofen",
+            "it": "Stufa",
+            "es": "Estufa",
+            "nl": "Kachel"
+          }
+        }
+      ],
+      "api": {
+        "read": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "stove_status"
+    }
+  },
   "capabilities": {
     "actual_heating_power": {
       "type": "number",

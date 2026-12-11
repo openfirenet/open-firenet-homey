@@ -1,0 +1,245 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        color: var(--homey-text-color);
+        background: var(--homey-background-color);
+        margin: 0;
+      }
+      main {
+        max-width: 48rem;
+        margin: auto;
+      }
+      header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.6rem;
+      }
+      h1,
+      p {
+        margin: 0;
+      }
+      h1 {
+        overflow-wrap: anywhere;
+      }
+      #connection {
+        color: var(--homey-text-color-light);
+      }
+      #connection[data-status='live'] {
+        color: var(--homey-text-color-success);
+      }
+      #connection[data-status='stale'],
+      #connection[data-status='disconnected'] {
+        color: var(--homey-text-color-warning);
+      }
+      dl {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem 0.7rem;
+        margin: 0.7rem 0 0;
+      }
+      dl div {
+        border-top: 1px solid var(--homey-color-mono-200);
+        padding-top: 0.38rem;
+      }
+      dt {
+        color: var(--homey-text-color-light);
+      }
+      dd {
+        margin: 0.12rem 0 0;
+        overflow-wrap: anywhere;
+      }
+
+      fieldset {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+        border: 0;
+        padding: 0;
+        margin: 0.8rem 0 0;
+      }
+      label {
+        display: grid;
+        gap: 0.16rem;
+      }
+      input,
+      select,
+      button {
+        min-height: 44px;
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid var(--homey-color-mono-300);
+        border-radius: 0.55rem;
+        font: inherit;
+        color: inherit;
+        background: var(--homey-background-color);
+        padding: 0.3rem 0.48rem;
+      }
+      button {
+        align-self: end;
+      }
+      :disabled {
+        opacity: 0.65;
+      }
+      #feedback {
+        margin-top: 0.55rem;
+      }
+    </style>
+  </head>
+  <body class="homey-widget">
+    <main>
+      <header>
+        <h1 id="name" class="homey-text-bold"></h1>
+        <p id="connection" class="homey-text-small" role="status"></p>
+      </header>
+      <dl id="readings"></dl>
+      <fieldset id="controls" disabled aria-label="">
+        <button id="onoff" type="button"></button>
+        <label class="homey-text-small"
+          ><span id="target-label"></span
+          ><input
+            id="target_temperature"
+            type="number"
+            min="14"
+            max="28"
+            step="1"
+        /></label>
+        <label class="homey-text-small"
+          ><span id="mode-label"></span
+          ><select id="operating_mode"></select
+        ></label>
+        <label class="homey-text-small"
+          ><span id="power-label"></span
+          ><input id="heating_power" type="number" min="30" max="100" step="5"
+        /></label>
+      </fieldset>
+      <p id="feedback" class="homey-text-small" role="status"></p>
+    </main>
+    <script>
+      function onHomeyReady(Homey) {
+        const id = Homey.getSettings().stove?.id;
+        const name = document.getElementById('name');
+        const status = document.getElementById('connection');
+        const readings = document.getElementById('readings');
+        const t = (key) => Homey.__(`widget.${key}`);
+        let timer;
+        let stopped = false;
+        const controls = document.getElementById('controls');
+        const feedback = document.getElementById('feedback');
+        const power = document.getElementById('onoff');
+        const mode = document.getElementById('operating_mode');
+        const target = document.getElementById('target_temperature');
+        const heatingPower = document.getElementById('heating_power');
+        let observed;
+        let pending = false;
+        controls.setAttribute('aria-label', t('controls'));
+        document.getElementById('target-label').textContent =
+          t('target_temperature');
+        document.getElementById('mode-label').textContent = t('operating_mode');
+        document.getElementById('power-label').textContent = t('heating_power');
+
+        function renderControls(view) {
+          observed = view.controls;
+          controls.disabled = pending || view.status !== 'live';
+          power.disabled = observed?.onoff == null;
+          power.textContent = t(
+            observed?.onoff === true ? 'request_off' : 'request_on',
+          );
+          if (!mode.options.length && view.modes) {
+            for (const item of view.modes)
+              mode.add(new Option(item.label, item.id));
+          }
+          for (const input of [target, mode, heatingPower]) {
+            const value = observed?.[input.id];
+            input.disabled = value == null;
+            if (document.activeElement !== input || pending)
+              input.value = value ?? '';
+          }
+        }
+
+        async function send(control, value) {
+          if (pending || observed?.[control] == null) return;
+          pending = true;
+          controls.disabled = true;
+          feedback.textContent = t('pending');
+          try {
+            await Homey.api('POST', '/', { id, control, value });
+            feedback.textContent = t('reported');
+          } catch (error) {
+            feedback.textContent = error.message || t('unavailable');
+          } finally {
+            pending = false;
+            await read();
+          }
+        }
+
+        power.addEventListener('click', () => send('onoff', !observed?.onoff));
+        mode.addEventListener('change', () => send(mode.id, mode.value));
+        for (const input of [target, heatingPower]) {
+          input.addEventListener('change', () => {
+            if (input.checkValidity() && input.value !== '')
+              send(input.id, input.valueAsNumber);
+            else {
+              feedback.textContent = Homey.__('errors.invalid_command');
+              input.value = observed?.[input.id] ?? '';
+            }
+          });
+        }
+
+        function render(view) {
+          name.textContent = view.name ?? t('control');
+          status.dataset.status = view.status;
+          status.textContent = t(view.status);
+          readings.replaceChildren(
+            ...(view.rows ?? []).map((row) => {
+              const group = document.createElement('div');
+              const label = document.createElement('dt');
+              label.className = 'homey-text-small';
+              label.textContent = row.label;
+              const value = document.createElement('dd');
+              value.className = 'homey-text-medium';
+              value.textContent = row.display ?? t('unknown_value');
+              group.append(label, value);
+              return group;
+            }),
+          );
+          renderControls(view);
+        }
+
+        async function read() {
+          try {
+            const view = id
+              ? await Homey.api('GET', '/?id=' + encodeURIComponent(id), {})
+              : { status: 'choose_stove' };
+            if (!stopped) render(view);
+          } catch {
+            if (!stopped) render({ status: 'unavailable' });
+          }
+        }
+
+        async function refresh() {
+          if (stopped) return;
+          if (!document.hidden && !pending) await read();
+          if (!stopped && id) timer = setTimeout(refresh, 2500);
+        }
+
+        window.addEventListener(
+          'pagehide',
+          () => {
+            stopped = true;
+            clearTimeout(timer);
+          },
+          { once: true },
+        );
+        render({ status: 'loading' });
+        Homey.ready();
+        refresh();
+      }
+    </script>
+  </body>
+</html>

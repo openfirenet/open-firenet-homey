@@ -26,6 +26,9 @@ test('the entry point exports an instantiable Homey app', () => {
   assert.ok(app instanceof App);
   const card = { registerRunListener() {} };
   app.homey = {
+    dashboards: {
+      getWidget: () => ({ registerSettingAutocompleteListener() {} }),
+    },
     flow: {
       getDeviceTriggerCard: () => card,
       getConditionCard: () => card,

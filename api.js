@@ -1,17 +1,6 @@
 const { commandEntries } = require('./lib/command-values');
 const { OpenFirenetError } = require('./lib/open-firenet-error');
-
-function pairedStove(homey, id) {
-  const stove =
-    typeof id === 'string' &&
-    homey.drivers
-      .getDriver('stove')
-      .getDevices()
-      .find((device) => device.getData().id === id);
-  if (!stove)
-    throw new OpenFirenetError('connection', 'Choose a paired stove.');
-  return stove;
-}
+const { pairedStove, listStoves } = require('./drivers/stove/selection');
 
 async function scheduleRequest(homey, id, run) {
   try {
@@ -41,13 +30,7 @@ async function scheduleRequest(homey, id, run) {
 
 module.exports = {
   async listStoves({ homey }) {
-    return homey.drivers
-      .getDriver('stove')
-      .getDevices()
-      .map((device) => ({
-        id: device.getData().id,
-        name: device.getName(),
-      }));
+    return listStoves(homey);
   },
 
   async getSchedule({ homey, params }) {

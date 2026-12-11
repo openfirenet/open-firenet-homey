@@ -1,4 +1,30 @@
 {
+  "widget": {
+    "status": "Kachelstatus",
+    "control": "Kachelbediening",
+    "diagnostics": "Kacheldiagnostiek",
+    "loading": "Laden…",
+    "choose_stove": "Selecteer een kachel in de widgetinstellingen",
+    "unavailable": "Niet beschikbaar",
+    "stale": "Verouderde gegevens",
+    "live": "Verbonden",
+    "disconnected": "Kachel niet verbonden",
+    "unknown": "Verbinding onbekend",
+    "unknown_value": "Onbekend",
+    "measure_temperature": "Kamertemperatuur",
+    "target_temperature": "Doeltemperatuur",
+    "alarm_generic": "Kachelstoring",
+    "measure_signal_strength": "Wifi-signaal",
+    "yes": "Ja",
+    "no": "Nee",
+    "controls": "Kachelbediening",
+    "operating_mode": "Bedrijfsmodus",
+    "heating_power": "Verwarmingsvermogen",
+    "request_on": "Inschakelen aanvragen",
+    "request_off": "Uitschakelen aanvragen",
+    "pending": "Wachten op de terugmelding van de bridge…",
+    "reported": "De bridge meldde de gevraagde instelling."
+  },
   "fan": { "name": "MultiAir-ventilator" },
   "stove": {
     "name": "Open Firenet-kachel"

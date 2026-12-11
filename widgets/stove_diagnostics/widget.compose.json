@@ -1,0 +1,31 @@
+{
+  "name": {
+    "en": "Stove diagnostics",
+    "fr": "Diagnostic du poêle",
+    "de": "Ofendiagnose",
+    "it": "Diagnostica della stufa",
+    "es": "Diagnóstico de la estufa",
+    "nl": "Kacheldiagnostiek"
+  },
+  "height": 420,
+  "settings": [
+    {
+      "id": "stove",
+      "type": "autocomplete",
+      "title": {
+        "en": "Stove",
+        "fr": "Poêle",
+        "de": "Ofen",
+        "it": "Stufa",
+        "es": "Estufa",
+        "nl": "Kachel"
+      }
+    }
+  ],
+  "api": {
+    "read": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

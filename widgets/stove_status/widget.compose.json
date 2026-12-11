@@ -1,0 +1,31 @@
+{
+  "name": {
+    "en": "Stove status",
+    "fr": "État du poêle",
+    "de": "Ofenstatus",
+    "it": "Stato della stufa",
+    "es": "Estado de la estufa",
+    "nl": "Kachelstatus"
+  },
+  "height": 267,
+  "settings": [
+    {
+      "id": "stove",
+      "type": "autocomplete",
+      "title": {
+        "en": "Stove",
+        "fr": "Poêle",
+        "de": "Ofen",
+        "it": "Stufa",
+        "es": "Estufa",
+        "nl": "Kachel"
+      }
+    }
+  ],
+  "api": {
+    "read": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

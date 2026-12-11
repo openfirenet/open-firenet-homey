@@ -1,4 +1,30 @@
 {
+  "widget": {
+    "status": "Ofenstatus",
+    "control": "Ofensteuerung",
+    "diagnostics": "Ofendiagnose",
+    "loading": "Wird geladen…",
+    "choose_stove": "Wähle einen Ofen in den Widget-Einstellungen",
+    "unavailable": "Nicht verfügbar",
+    "stale": "Veraltete Daten",
+    "live": "Verbunden",
+    "disconnected": "Ofen getrennt",
+    "unknown": "Verbindung unbekannt",
+    "unknown_value": "Unbekannt",
+    "measure_temperature": "Raumtemperatur",
+    "target_temperature": "Solltemperatur",
+    "alarm_generic": "Ofenfehler",
+    "measure_signal_strength": "WLAN-Signal",
+    "yes": "Ja",
+    "no": "Nein",
+    "controls": "Ofensteuerung",
+    "operating_mode": "Betriebsmodus",
+    "heating_power": "Heizleistung",
+    "request_on": "Einschalten anfordern",
+    "request_off": "Ausschalten anfordern",
+    "pending": "Warte auf die Bridge…",
+    "reported": "Die Bridge meldet die gewünschte Einstellung."
+  },
   "fan": { "name": "MultiAir-Lüfter" },
   "stove": {
     "name": "Open Firenet Ofen"

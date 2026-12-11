@@ -1,4 +1,30 @@
 {
+  "widget": {
+    "status": "Stove status",
+    "control": "Stove controls",
+    "diagnostics": "Stove diagnostics",
+    "loading": "Loading…",
+    "choose_stove": "Select a stove in widget settings",
+    "unavailable": "Unavailable",
+    "stale": "Stale data",
+    "live": "Connected",
+    "disconnected": "Stove disconnected",
+    "unknown": "Connection unknown",
+    "unknown_value": "Unknown",
+    "measure_temperature": "Room temperature",
+    "target_temperature": "Target temperature",
+    "alarm_generic": "Stove fault",
+    "measure_signal_strength": "Wi-Fi signal",
+    "yes": "Yes",
+    "no": "No",
+    "controls": "Stove controls",
+    "operating_mode": "Operating mode",
+    "heating_power": "Heating power",
+    "request_on": "Request on",
+    "request_off": "Request off",
+    "pending": "Waiting for bridge readback…",
+    "reported": "Bridge reported the requested setting."
+  },
   "fan": { "name": "MultiAir fan" },
   "stove": {
     "name": "Open Firenet stove"

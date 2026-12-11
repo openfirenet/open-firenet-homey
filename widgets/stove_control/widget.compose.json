@@ -1,0 +1,35 @@
+{
+  "name": {
+    "en": "Stove controls",
+    "fr": "Commandes du poêle",
+    "de": "Ofensteuerung",
+    "it": "Comandi della stufa",
+    "es": "Controles de la estufa",
+    "nl": "Kachelbediening"
+  },
+  "height": 362,
+  "settings": [
+    {
+      "id": "stove",
+      "type": "autocomplete",
+      "title": {
+        "en": "Stove",
+        "fr": "Poêle",
+        "de": "Ofen",
+        "it": "Stufa",
+        "es": "Estufa",
+        "nl": "Kachel"
+      }
+    }
+  ],
+  "api": {
+    "read": {
+      "method": "GET",
+      "path": "/"
+    },
+    "send": {
+      "method": "POST",
+      "path": "/"
+    }
+  }
+}

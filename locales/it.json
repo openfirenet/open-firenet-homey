@@ -1,4 +1,30 @@
 {
+  "widget": {
+    "status": "Stato della stufa",
+    "control": "Comandi della stufa",
+    "diagnostics": "Diagnostica della stufa",
+    "loading": "Caricamento…",
+    "choose_stove": "Seleziona una stufa nelle impostazioni del widget",
+    "unavailable": "Non disponibile",
+    "stale": "Dati non aggiornati",
+    "live": "Connessa",
+    "disconnected": "Stufa disconnessa",
+    "unknown": "Connessione sconosciuta",
+    "unknown_value": "Sconosciuto",
+    "measure_temperature": "Temperatura ambiente",
+    "target_temperature": "Temperatura obiettivo",
+    "alarm_generic": "Guasto stufa",
+    "measure_signal_strength": "Segnale Wi-Fi",
+    "yes": "Sì",
+    "no": "No",
+    "controls": "Comandi della stufa",
+    "operating_mode": "Modalità operativa",
+    "heating_power": "Potenza termica",
+    "request_on": "Richiedi accensione",
+    "request_off": "Richiedi spegnimento",
+    "pending": "In attesa della risposta del bridge…",
+    "reported": "Il bridge ha riportato l’impostazione richiesta."
+  },
   "fan": { "name": "Ventola MultiAir" },
   "stove": {
     "name": "Stufa Open Firenet"

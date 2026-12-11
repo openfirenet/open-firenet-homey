@@ -30,7 +30,7 @@ The owner reported zero functional failures on the reference installation. The P
 | Failed (4)   | German, Italian, Spanish and Dutch translation reviews.                                                                                                                                                                                                                                          |
 | Untested (1) | French translation.                                                                                                                                                                                                                                                                              |
 
-The four failed languages were subsequently withdrawn from V1 by the owner. The historical results above describe the build tested in Phase 8. English and French are the current V1 scope. Verify French and English fallback on the updated build during technical review.
+The four failed languages were subsequently withdrawn from V1 by the owner. The historical results above describe the build tested in Phase 8. English and French are the current V1 scope. The owner later approved the wording of the French locale catalog in commit `68ed5463341f0db871288ab516116d6ecc7fa25a`. The French Phase 8 device check remains untested. French Compose labels, on-device presentation, connection recovery and sustained polling still need physical verification.
 
 ## Install and collect logs on Homey Pro
 

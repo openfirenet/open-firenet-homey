@@ -2,7 +2,9 @@
 
 The development build passes local validation and automated simulation. Record the Homey model and firmware, bridge firmware, stove brand/model and mainboard version before testing. Use a trusted LAN. The bridge accepts unauthenticated HTTP, and a matching station MAC provides identity continuity without authenticating the responder.
 
-## Install and collect logs
+Start with the owner?s Homey Self-Hosted Server, RIKA PARO, bridge 5.3.0, mainboard 2.28 V28 and both installed MultiAir fans. Follow the [Self-Hosted Server setup](REFERENCE_HARDWARE.md#homey-self-hosted-server). Record when core controls and extended controls become available. Exercise each fan independently and verify Auto, manual speed and trim against the stove. Check PARO split-log states, both schedule slots, frost, offset and Eco eligibility. Keep bridge firmware at 5.3.0 for the reference trial.
+
+## Install and collect logs on Homey Pro
 
 Run these commands in the project directory with Node.js 24. The pinned Homey CLI uses the current Homey selection for `install` and `run`. Use the CLI's interactive account and Homey selection when prompted. `run --remote` streams app logs while running on the selected Homey. `install` leaves the app installed for longer tests. Verify your Homey selection before running either command.
 
@@ -25,13 +27,13 @@ npx --yes --package=homey@4.6.4 -- homey app run --remote
 
 ## Provisional test matrix
 
-| Component                                     | Test coverage to establish                                                                                                                       |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Homey Pro running Homey 12.9.0 or later       | Start with the available Homey Pro. Verify dashboards and capability UI on each model before claiming support. Homey Cloud is outside scope.     |
-| Open Firenet 5.4.0                            | Initial write baseline. Other bridge versions are read-only when they provide a compatible payload and identity. The final minimum is undecided. |
-| Numeric link, stove mainboard 2.25            | Core controls, numeric setback rules, frost, thermostat power and one schedule slot per day.                                                     |
-| Text link, stove mainboard 2.26/2.27 and 2.28 | Verify core controls on each real version. Extended writes remain gated.                                                                         |
-| Text link 2.29 V3                             | Verify core and extended controls, two schedule slots, MultiAir on eligible installations and the DOMO BACK baking target.                       |
+| Component                                     | Test coverage to establish                                                                                                                               |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Homey Pro running Homey 12.9.0 or later       | Start with the available Homey Pro. Verify dashboards and capability UI on each model before claiming support. Homey Cloud is outside scope.             |
+| Open Firenet 5.3.0 and 5.4.0                  | Source-reviewed write versions. Other bridge versions are read-only when they provide a compatible payload and identity. The final minimum is undecided. |
+| Numeric link, stove mainboard 2.25            | Core controls, numeric setback rules, frost, thermostat power and one schedule slot per day.                                                             |
+| Text link, stove mainboard 2.26/2.27 and 2.28 | Verify core controls. For V28, confirm extended writes after synchronization.                                                                            |
+| Text link 2.29 V3                             | Verify core and extended controls, two schedule slots, MultiAir on eligible installations and the DOMO BACK baking target.                               |
 
 ## Checklist
 

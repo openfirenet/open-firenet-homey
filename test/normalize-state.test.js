@@ -29,6 +29,7 @@ test('normalizes a populated 5.4.0 state without changing its observed units', (
       mainboardVersion: '2.29',
       firmwareBuild: '12345',
       numericLink: false,
+      controlRecordCount: null,
       protocolGeneration: 1,
       versionProfile: 'V3',
       scheduleSlotsPerDay: 2,

@@ -1,12 +1,12 @@
 # Open Firenet for Homey
 
-A Homey Pro integration for pellet stoves using the LAN REST API of an [Open Firenet bridge](https://github.com/openfirenet/open-firenet).
+A local integration for Homey Pro and Homey Self-Hosted Server using the LAN REST API of an [Open Firenet bridge](https://github.com/openfirenet/open-firenet).
 
 The development build supports multiple bridges, a thermostat device for each stove, optional MultiAir fans, Flow and Advanced Flow cards, a weekly schedule editor, Insights and three dashboard widgets. The application ID `org.openfirenet.homey`, licensing, branding and Store assets remain provisional.
 
 ## Set up a stove
 
-1. Install the development build on a Homey Pro running Homey 12.9.0 or later. Use an Open Firenet 5.4.0 bridge on the same trusted LAN. See the [hardware test plan](docs/HARDWARE_TEST_PLAN.md) for development installation commands and the provisional compatibility matrix.
+1. Install the development build on Homey 12.9.0 or later. Use an Open Firenet 5.3.0 or 5.4.0 bridge on the same trusted LAN. See the [Self-Hosted Server setup and PARO matrix](docs/REFERENCE_HARDWARE.md) or the [Homey Pro test plan](docs/HARDWARE_TEST_PLAN.md). Reference hardware testing is pending.
 2. In Homey, add **Open Firenet stove** and enter the bridge IP address or a hostname Homey can resolve. A DHCP reservation helps keep the address stable. Homey verifies the bridge product and station MAC; the MAC identifies the installation across address changes.
 3. Open the stove's settings to change the polling interval from its provisional 2,000 ms default. The supported range is 1,000–60,000 ms. To update the address, open **Repair** and enter the new address for the same bridge.
 4. To add a fan, select **MultiAir fan** and choose only the fan positions installed on your stove. For installations outside the known model list, explicitly enable the MultiAir override on the stove first.

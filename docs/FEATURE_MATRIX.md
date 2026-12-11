@@ -17,7 +17,7 @@ Inventory from the Home Assistant integration at [`7d7922b60fd8028c65a2409e79926
 
 The **Target temperature reached** event compares two successive fresh room-temperature observations against the same observed setpoint and fires on an upward crossing, including a value equal to the setpoint. Requested power changes reflect the bridge setting. Combustion and heating are separate observations.
 
-Automatic discovery is unavailable with the current firmware announcement and the SDK's stable discovery identity requirement. There is no Home Assistant Schedule-helper import, separate file diagnostics export or external room sensor selection. Weekly schedule changes use the editor. Text-link 2.26 through 2.28 extended writes are deferred until the real control frames and readback can be verified. Available reads on other bridge versions do not establish write compatibility. See the [test plan](HARDWARE_TEST_PLAN.md) for physical verification.
+Automatic discovery is unavailable with the current firmware announcement and the SDK's stable discovery identity requirement. There is no Home Assistant Schedule-helper import, separate file diagnostics export or external room sensor selection. Weekly schedule changes use the editor. Text-link 2.26 and 2.27 retain core writes. V28 extended writes require the complete control frame. See the [reference hardware matrix](REFERENCE_HARDWARE.md). Available reads on other bridge versions do not establish write compatibility. See the [test plan](HARDWARE_TEST_PLAN.md) for physical verification.
 
 ## Original parity targets
 

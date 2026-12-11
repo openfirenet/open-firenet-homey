@@ -32,7 +32,7 @@ The coordinator defaults to two seconds between completed reads, configurable fr
 
 ## Command confirmation
 
-The command queue allows eight pending requests per bridge, including the active request, and expires requests that have waited more than ten seconds before execution. State is refreshed before dispatch and the configured MAC must match. Commands wait for up to five bridge observations, spaced by 750 ms after each completed observation, with each HTTP operation subject to the client deadline. Report matching settings as bridge-reported because the firmware cache can precede physical readback. Acknowledgement alone cannot establish combustion or physical execution. All refusals and transport failures are returned without replay. Write compatibility starts at the exact 5.4.0 research baseline. Extended text controls and schedule writes are conservatively gated to the 2.29 V3 profile, numeric writes to 2.25, and fan writes await installed-hardware eligibility checks.
+The command queue allows eight pending requests per bridge, including the active request, and expires requests that have waited more than ten seconds before execution. State is refreshed before dispatch and the configured MAC must match. Commands wait for up to five bridge observations, spaced by 750 ms after each completed observation, with each HTTP operation subject to the client deadline. Report matching settings as bridge-reported because the firmware cache can precede physical readback. Acknowledgement alone cannot establish combustion or physical execution. All refusals and transport failures are returned without replay. Write compatibility is limited to source-reviewed bridge versions 5.3.0 and 5.4.0 and explicit stove profiles. V28 extended writes require 32 valid positional records. The bridge retains final authority over text synchronization. See the [reference matrix](REFERENCE_HARDWARE.md).
 
 ## Bridge address discovery
 
@@ -40,7 +40,7 @@ Pairing uses manual address entry. The firmware advertises a generic HTTP servic
 
 ## MultiAir devices
 
-Owners select the installed fan positions while pairing. Supported brand/model combinations and an explicit stove setting enable the pairing choices. Fan fields alone provide no evidence of installed hardware. Fan writes provisionally require bridge 5.4.0 and text-link 2.29 V3. Removing the paired stove leaves its Homey fan entries unavailable and detaches them from monitoring. Remove those entries or restart the app after pairing the same bridge again to restore them.
+Owners select the installed fan positions while pairing. Supported brand/model combinations and an explicit stove setting enable the pairing choices. Fan fields alone provide no evidence of installed hardware. Fan writes support gated V28 and 2.29 V3 on bridge 5.3.0 and 5.4.0. Removing the paired stove leaves its Homey fan entries unavailable and detaches them from monitoring. Remove those entries or restart the app after pairing the same bridge again to restore them.
 
 ## Localization and measurement history
 

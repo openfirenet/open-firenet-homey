@@ -8,6 +8,7 @@ const { runInNewContext } = require('node:vm');
 const api = require('../api');
 const widget = require('../widgets/stove_control/api');
 const example = require('./fixtures/state-5.4.0.json');
+const paro = require('./fixtures/state-5.3.0-paro-v28.json');
 const week = require('./fixtures/schedule.json');
 
 function loadHomeyClass(path, sdk) {
@@ -26,8 +27,8 @@ function loadHomeyClass(path, sdk) {
   return module.exports;
 }
 
-async function mockBridge(t, mac) {
-  const state = globalThis.structuredClone(example);
+async function mockBridge(t, mac, stateFixture = example) {
+  const state = globalThis.structuredClone(stateFixture);
   const schedule = globalThis.structuredClone(week);
   const requests = [];
   state.device.mac = mac;
@@ -145,8 +146,8 @@ function session() {
   };
 }
 
-test('paired stoves, fan, Flow, schedule and widget share isolated bridge state through HTTP', async (t) => {
-  const first = await mockBridge(t, '02:ab:00:00:00:21');
+async function exerciseBridge(t, fixture) {
+  const first = await mockBridge(t, '02:ab:00:00:00:21', fixture);
   const second = await mockBridge(t, '02:ab:00:00:00:22');
   const stoves = [];
   const fans = [];
@@ -225,6 +226,15 @@ test('paired stoves, fan, Flow, schedule and widget share isolated bridge state 
   await fan.onInit();
   assert.equal(app.bridges.get(id).coordinator, bridge.coordinator);
   assert.equal(fan.getCapabilityValue('multiair_auto'), true);
+  const secondFan = new FanDevice(homey, {
+    data: { id: `${id}/fan/2`, mac: id, index: 2 },
+  });
+  fans.push(secondFan);
+  await secondFan.onInit();
+  assert.equal(secondFan.getCapabilityValue('multiair_speed'), 60);
+  await secondFan.triggerCapabilityListener('multiair_speed', 80);
+  assert.equal(first.state.controls.convection_fan2_level, 4);
+  assert.equal(first.state.controls.convection_fan1_level, 0);
   const reads = first.requests.length;
   assert.equal((await widget.read({ homey, query: { id } })).status, 'live');
   assert.equal(first.requests.length, reads);
@@ -241,7 +251,7 @@ test('paired stoves, fan, Flow, schedule and widget share isolated bridge state 
   assert.equal(independent.getCapabilityValue('target_temperature'), 21);
   assert.equal(
     first.requests.filter((path) => path === 'POST /api/controls').length,
-    1,
+    2,
   );
   await fan.triggerCapabilityListener('multiair_trim', 10);
   await setImmediate();
@@ -295,4 +305,9 @@ test('paired stoves, fan, Flow, schedule and widget share isolated bridge state 
   assert.equal(fan.getAvailable(), false);
   app.onUninit();
   assert.equal(app.bridges.get(second.state.device.mac), undefined);
-});
+}
+
+for (const fixture of [example, paro]) {
+  test(`paired stoves, fans, Flow, schedule and widget share state on ${fixture.device.version}`, (t) =>
+    exerciseBridge(t, fixture));
+}

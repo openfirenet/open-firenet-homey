@@ -21,6 +21,24 @@
   },
   "category": "climate",
   "permissions": [],
+  "api": {
+    "listStoves": {
+      "method": "GET",
+      "path": "/stoves"
+    },
+    "getSchedule": {
+      "method": "GET",
+      "path": "/stoves/:id/schedule"
+    },
+    "applySchedule": {
+      "method": "POST",
+      "path": "/stoves/:id/schedule"
+    },
+    "setScheduleActive": {
+      "method": "POST",
+      "path": "/stoves/:id/schedule-active"
+    }
+  },
   "author": {
     "name": "Open Firenet for Homey contributors"
   },

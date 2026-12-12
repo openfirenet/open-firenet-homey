@@ -33,6 +33,8 @@ Maintainers work directly on `dev` under the project's Git rules. External contr
 
 Use intention-revealing names, cohesive functions and straightforward control flow. Keep protocol and domain behavior separate from Homey code. Comments should explain why a non-obvious constraint or decision is necessary. Use English for source, technical documentation and necessary comments. Preserve identifiers used by existing devices and Flows.
 
+Contributions are made under [AGPL-3.0-only](LICENSE). Identify any third-party material and its terms in your pull request so maintainers can verify provenance and attribution.
+
 ## Translations and hardware evidence
 
 English is canonical. French is the second V1 language. Maintainers may accept additional languages after coverage and native-speaker review. Translate relevant locale catalogs, Compose labels and Store text. Preserve identifiers, placeholders and units, and run the localization tests and Homey validation. Follow the terminology in the app and the stove manufacturer's documentation.

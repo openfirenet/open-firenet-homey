@@ -43,4 +43,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests, translations and saniti
 
 ## License and attribution
 
-MIT is the proposed project license and remains subject to owner confirmation. See [license status](docs/RELEASE.md#license-and-attribution). The Open Firenet authors authorized reuse of the official artwork, as confirmed by the project owner. The [artwork notice](assets/NOTICE.txt) and [Store asset guide](docs/STORE_ASSETS.md) record the source and adaptation.
+Copyright 2026 Open Firenet contributors. The project is licensed under the [GNU Affero General Public License version 3 only](LICENSE) (`AGPL-3.0-only`). The Open Firenet authors authorized reuse of the official artwork, as confirmed by the project owner. The [artwork notice](assets/NOTICE.txt) and [Store asset guide](docs/STORE_ASSETS.md) record the source and adaptation.

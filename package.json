@@ -2,6 +2,7 @@
   "name": "org.openfirenet.homey",
   "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "description": "Local Homey integration for Open Firenet pellet stove bridges.",
   "type": "commonjs",
   "main": "app.js",

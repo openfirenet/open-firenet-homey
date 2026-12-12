@@ -13,16 +13,16 @@
 
 ## Provisional implementation choices
 
-| Choice                                                    | Validation or approval needed                                                                                                                                                                                      |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `org.openfirenet.homey` and display name `Open Firenet`   | CLI accepts reverse-domain syntax. Confirm ownership, availability and maintainer approval. The Store forbids Homey/Athom trademarks in display names.                                                             |
-| MIT proposed, official artwork authorized                 | Confirm project license and copyright attribution. See the [Store asset record](STORE_ASSETS.md). The mandatory debug `author.name` uses the project contributor label provisionally, without asserting ownership. |
-| Node 22 runtime, CommonJS, Homey ≥12.9.0, Node 24 for CLI | Keep the Node 22 runtime floor for local SDK v3 apps. Validate supported Homey hardware separately.                                                                                                                |
-| Factory station MAC as bridge identity                    | Test two bridges with fixed mDNS names, DHCP renewal, Wi-Fi and Ethernet. Agree on identity for missing-MAC payloads and replacement hardware.                                                                     |
-| Bridge 5.4.0 as initial research/test baseline            | Choose the V1 minimum bridge version and legacy stove profile matrix from evidence. Gate controls on verified support and readback.                                                                                |
-| Native controls and optional fan devices                  | Confirm native fan UX, actual fan count and owner override. Confirm external room sensor display and permissions.                                                                                                  |
-| Explicit `503 stove_not_ready` returned to user           | Verify numeric-link readback and partial/no-op schedule responses. Reconsider a single retry only if hardware testing demonstrates a benefit.                                                                      |
-| Provisional two-second polling interval                   | Compare slower intervals under real concurrent load. Agree on polling bounds, timeout, backoff and stale thresholds after measurement.                                                                             |
+| Choice                                                    | Validation or approval needed                                                                                                                                                   |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `org.openfirenet.homey` and display name `Open Firenet`   | CLI accepts reverse-domain syntax. Confirm ownership, availability and maintainer approval. The Store forbids Homey/Athom trademarks in display names.                          |
+| AGPL-3.0-only and official artwork authorized             | Copyright 2026 Open Firenet contributors. The author name is approved. Publishing account and application ID ownership remain pending. See the [release checklist](RELEASE.md). |
+| Node 22 runtime, CommonJS, Homey ≥12.9.0, Node 24 for CLI | Keep the Node 22 runtime floor for local SDK v3 apps. Validate supported Homey hardware separately.                                                                             |
+| Factory station MAC as bridge identity                    | Test two bridges with fixed mDNS names, DHCP renewal, Wi-Fi and Ethernet. Agree on identity for missing-MAC payloads and replacement hardware.                                  |
+| Bridge 5.4.0 as initial research/test baseline            | Choose the V1 minimum bridge version and legacy stove profile matrix from evidence. Gate controls on verified support and readback.                                             |
+| Native controls and optional fan devices                  | Confirm native fan UX, actual fan count and owner override. Confirm external room sensor display and permissions.                                                               |
+| Explicit `503 stove_not_ready` returned to user           | Verify numeric-link readback and partial/no-op schedule responses. Reconsider a single retry only if hardware testing demonstrates a benefit.                                   |
+| Provisional two-second polling interval                   | Compare slower intervals under real concurrent load. Agree on polling bounds, timeout, backoff and stale thresholds after measurement.                                          |
 
 See [API mapping](API_MAPPING.md) for upstream revisions and discrepancies, and [architecture](ARCHITECTURE.md) for platform constraints.
 

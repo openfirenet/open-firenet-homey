@@ -30,7 +30,7 @@ The owner reported zero functional failures on the reference installation. The P
 | Failed (4)   | German, Italian, Spanish and Dutch translation reviews.                                                                                                                                                                                                                                          |
 | Untested (1) | French translation.                                                                                                                                                                                                                                                                              |
 
-The four failed languages were subsequently withdrawn from V1 by the owner. The historical results above describe the build tested in Phase 8. English and French are the current V1 scope. The owner later approved the wording of the French locale catalog in commit `68ed5463341f0db871288ab516116d6ecc7fa25a`. The French Phase 8 device check remains untested. French Compose labels, on-device presentation, connection recovery and sustained polling still need physical verification.
+The four failed languages were subsequently withdrawn from V1 by the owner. The historical results above describe the build tested in Phase 8. English and French are the current V1 scope. The owner later approved the wording of the French locale catalog in commit `68ed5463341f0db871288ab516116d6ecc7fa25a`. The French Phase 8 device check remains untested. French Compose labels, on-device presentation, connection recovery and the brief resource sanity check remain pending.
 
 ## Install and collect logs
 
@@ -46,30 +46,22 @@ Use the [installation guide](INSTALLATION.md) to select the target, install pers
 | Text link, stove mainboard 2.26/2.27 and 2.28 | Verify core controls. For V28, confirm extended writes after synchronization.                                                                                                                      |
 | Text link 2.29 V3                             | Verify core and extended controls, two schedule slots, MultiAir on eligible installations and the DOMO BACK baking target.                                                                         |
 
-## Checklist
+## Release candidate session
 
-1. Install the development app on Homey Pro. Record the commit and Homey firmware.
-2. Add **Open Firenet stove** using a bridge IP. Repeat with a resolvable hostname on a second installation if available. Verify the app rejects unrelated HTTP responders and duplicate pairing.
-3. Change the bridge address, use **Repair**, and confirm existing Flows still reference the same Homey device. Try another bridge address and verify the repair refuses it.
-4. Compare reported temperatures, fuel total, runtime, maintenance countdown, counters, fan and auger speeds, flap positions, external request, hopper lid, diagnostics and versions with the bridge UI. Record missing values and distinguish bridge firmware from mainboard firmware.
-5. Test target temperature and Manual, Auto and Comfort modes. Compare the bridge settings with the physical stove display.
-6. Supervise any start and stop tests in accordance with the stove operating manual. Verify the fireplace area is safe before requesting a start. Check the stove display directly and avoid starting through an unattended Flow.
-7. Record the time of the request, HTTP acknowledgement or refusal, bridge setting readback, and physical stove response. Include an unready case when safely available. Verify an on request and actual ignition/heating are distinguishable.
-8. Create Flow and Advanced Flow examples for a state change, connection, threshold crossing and supported action. Verify no startup or duplicate heating event after reconnecting. Check the native on/off and setpoint cards.
-9. Pair only installed MultiAir fan positions. Compare on/off, Auto, all five manual speeds and trim against the bridge and stove. Change a fan's zone and verify it still follows only the original bridge.
-10. Use Flow or Advanced Flow to set and clear heating slots. Check activation separately, exercise supported slot capacity, adjacent and overlapping times, and verify `24:00` end readback. Record any differences between bridge readback and the physical stove display. Restore the original schedule on the stove or through the Open Firenet web interface.
-11. Check English and French. Switch to another Homey language and confirm app-provided text falls back to English. Look for clipped Flow arguments, mistranslated states, missing keys and broken placeholders.
-12. Verify Insights graphs for temperature, setpoint, heating percentages, fuel, operating time, maintenance and applicable fan values. Confirm disconnections produce gaps without synthetic zeros.
-13. With the stove in a safe state, disconnect and reconnect the bridge's network. Check backoff, stale indication and recovery events.
-14. If the hardware manual permits, simulate loss of the bridge-to-stove link while leaving the network up. Verify the bridge remains reachable and command attempts are refused.
-15. Measure continuous two-second polling for a sustained period and compare one- and five-second settings. Record request latency, failure rate and recovery with and without the firmware web UI open.
-16. Record ESP32 free heap, minimum free heap, link stability and web UI responsiveness before and after the polling trial.
-17. Record Homey app memory and CPU before and after the trial. Check for growth after repeated repair or device removal.
-18. Repeat with two bridges, where available. Disconnect one and verify the other stove, fans and Flows continue operating.
-19. Restart the app and verify paired devices retain their identities and settings. Remove a fan, then a stove, and verify polling ownership and remaining fan availability match the documented lifecycle.
+Allow approximately 30–40 minutes on the reference installation. Reuse the 97 successful checks above. Repeat only the targeted regressions below. Use the existing 5.3.0 bridge and keep the stove in a safe operating state.
+
+| Time         | Check                                                                                                                                               |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 5 minutes    | Install persistently without clearing data. Verify the existing stove, fans and Flows remain present and readings resume.                           |
+| 10 minutes   | Check a reversible setpoint, one installed fan setting and one existing Flow or schedule action. Restore any changed settings and inspect readback. |
+| 5–7 minutes  | Briefly interrupt and restore bridge network access while safe. Check stale indication, recovery and absence of a spurious heating transition.      |
+| 5–8 minutes  | Check French Compose labels and on-device presentation for the device, a Flow and an error or unavailable state.                                    |
+| 5–10 minutes | Observe normal polling and responsiveness. Note repeated errors or abnormal CPU, memory or ESP32 heap readings where available.                     |
+
+Long-term stability can be observed during normal use. There is no mandatory 24-hour observation and no formal long-duration test is claimed. Homey Pro and additional firmware combinations remain pending for broader physical compatibility claims.
 
 ## Report results
 
-For the schedule Flow follow-up, record the current week and activation state. Set and clear a single slot, then test weekdays, weekend and every day. Use Advanced Flow text tags for a start and end time, including a `24:00` end. Reject an overlapping range, confirm unrelated slots and activation after each edit, and restore the initial week. Verify the stove display separately from bridge readback.
+If the targeted regression touches the weekly schedule, record the original setting and activation and restore both afterward.
 
 Include the commit SHA, Homey model and firmware, Open Firenet and stove versions, model and fan count, polling interval, applicable checklist item, expected result, actual result and timestamped CLI output. For commands, note the operation, whether the bridge reported it and what the physical stove did. Redact addresses, MACs, Wi-Fi details and account data from shared logs. Capture a screenshot for device presentation, pairing or translation issues where practical.

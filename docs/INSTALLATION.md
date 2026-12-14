@@ -9,12 +9,11 @@ The app has yet to be published in the Homey App Store. Install the current deve
 
 ## Prepare the workstation
 
-Use Git, npm and **Node.js 24** for Homey CLI 4.6.4. Node.js 22.13 or later in the 22.x series also runs lint, formatting and tests.
+Use Git, npm and **Node.js 24** for Homey CLI 4.6.4. Installation and development runs use the pinned CLI directly. To install the repository's development dependencies and run its code checks, use [Node.js 22](../CONTRIBUTING.md#set-up-and-validate).
 
 ```sh
 git clone --branch dev https://github.com/openfirenet/open-firenet-homey.git
 cd open-firenet-homey
-npm ci
 npm run validate:homey
 npx --yes --package=homey@4.6.4 -- homey login
 npx --yes --package=homey@4.6.4 -- homey select
@@ -41,12 +40,11 @@ For CLI-managed local Docker development where supported, omit `--remote` and ma
 
 ## Update an existing development installation
 
-From a clean checkout on `dev`, fast-forward to the desired upstream build, refresh dependencies, validate, and reinstall using the same application ID and selected Homey. Use the default install options to retain existing devices and settings. The `--clean` option deletes app data and paired devices.
+From a clean checkout on `dev`, fast-forward to the desired upstream build, validate, and reinstall using the same application ID and selected Homey. Use the default install options to retain existing devices and settings. The `--clean` option deletes app data and paired devices.
 
 ```sh
 git switch dev
 git pull --ff-only origin dev
-npm ci
 npm run validate:homey
 npx --yes --package=homey@4.6.4 -- homey select current
 npx --yes --package=homey@4.6.4 -- homey app install

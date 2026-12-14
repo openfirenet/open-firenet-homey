@@ -17,6 +17,8 @@ Open Firenet for Homey is a local-first Homey Apps SDK v3 integration. Keep V1 R
 
 ## Testing and delivery
 
+- Use Node.js 22.13 or later in the 22.x series for dependency installation, lint, formatting and tests. Use Node.js 24 for the pinned Homey CLI and package verification.
+
 - Use deterministic, isolated tests of observable behavior. Cover normal cases, edge cases and failures using mocks at external boundaries. Never send commands to a physical stove during automated tests or weaken a test simply to pass.
 - Keep changes scoped. Run linting, formatting, tests and available Homey validation. Report failures, unexecuted checks, known limitations and unresolved issues.
 - Preserve the approved AGPL-3.0-only license and official branding. App ID ownership and the publishing account remain pending.

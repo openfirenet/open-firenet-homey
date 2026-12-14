@@ -4,13 +4,18 @@ Open Firenet for Homey uses the bridge's local REST API. Read [AGENTS.md](AGENTS
 
 ## Set up and validate
 
-Use Node.js 22.13 or later in the 22.x series or Node.js 24 for tests and code checks. Use Node.js 24 for the pinned Homey CLI 4.6.4. The [installation guide](docs/INSTALLATION.md) covers optional testing on your own Homey.
+Use Node.js 22.13 or later in the 22.x series for application development and code checks. Homey 12.9.0 and later runs apps on Node.js 22. The ESLint packages set the 22.13 minimum for development. [Homey app runtime](https://apps.developer.homey.app/the-basics/app#nodejs)
 
 ```sh
 npm ci
 npm run lint
 npm run format:check
 npm test
+```
+
+Switch to Node.js 24 for the pinned Homey CLI 4.6.4 and package verification. The [installation guide](docs/INSTALLATION.md) covers optional testing on your own Homey.
+
+```sh
 npm run validate:homey
 npm run validate:homey:publish
 npm run verify:homey:package
@@ -27,7 +32,7 @@ Use `npm run format` to apply repository formatting. Automated tests use Node's 
 | `locales/`, `README.txt`, `README.fr.txt`    | App and Store translations                                                  |
 | `test/`, `docs/`                             | Automated tests, sanitized fixtures and project documentation               |
 
-Edit Compose sources, then run `npm run validate:homey` to regenerate `app.json`. Include the synchronized generated manifest when it changes. CI runs dependency installation, lint, formatting and tests under Node.js 22 and 24, then uses Node.js 24 for debug and publish validation, Compose synchronization and two local builds with package inventory and content comparison. CI does not publish or install the app.
+Edit Compose sources, then run `npm run validate:homey` to regenerate `app.json`. Include the synchronized generated manifest when it changes. CI runs dependency installation, lint, formatting and tests once on Node.js 22. In parallel, the Node.js 24 tooling job runs debug and publish validation, checks Compose synchronization and compares two local builds for package inventory and content. The tooling job starts from a clean checkout and fetches the pinned CLI through npm without installing the app's development dependencies.
 
 ## Submit changes
 

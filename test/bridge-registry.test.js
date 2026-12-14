@@ -5,6 +5,23 @@ const fixture = require('./fixtures/state-5.4.0.json');
 
 const MAC = '02:ab:00:00:00:21';
 
+test('registry disposal cancels an in-flight pairing verification', async () => {
+  const registry = new BridgeRegistry({
+    createClient: () => ({
+      fetchState: ({ signal }) =>
+        new Promise((resolve, reject) => {
+          signal.addEventListener('abort', () => reject(signal.reason), {
+            once: true,
+          });
+        }),
+    }),
+  });
+  const verification = registry.verify('stove.local');
+  registry.dispose();
+  await assert.rejects(verification, { code: 'cancelled' });
+  await assert.rejects(registry.verify('stove.local'), { code: 'cancelled' });
+});
+
 test('shares a bridge until the final subscriber detaches', async (t) => {
   const fetchState = t.mock.fn(async () => fixture);
   const registry = new BridgeRegistry({ createClient: () => ({ fetchState }) });

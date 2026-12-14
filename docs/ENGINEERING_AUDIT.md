@@ -34,3 +34,18 @@ The two normalizer comments explain firmware placeholder readings before a stove
 ## Validation
 
 The Node.js 24 baseline passed 90 tests. The audit build passed 95 tests on Node.js 22.13.0 and 24.22.1. Dependency installation, lint, formatting, Homey CLI 4.6.4 debug validation, reproducible Compose generation, local package build and Git whitespace checks passed. The generated manifest matches the baseline, and the package retains English and French with zero runtime dependencies. There was no physical hardware or publication validation in this audit.
+
+## OFH-025 publication review
+
+Review scope covered app and device lifecycles, pairing and repair, bridge ownership, transport and timeouts, normalization, compatibility, polling and command serialization, schedule and MultiAir controls, Flow transitions and tokens, capability availability, Insights, localization, tests, CI and package contents.
+
+| Priority                    | Finding and disposition                                                                                                                                                                                  |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Release blocker (corrected) | CI only checked debug validation. The existing workflow now also requires publish validation and two clean package builds with identical staged paths and hashes.                                        |
+| High (corrected)            | Pairing or repair verification could outlive registry shutdown until the HTTP deadline. Verification now shares the registry lifetime and keeps session cancellation. A regression test covers shutdown. |
+| Non-blocking                | The package verifier checks the CLI staging directory used for packing. Container or device behavior and visual rendering remain manual checks.                                                          |
+| Optional                    | Pin GitHub-maintained actions to reviewed full SHAs with an update process. The existing v6 major pins remain.                                                                                           |
+
+Keep the pinned CLI instead of adding the Marketplace wrapper so CI and local validation exercise the same commands. Debug checks development configuration. Publish checks Store package requirements. Verified Developer validation is a separate route. Submission uploads a draft, certification requires Athom review, and public release remains an owner action. [Homey publishing](https://apps.developer.homey.app/app-store/publishing) · [Store guidelines](https://apps.developer.homey.app/app-store/guidelines) · [Manifest](https://apps.developer.homey.app/the-basics/app/manifest) · [Validation action](https://github.com/marketplace/actions/homey-app-validate)
+
+The REST client restricts commands to known endpoints and validated payloads, rejects redirects, and bounds response bodies and time. The bridge uses unauthenticated HTTP on a trusted LAN. MAC matching protects identity continuity, and bridge acknowledgement remains distinct from physical execution. No new runtime dependency or credential is introduced. Keep external schedule races documented and run the existing short supervised hardware session. Ownership confirmation, actual Store terms, matching Corresponding Source and certification remain open.

@@ -12,6 +12,8 @@ npm run lint
 npm run format:check
 npm test
 npm run validate:homey
+npm run validate:homey:publish
+npm run verify:homey:package
 git diff --check
 ```
 
@@ -25,7 +27,7 @@ Use `npm run format` to apply repository formatting. Automated tests use Node's 
 | `locales/`, `README.txt`, `README.fr.txt`    | App and Store translations                                                  |
 | `test/`, `docs/`                             | Automated tests, sanitized fixtures and project documentation               |
 
-Edit Compose sources, then run `npm run validate:homey` to regenerate `app.json`. Include the synchronized generated manifest when it changes. CI runs dependency installation, lint, formatting and tests under Node.js 22 and 24, then uses Node.js 24 to check Homey debug validation and Compose synchronization. CI does not publish or install the app.
+Edit Compose sources, then run `npm run validate:homey` to regenerate `app.json`. Include the synchronized generated manifest when it changes. CI runs dependency installation, lint, formatting and tests under Node.js 22 and 24, then uses Node.js 24 for debug and publish validation, Compose synchronization and two local builds with package inventory and content comparison. CI does not publish or install the app.
 
 ## Submit changes
 

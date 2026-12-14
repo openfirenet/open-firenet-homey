@@ -7,8 +7,8 @@ Version `0.1.0` is an unpublished release candidate. The owner approved the [rel
 Run the [contributor quality checks](../CONTRIBUTING.md#set-up-and-validate) from a clean checkout. Use Node.js 24 for the pinned Homey CLI.
 
 ```sh
-npx --yes --package=homey@4.6.4 -- homey app validate --level publish
-npx --yes --package=homey@4.6.4 -- homey app build
+npm run validate:homey:publish
+npm run verify:homey:package
 git diff --exit-code -- app.json
 ```
 
@@ -47,6 +47,8 @@ Keep the exact released Corresponding Source publicly available from the Store s
 ## Publication checklist
 
 ### Technical validation
+
+Required check names for owner configuration are **Quality (Node.js 22)**, **Quality (Node.js 24)** and **Homey publication package**. The existing CI workflow runs on pushes and pull requests without path filters.
 
 - [x] Confirm official logo authorization and retain attribution.
 - [x] Prepare English and French Store descriptions and app and driver assets.

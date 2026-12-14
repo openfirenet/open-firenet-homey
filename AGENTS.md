@@ -26,7 +26,7 @@ Open Firenet for Homey is a local-first Homey Apps SDK v3 integration. Keep V1 R
 
 ## Git branching and releases
 
-- `main` contains stable, released versions only.
+- `main` contains owner-approved release candidates and stable releases.
 - `dev` is the primary development and integration branch.
 - Perform normal development directly on `dev`.
 - Do not create feature or fix branches unless explicitly requested by the project owner.
@@ -45,4 +45,4 @@ Open Firenet for Homey is a local-first Homey Apps SDK v3 integration. Keep V1 R
 - The project owner exclusively performs final release review, history cleanup, rebasing and release preparation.
 - The project owner exclusively opens the release pull request from `dev` to `main`.
 - Releases are integrated into `main` as a single squash commit.
-- Never create release tags, GitHub releases or publish to the Homey App Store without explicit approval.
+- The owner controls release tags, GitHub Releases and Homey channel promotion. After explicit activation, successful `main` CI may upload a Homey Draft and a published stable GitHub Release may prepare the certification handoff. See [release preparation](docs/RELEASE.md).

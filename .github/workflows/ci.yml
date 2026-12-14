@@ -3,6 +3,17 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      recovery_sha:
+        description: Exact current main commit SHA for recovery
+        type: string
+        required: true
+      confirm_version_unused:
+        description: I checked Developer Tools and this version has no build
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -45,3 +56,75 @@ jobs:
         run: npm run verify:homey:package
       - name: Verify final Compose output
         run: git diff --exit-code HEAD -- app.json
+
+  homey-draft:
+    name: Homey Test draft upload
+    needs: [quality, homey]
+    if: >-
+      github.repository == 'openfirenet/open-firenet-homey' &&
+      github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1' &&
+      vars.HOMEY_TEST_ENABLED == 'true' &&
+      (github.event_name == 'push' ||
+        (github.event_name == 'workflow_dispatch' && inputs.confirm_version_unused))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: homey-test
+    concurrency:
+      group: homey-store
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify release metadata and prepare the pinned CLI
+        id: candidate
+        env:
+          CHECK_VERSION_ADVANCE: ${{ github.event_name == 'push' }}
+          RECOVERY_SHA: ${{ inputs.recovery_sha }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$RECOVERY_SHA" != "$GITHUB_SHA" ]]; then
+            echo "::error::Recovery SHA must match the selected main revision."
+            exit 1
+          fi
+          version=$(node .github/scripts/homey-release-version.js)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          npx --yes --package=homey@4.6.4 -- homey --version
+      - name: Verify the candidate is still main HEAD
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" != "$GITHUB_SHA" ]]; then
+            echo "::error::This revision is no longer the head of main."
+            exit 1
+          fi
+      - name: Upload Draft to Homey
+        env:
+          HOMEY_HEADLESS: '1'
+          HOMEY_PAT: ${{ secrets.HOMEY_PAT }}
+          VERSION: ${{ steps.candidate.outputs.version }}
+        run: |
+          printf '### Homey v%s\n\nSource: `%s`\n\n' "$VERSION" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -z "$HOMEY_PAT" ]]; then
+            echo "::error::Set HOMEY_PAT in the homey-test environment."
+            exit 1
+          fi
+          log=$(mktemp)
+          trap 'rm -f "$log"' EXIT
+          if ! npx --yes --package=homey@4.6.4 -- homey app publish > "$log" 2>&1; then
+            echo "::error::Upload failed or its outcome is unknown. Inspect Developer Tools before dispatching a recovery run."
+            echo 'Draft upload failed or is unconfirmed. Inspect Developer Tools before retrying.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          build_url=$(grep -oE 'https://tools\.developer\.homey\.app/apps/app/org\.openfirenet\.homey/build/[a-zA-Z0-9-]+' "$log" | tail -n 1 || true)
+          if [[ -z "$build_url" ]]; then
+            echo "::error::The CLI did not return a verified build link. Inspect Developer Tools before retrying."
+            exit 1
+          fi
+          printf 'Draft uploaded. [Open this build](%s) in Developer Tools and publish it to Test.\n' "$build_url" >> "$GITHUB_STEP_SUMMARY"

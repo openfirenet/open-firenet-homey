@@ -1,0 +1,65 @@
+name: Homey production handoff
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  certification:
+    name: Prepare Homey certification
+    if: >-
+      github.repository == 'openfirenet/open-firenet-homey' &&
+      vars.HOMEY_PRODUCTION_ENABLED == 'true' &&
+      !github.event.release.draft &&
+      !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: homey-production
+      url: https://tools.developer.homey.app/apps/app/org.openfirenet.homey
+    concurrency:
+      group: homey-store
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - name: Verify release tag, main ancestry and completed CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(node .github/scripts/homey-release-version.js)
+          if [[ "$RELEASE_TAG" != "v$version" ]] ||
+             [[ "$(git rev-parse "refs/tags/v$version^{commit}")" != "$GITHUB_SHA" ]] ||
+             ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "::error::Release must tag its exact main revision as v$version."
+            exit 1
+          fi
+          run_ids=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main \
+            --commit "$GITHUB_SHA" --status success --limit 100 --json databaseId,event \
+            --jq '.[] | select(.event == "push" or .event == "workflow_dispatch") | .databaseId')
+          for run_id in $run_ids; do
+            if gh run view "$run_id" --repo "$GITHUB_REPOSITORY" --json jobs |
+              jq -e '[.jobs[] | select(.conclusion == "success") | .name] |
+                (index("Quality (Node.js 22)") != null) and (index("Homey publication package") != null) and
+                (index("Homey Test draft upload") != null)' > /dev/null; then
+              {
+                printf '### Homey v%s\n\nSource: `%s`\n\n' "$version" "$GITHUB_SHA"
+                printf '[CI and Draft upload record](https://github.com/%s/actions/runs/%s)\n\n' "$GITHUB_REPOSITORY" "$run_id"
+                printf 'Open the build linked in the upload record. Confirm it is the tested build, then submit that same build for certification in [Developer Tools](https://tools.developer.homey.app/apps/app/org.openfirenet.homey). Submission and publication remain manual.\n'
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          echo "::error::No successful main CI run with both quality gates and a Draft upload for this release revision."
+          exit 1

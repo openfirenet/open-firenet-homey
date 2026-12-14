@@ -14,7 +14,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node --test",
-    "validate:homey": "npx --yes --package=homey@4.6.4 -- homey app validate --level debug"
+    "validate:homey": "npx --yes --package=homey@4.6.4 -- homey app validate --level debug",
+    "validate:homey:publish": "npx --yes --package=homey@4.6.4 -- homey app validate --level publish",
+    "verify:homey:package": "node .github/scripts/verify-homey-package.js"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -9,6 +9,7 @@ permissions:
 
 jobs:
   quality:
+    name: Quality (Node.js ${{ matrix.node-version }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -19,12 +20,17 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run format:check
-      - run: npm test
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Check formatting
+        run: npm run format:check
+      - name: Run automated tests
+        run: npm test
 
   homey:
+    name: Homey publication package
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -32,5 +38,15 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - run: npm run validate:homey
-      - run: git diff --exit-code -- app.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate Homey debug
+        run: npm run validate:homey
+      - name: Verify debug Compose output
+        run: git diff --exit-code HEAD -- app.json
+      - name: Validate Homey publish
+        run: npm run validate:homey:publish
+      - name: Build twice and verify package contents
+        run: npm run verify:homey:package
+      - name: Verify final Compose output
+        run: git diff --exit-code HEAD -- app.json

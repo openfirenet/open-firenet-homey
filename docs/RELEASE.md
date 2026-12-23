@@ -2,8 +2,6 @@
 
 Version `0.1.0` is an unpublished release candidate. The owner approved the [release notes](../CHANGELOG.md#010-unpublished), official branding, Store assets and English and French Store copy. See the [Store asset guide](STORE_ASSETS.md).
 
-Athom's first review requested changes to the identifier, listing tagline, images and pairing. See the [certification correction record](CERTIFICATION.md) for the revised package and the manual validation still needed.
-
 ## Build and inspect
 
 Run the [contributor quality checks](../CONTRIBUTING.md#set-up-and-validate) from a clean checkout. Use Node.js 24 for the pinned Homey CLI.

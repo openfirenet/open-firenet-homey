@@ -3,5 +3,3 @@ Open Firenet emblem artwork by the Open Firenet authors, reused with permission 
 The application SVG adapts the official Open Firenet website emblem mask to Homey's transparent monochrome icon format.
 
 Source: https://github.com/openfirenet/openfirenet.github.io/tree/da8f6b744db11054b439d561dfcd8942afcdf9f4/assets/img
-
-Store photographs supplied with reuse authorization from the Homey integration project owner. Source references are recorded in docs/STORE_ASSETS.md in the public source repository.

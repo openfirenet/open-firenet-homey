@@ -40,6 +40,8 @@ For CLI-managed local Docker development where supported, omit `--remote` and ma
 
 ## Update an existing development installation
 
+Builds using `org.openfirenet` install as a separate app from the earlier `org.openfirenet.homey` builds. Pair the stove and installed fans in the new app and recreate affected Flows as needed. Same-ID updates follow the steps below.
+
 From a clean checkout on `dev`, fast-forward to the desired upstream build, validate, and reinstall using the same application ID and selected Homey. Use the default install options to retain existing devices and settings. The `--clean` option deletes app data and paired devices.
 
 ```sh

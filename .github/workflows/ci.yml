@@ -122,7 +122,7 @@ jobs:
             echo 'Draft upload failed or is unconfirmed. Inspect Developer Tools before retrying.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-          build_url=$(grep -oE 'https://tools\.developer\.homey\.app/apps/app/org\.openfirenet\.homey/build/[a-zA-Z0-9-]+' "$log" | tail -n 1 || true)
+          build_url=$(grep -oE 'https://tools\.developer\.homey\.app/apps/app/org\.openfirenet/build/[a-zA-Z0-9-]+' "$log" | tail -n 1 || true)
           if [[ -z "$build_url" ]]; then
             echo "::error::The CLI did not return a verified build link. Inspect Developer Tools before retrying."
             exit 1

@@ -1,5 +1,5 @@
 {
-  "id": "org.openfirenet.homey",
+  "id": "org.openfirenet",
   "version": "0.1.0",
   "compatibility": ">=12.9.0",
   "runtime": "nodejs",
@@ -10,8 +10,8 @@
     "en": "Open Firenet"
   },
   "description": {
-    "en": "Local control for compatible RIKA and ANIMO pellet stoves.",
-    "fr": "Pilotage local des poêles à granulés RIKA et ANIMO compatibles."
+    "en": "Your stove, warm and ready before you get home.",
+    "fr": "Retrouvez la chaleur de votre poêle en rentrant chez vous."
   },
   "category": "climate",
   "tags": {

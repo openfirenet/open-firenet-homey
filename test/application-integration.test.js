@@ -225,6 +225,9 @@ async function exerciseBridge(t, fixture) {
   const repair = session();
   driver.onRepair(repair, stove);
   await assert.rejects(repair.submit(second.address), /identity_mismatch/);
+  for (const target of [first, second]) {
+    assert.deepEqual([...new Set(target.requests)], ['GET /api/state']);
+  }
 
   const fan = new FanDevice(homey, {
     data: { id: `${id}/fan/1`, mac: id, index: 1 },

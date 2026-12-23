@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: homey-production
-      url: https://tools.developer.homey.app/apps/app/org.openfirenet.homey
+      url: https://tools.developer.homey.app/apps/app/org.openfirenet
     concurrency:
       group: homey-store
       cancel-in-progress: false
@@ -56,7 +56,7 @@ jobs:
               {
                 printf '### Homey v%s\n\nSource: `%s`\n\n' "$version" "$GITHUB_SHA"
                 printf '[CI and Draft upload record](https://github.com/%s/actions/runs/%s)\n\n' "$GITHUB_REPOSITORY" "$run_id"
-                printf 'Open the build linked in the upload record. Confirm it is the tested build, then submit that same build for certification in [Developer Tools](https://tools.developer.homey.app/apps/app/org.openfirenet.homey). Submission and publication remain manual.\n'
+                printf 'Open the build linked in the upload record. Confirm it is the tested build, then submit that same build for certification in [Developer Tools](https://tools.developer.homey.app/apps/app/org.openfirenet). Submission and publication remain manual.\n'
               } >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi

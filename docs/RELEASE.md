@@ -2,6 +2,8 @@
 
 Version `0.1.0` is an unpublished release candidate. The owner approved the [release notes](../CHANGELOG.md#010-unpublished), official branding, Store assets and English and French Store copy. See the [Store asset guide](STORE_ASSETS.md).
 
+Athom's first review requested changes to the identifier, listing tagline, images and pairing. See the [certification correction record](CERTIFICATION.md) for the revised package and the manual validation still needed.
+
 ## Build and inspect
 
 Run the [contributor quality checks](../CONTRIBUTING.md#set-up-and-validate) from a clean checkout. Use Node.js 24 for the pinned Homey CLI.
@@ -46,7 +48,7 @@ Keep the exact released Corresponding Source publicly available from the Store s
 
 ## Draft upload and certification
 
-Develop on `dev`. The owner squash-merges the release candidate into `main`. With Draft uploads enabled, a push to `main` uploads the exact commit after both CI jobs succeed. The upload runs only for the current `main` tip and a version higher than its first parent's version, or the initial app on `main`. The job summary records the source SHA, version and build link. Open that link in Developer Tools, select the uploaded Draft and publish it to **Test**. Use the dashboard's Test link for supervised validation.
+Develop on `dev`. The owner squash-merges the release candidate into `main`. With Draft uploads enabled, a push to `main` uploads the exact commit after both CI jobs succeed. The upload runs only for the current `main` tip and a version higher than its first parent's version for the same app ID, or the first build of the new app ID on `main`. The job summary records the source SHA, version and build link. Open that link in Developer Tools, select the uploaded Draft and publish it to **Test**. Use the dashboard's Test link for supervised validation.
 
 After testing, the owner publishes a stable GitHub Release tagged `vMAJOR.MINOR.PATCH` on that same public `main` commit. The protected production job verifies tag, version, ancestry and successful CI plus Draft upload for the same SHA. Follow the build link in the upload record, verify it matches the version and build tested in Homey, then submit that build for certification in Developer Tools. After Athom approves it, use Developer Tools to publish it Live. Keep the source commit and build record linked from the GitHub Release. [Publishing](https://apps.developer.homey.app/app-store/publishing) · [Updates](https://apps.developer.homey.app/app-store/updates)
 
@@ -54,7 +56,7 @@ Athom's [publish Action implementation](https://github.com/athombv/github-action
 
 ### Owner activation
 
-1. In [Homey Developer Tools](https://tools.developer.homey.app/apps), sign in as an authorized member of the Homey organization and check **Apps SDK → My Apps** for `org.openfirenet.homey`. Confirm the app record belongs to the organization and which member can upload. If the ID is unregistered or under another owner, ask Athom to confirm the supported organization registration or transfer procedure before the first upload. Public docs do not specify these steps or which organization roles may publish with a personal token. The manifest author is display metadata.
+1. In [Homey Developer Tools](https://tools.developer.homey.app/apps), sign in as an authorized member of the Homey organization and check **Apps SDK → My Apps** for `org.openfirenet`. Confirm the app record belongs to the organization and which member can upload. If the ID is unregistered or under another owner, ask Athom to confirm the supported organization registration or transfer procedure before the first upload. Public docs do not specify these steps or which organization roles may publish with a personal token. The manifest author is display metadata.
 2. Get the authorized account's Personal Access Token from [Developer Tools → Me](https://tools.developer.homey.app/me). In GitHub **Settings → Environments**, create `homey-test`, allow only the `main` branch, and add an environment secret named `HOMEY_PAT`. Keep it scoped to this environment. Rotate or revoke it from Homey if access changes.
 3. Create `homey-production`. Restrict deployments to version tags matching `v*` and consider a required reviewer with self-review disabled. This handoff needs no secret. Protect release tag creation separately so only trusted maintainers can publish releases.
 4. Once the owner approves activation, set `HOMEY_TEST_ENABLED=true` and `HOMEY_PRODUCTION_ENABLED=true` as **repository Actions variables** under **Settings → Secrets and variables → Actions → Variables**. Leave either variable unset to keep that workflow inactive. The owner can enable Draft upload first and enable the production handoff before publishing the stable GitHub Release.
@@ -84,7 +86,8 @@ The [hardware record](HARDWARE_TEST_PLAN.md#owner-reported-physical-results) pre
 
 - [x] Approve developer name, license and copyright, Store copy and assets, application version and release notes.
 - [x] Select standard Homey Store submission using `publish` validation.
-- [ ] Confirm application ID ownership and publishing account.
+- [x] Confirm availability of `org.openfirenet` under the Open Firenet Homey organization with the owner.
+- [ ] Verify registration and publishing account in Homey Developer Tools.
 - [ ] Review the publishing-account agreement, contributor provenance and exact source availability.
 - [ ] Owner opens the release pull request from `dev` to `main` for final review and squash integration.
 - [ ] Owner submits to the Homey App Store and obtains certification before public release.

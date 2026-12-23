@@ -5,5 +5,8 @@
   },
   "0.1.1": {
     "en": "Adapt based on Homey validation team review"
+  },
+  "0.2.0": {
+    "en": "Introduced flow cards for stove errors"
   }
 }

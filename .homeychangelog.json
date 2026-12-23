@@ -2,5 +2,8 @@
   "0.1.0": {
     "en": "Local monitoring and control of compatible stoves and MultiAir fans, heating schedules through Flow, and Homey Insights.",
     "fr": "Suivi et commande en local des poêles compatibles et des ventilateurs MultiAir, programmation des plages de chauffe via Flow et historique dans Homey Insights."
+  },
+  "0.1.1": {
+    "en": "Adapt based on Homey validation team review"
   }
 }

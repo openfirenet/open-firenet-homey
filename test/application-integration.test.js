@@ -165,6 +165,7 @@ async function exerciseBridge(t, fixture) {
   const runListeners = new Map();
   const card = (id) => ({
     registerRunListener: (fn) => runListeners.set(id, fn),
+    registerArgumentAutocompleteListener() {},
     trigger: async (device, tokens, state) => {
       events.push({ id, device, state });
     },
@@ -228,6 +229,17 @@ async function exerciseBridge(t, fixture) {
   for (const target of [first, second]) {
     assert.deepEqual([...new Set(target.requests)], ['GET /api/state']);
   }
+  Object.assign(first.state.stove, { has_error: true, error_code: 9 });
+  await bridge.coordinator.refresh();
+  assert.deepEqual(
+    events
+      .filter(({ id }) => id === 'stove_out_of_pellets')
+      .map(({ device }) => device),
+    [stove],
+  );
+  Object.assign(first.state.stove, { has_error: false, error_code: 0 });
+  await bridge.coordinator.refresh();
+  events.length = 0;
 
   const fan = new FanDevice(homey, {
     data: { id: `${id}/fan/1`, mac: id, index: 1 },
@@ -390,9 +402,17 @@ async function exerciseBridge(t, fixture) {
   assert.equal(stove.getAvailable(), false);
   first.state.device.connected = true;
   first.state.sensors.room_temperature = null;
+  const alertsBeforeRecovery = events.filter(
+    ({ id }) => id === 'stove_error_detected',
+  ).length;
+  Object.assign(first.state.stove, { has_error: true, error_code: 1 });
   await bridge.coordinator.refresh();
   await setImmediate();
   assert.equal(stove.getCapabilityValue('measure_temperature'), null);
+  assert.equal(
+    events.filter(({ id }) => id === 'stove_error_detected').length,
+    alertsBeforeRecovery,
+  );
 
   await stove.onDeleted();
   assert.equal(app.bridges.get(id), undefined);

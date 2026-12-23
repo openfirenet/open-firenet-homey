@@ -9,6 +9,7 @@ Bring [Open Firenet](https://openfirenet.github.io/) into Homey Pro or Homey Sel
 - Native Homey stove devices and optional MultiAir fan devices, with independent support for multiple bridges.
 - Stove settings, operating state, temperature and diagnostic readings, with history in Homey Insights.
 - Flow and Advanced Flow actions for stove and fan settings and for editing the stove's weekly heating slots.
+- Flow alerts for stove errors, warnings, pellet hopper lid changes and the stove's out-of-pellets fault.
 - English and French, with English as the fallback.
 
 ## Requirements

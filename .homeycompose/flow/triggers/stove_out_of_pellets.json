@@ -1,0 +1,43 @@
+{
+  "title": {
+    "en": "The stove reports it is out of pellets",
+    "fr": "Le poêle signale un manque de granulés"
+  },
+  "titleFormatted": {
+    "en": "The stove reports it is out of pellets",
+    "fr": "Le poêle signale un manque de granulés"
+  },
+  "tokens": [
+    {
+      "name": "error_code",
+      "type": "number",
+      "title": {
+        "en": "Error code",
+        "fr": "Code d’erreur"
+      }
+    },
+    {
+      "name": "error_subcode",
+      "type": "number",
+      "title": {
+        "en": "Error subcode",
+        "fr": "Sous-code d’erreur"
+      }
+    },
+    {
+      "name": "error_message",
+      "type": "string",
+      "title": {
+        "en": "Error message",
+        "fr": "Message d’erreur"
+      }
+    }
+  ],
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=stove"
+    }
+  ]
+}

@@ -24,7 +24,10 @@ test('the entry point exports an instantiable Homey app', () => {
   const HomeyApp = appModule.exports;
   const app = new HomeyApp();
   assert.ok(app instanceof App);
-  const card = { registerRunListener() {} };
+  const card = {
+    registerRunListener() {},
+    registerArgumentAutocompleteListener() {},
+  };
   app.homey = {
     flow: {
       getDeviceTriggerCard: () => card,

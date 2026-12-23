@@ -17,6 +17,16 @@
 
 ## Flow and Advanced Flow examples
 
+### Diagnostic notifications
+
+- Choose **The stove reports an error**, then add a notification action. Include **Error code**, **Error subcode** when present, and **Error message** for recognized faults. Use the error-cleared option on the existing stove event card for recovery.
+- Choose **The stove reports a specific error** and search for **Ignition failed** or type a numerical code and select **Exact error code**. Named faults match their bit in a combined error mask. Exact codes match the complete mask.
+- Choose the pellet hopper lid opening option on the stove event card for a refill reminder. Use its closing option or the open/closed conditions as needed.
+- Choose **The stove reports it is out of pellets** for a notification about the reported fault. **The out-of-pellets fault is active** can guard a separate Flow. The bridge does not measure remaining pellets for these cards.
+- Choose **The stove reports a new warning** for a new warning flag. Add **Warning code** and **Warning description** to the notification.
+
+Raw codes are retained for unknown faults. Description tokens can be empty. Startup, gaps in observations and reconnection establish a new baseline. Diagnostic conditions report unavailability when an observation cannot confirm the answer. Notifications complement the stove’s built-in safety systems. Follow the manufacturer’s instructions for fault handling.
+
 | Goal                       | Example                                                                                                                                                                    |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Adjust a setpoint          | Add Homey's native **Set the temperature** action for the stove device and enter **21 °C**.                                                                                |

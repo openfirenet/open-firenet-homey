@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add Flow and Advanced Flow alerts with raw codes and localized descriptions for stove errors and warnings. Add specific error matching and a dedicated trigger and condition for the firmware-reported out-of-pellets fault. Keep existing error-clear and pellet hopper lid events.
+
 ## 0.1.0 (unpublished)
 
 - Monitor and control compatible RIKA and ANIMO stoves locally through Open Firenet. Pair and repair native Homey devices by bridge identity, with independently monitored bridges.

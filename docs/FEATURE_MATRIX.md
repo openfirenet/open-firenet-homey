@@ -18,6 +18,10 @@ The **Target temperature reached** event compares two successive fresh room-temp
 
 Automatic discovery is unavailable with the current firmware announcement and the SDK's stable discovery identity requirement. There is no Home Assistant Schedule-helper import, separate file diagnostics export or external room sensor selection. Bridge 5.0.0 through 5.4.0 writes are restricted to the exact [reviewed release and mainboard combinations](COMPATIBILITY.md). Text-link 2.26 and 2.27 retain core writes. V28 extended writes require the complete control frame. A compatible state response can still be monitored when writes are unavailable. See the [test plan](HARDWARE_TEST_PLAN.md) for physical verification.
 
+## Diagnostic Flows
+
+The [diagnostic Flow guide](USER_GUIDE.md#diagnostic-notifications) lists the dedicated error, specific error, warning and out-of-pellets triggers and their tokens. Existing stove event selections cover error clearing and pellet hopper lid transitions. Existing status selections cover active errors and lid state. Specific error and out-of-pellets conditions use fresh connected observations.
+
 ## Heating schedule Flows
 
 See the [user guide](USER_GUIDE.md#flow-and-advanced-flow-examples) for supported slot selection, time syntax, Logic tags, overlap and external edits.

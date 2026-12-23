@@ -58,15 +58,15 @@
         {
           "id": "lid_open",
           "label": {
-            "en": "Hopper lid open",
-            "fr": "Couvercle ouvert"
+            "en": "Pellet hopper lid open",
+            "fr": "Trappe du réservoir de granulés ouverte"
           }
         },
         {
           "id": "lid_closed",
           "label": {
-            "en": "Hopper lid closed",
-            "fr": "Couvercle fermé"
+            "en": "Pellet hopper lid closed",
+            "fr": "Trappe du réservoir de granulés fermée"
           }
         },
         {

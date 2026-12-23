@@ -306,6 +306,50 @@
       },
       {
         "title": {
+          "en": "The stove reports an error",
+          "fr": "Le poêle signale une erreur"
+        },
+        "titleFormatted": {
+          "en": "The stove reports an error",
+          "fr": "Le poêle signale une erreur"
+        },
+        "tokens": [
+          {
+            "name": "error_code",
+            "type": "number",
+            "title": {
+              "en": "Error code",
+              "fr": "Code d’erreur"
+            }
+          },
+          {
+            "name": "error_subcode",
+            "type": "number",
+            "title": {
+              "en": "Error subcode",
+              "fr": "Sous-code d’erreur"
+            }
+          },
+          {
+            "name": "error_message",
+            "type": "string",
+            "title": {
+              "en": "Error message",
+              "fr": "Message d’erreur"
+            }
+          }
+        ],
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          }
+        ],
+        "id": "stove_error_detected"
+      },
+      {
+        "title": {
           "en": "Stove event",
           "fr": "Événement du poêle"
         },
@@ -441,15 +485,15 @@
               {
                 "id": "lid_opened",
                 "label": {
-                  "en": "Hopper lid opened",
-                  "fr": "Couvercle ouvert"
+                  "en": "Pellet hopper lid opened",
+                  "fr": "Ouverture de la trappe du réservoir de granulés"
                 }
               },
               {
                 "id": "lid_closed",
                 "label": {
-                  "en": "Hopper lid closed",
-                  "fr": "Couvercle fermé"
+                  "en": "Pellet hopper lid closed",
+                  "fr": "Fermeture de la trappe du réservoir de granulés"
                 }
               },
               {
@@ -495,6 +539,142 @@
           "fr": "Événement du poêle [[event]]"
         },
         "id": "stove_event"
+      },
+      {
+        "title": {
+          "en": "The stove reports it is out of pellets",
+          "fr": "Le poêle signale un manque de granulés"
+        },
+        "titleFormatted": {
+          "en": "The stove reports it is out of pellets",
+          "fr": "Le poêle signale un manque de granulés"
+        },
+        "tokens": [
+          {
+            "name": "error_code",
+            "type": "number",
+            "title": {
+              "en": "Error code",
+              "fr": "Code d’erreur"
+            }
+          },
+          {
+            "name": "error_subcode",
+            "type": "number",
+            "title": {
+              "en": "Error subcode",
+              "fr": "Sous-code d’erreur"
+            }
+          },
+          {
+            "name": "error_message",
+            "type": "string",
+            "title": {
+              "en": "Error message",
+              "fr": "Message d’erreur"
+            }
+          }
+        ],
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          }
+        ],
+        "id": "stove_out_of_pellets"
+      },
+      {
+        "title": {
+          "en": "The stove reports a specific error",
+          "fr": "Le poêle signale une erreur précise"
+        },
+        "tokens": [
+          {
+            "name": "error_code",
+            "type": "number",
+            "title": {
+              "en": "Error code",
+              "fr": "Code d’erreur"
+            }
+          },
+          {
+            "name": "error_subcode",
+            "type": "number",
+            "title": {
+              "en": "Error subcode",
+              "fr": "Sous-code d’erreur"
+            }
+          },
+          {
+            "name": "error_message",
+            "type": "string",
+            "title": {
+              "en": "Error message",
+              "fr": "Message d’erreur"
+            }
+          }
+        ],
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "error",
+            "type": "autocomplete",
+            "title": {
+              "en": "Error",
+              "fr": "Erreur"
+            },
+            "placeholder": {
+              "en": "Search by name or code",
+              "fr": "Rechercher par nom ou code"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "The stove reports [[error]]",
+          "fr": "Le poêle signale [[error]]"
+        },
+        "id": "stove_specific_error"
+      },
+      {
+        "title": {
+          "en": "The stove reports a new warning",
+          "fr": "Le poêle signale un nouvel avertissement"
+        },
+        "titleFormatted": {
+          "en": "The stove reports a new warning",
+          "fr": "Le poêle signale un nouvel avertissement"
+        },
+        "tokens": [
+          {
+            "name": "warning_code",
+            "type": "number",
+            "title": {
+              "en": "Warning code",
+              "fr": "Code d’avertissement"
+            }
+          },
+          {
+            "name": "warning_message",
+            "type": "string",
+            "title": {
+              "en": "Warning description",
+              "fr": "Description de l’avertissement"
+            }
+          }
+        ],
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          }
+        ],
+        "id": "stove_warning_detected"
       }
     ],
     "conditions": [
@@ -792,6 +972,54 @@
       },
       {
         "title": {
+          "en": "The out-of-pellets fault is active",
+          "fr": "Le défaut de manque de granulés est actif"
+        },
+        "titleFormatted": {
+          "en": "The out-of-pellets fault is active",
+          "fr": "Le défaut de manque de granulés est actif"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          }
+        ],
+        "id": "stove_out_of_pellets_active"
+      },
+      {
+        "title": {
+          "en": "A specific stove error is active",
+          "fr": "Une erreur précise du poêle est active"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=stove"
+          },
+          {
+            "name": "error",
+            "type": "autocomplete",
+            "title": {
+              "en": "Error",
+              "fr": "Erreur"
+            },
+            "placeholder": {
+              "en": "Search by name or code",
+              "fr": "Rechercher par nom ou code"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "The stove error [[error]] is active",
+          "fr": "L’erreur [[error]] du poêle est active"
+        },
+        "id": "stove_specific_error_active"
+      },
+      {
+        "title": {
           "en": "Stove status matches",
           "fr": "Le poêle remplit une condition"
         },
@@ -850,15 +1078,15 @@
               {
                 "id": "lid_open",
                 "label": {
-                  "en": "Hopper lid open",
-                  "fr": "Couvercle ouvert"
+                  "en": "Pellet hopper lid open",
+                  "fr": "Trappe du réservoir de granulés ouverte"
                 }
               },
               {
                 "id": "lid_closed",
                 "label": {
-                  "en": "Hopper lid closed",
-                  "fr": "Couvercle fermé"
+                  "en": "Pellet hopper lid closed",
+                  "fr": "Trappe du réservoir de granulés fermée"
                 }
               },
               {

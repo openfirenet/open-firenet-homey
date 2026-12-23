@@ -1,5 +1,9 @@
 const { capabilities } = require('../../app.json');
 const { PACKED_TIME_BASE } = require('../../lib/command-values');
+const {
+  registerDiagnosticFlows,
+  triggerDiagnosticFlows,
+} = require('./diagnostic-flows');
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const weekend = ['Sat', 'Sun'];
 const scheduleDays = [...weekdays, ...weekend];
@@ -64,9 +68,11 @@ const conditions = {
   heating: (s) => s.stove.operatingState === 'heating',
   combustion: (s) => s.stove.isBurning,
   error: (s) => s.stove.hasError,
-  warning: (s) => s.stove.warningCode > 0,
+  warning: (s) =>
+    s.stove.warningCode == null ? null : s.stove.warningCode !== 0,
   lid_open: (s) => s.stove.hopperLidOpen,
-  lid_closed: (s) => s.stove.hopperLidOpen === false,
+  lid_closed: (s) =>
+    s.stove.hopperLidOpen == null ? null : !s.stove.hopperLidOpen,
   schedule: (s) => s.controls.scheduleActive,
   eco: (s) => s.controls.ecoMode,
   frost: (s) => s.controls.frostProtectionActive,
@@ -193,6 +199,7 @@ function linkedState(device) {
 function registerStoveFlows(homey) {
   const flow = homey.flow;
   registerScheduleActions(flow, homey);
+  registerDiagnosticFlows(homey, linkedState);
   flow
     .getDeviceTriggerCard('stove_event')
     .registerRunListener(({ event }, state) => state.events.includes(event));
@@ -217,11 +224,16 @@ function registerStoveFlows(homey) {
       if (selection === 'stove')
         return device.bridgeSnapshot()?.stoveConnected === true;
       const state = linkedState(device);
-      return Boolean(
+      const result =
         state &&
         Object.hasOwn(conditions, selection) &&
-        conditions[selection](state) === true,
-      );
+        conditions[selection](state);
+      if (
+        result == null &&
+        ['error', 'warning', 'lid_open', 'lid_closed'].includes(selection)
+      )
+        throw new Error(homey.__('diagnostics.unavailable'));
+      return result === true;
     });
   flow
     .getConditionCard('stove_is_state')
@@ -268,7 +280,11 @@ function registerStoveFlows(homey) {
 async function triggerStoveFlows(device, snapshot, event) {
   const state = observationEvents(snapshot, event);
   const flow = device.homey.flow;
-  const triggers = [];
+  const triggers = triggerDiagnosticFlows(
+    device,
+    snapshot,
+    event.previousLinkedState,
+  );
   if (state.events.length)
     triggers.push(
       flow.getDeviceTriggerCard('stove_event').trigger(device, {}, state),

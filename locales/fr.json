@@ -7,6 +7,16 @@
     "address": "Adresse IP ou nom d’hôte du bridge",
     "submit": "Continuer"
   },
+  "diagnostics": {
+    "no_pellets": "Manque de granulés",
+    "ignition_failed": "Échec de l’allumage",
+    "hopper_open": "Trappe du réservoir de granulés ouverte",
+    "door_open": "Porte de la chambre de combustion ouverte",
+    "room_sensor_fault": "Défaut de la sonde d’ambiance",
+    "room_sensor_lost": "Signal de la sonde d’ambiance perdu",
+    "exact_code": "Code d’erreur exact __code__",
+    "unavailable": "Ce diagnostic du poêle est actuellement indisponible."
+  },
   "errors": {
     "schedule_slot": "Cette plage est indisponible pour ce poêle.",
     "schedule_time": "Saisissez des heures au format HH:mm. L’heure de fin doit être postérieure à l’heure de début. 24:00 est réservé à la fin d’une plage.",

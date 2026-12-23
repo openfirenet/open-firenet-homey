@@ -7,6 +7,16 @@
     "address": "Bridge IP address or hostname",
     "submit": "Continue"
   },
+  "diagnostics": {
+    "no_pellets": "Out of pellets",
+    "ignition_failed": "Ignition failed",
+    "hopper_open": "Pellet hopper lid open",
+    "door_open": "Combustion chamber door open",
+    "room_sensor_fault": "Room sensor fault",
+    "room_sensor_lost": "Room sensor signal lost",
+    "exact_code": "Exact error code __code__",
+    "unavailable": "This stove diagnostic is currently unavailable."
+  },
   "errors": {
     "schedule_slot": "This heating slot is unavailable for this stove.",
     "schedule_time": "Enter HH:mm times with the start before the end. Use 24:00 only as the end.",

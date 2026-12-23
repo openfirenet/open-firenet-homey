@@ -69,6 +69,7 @@ function setup(t, numeric = false, bridgeVersion = state.device.version) {
   const listeners = new Map();
   const card = (id) => ({
     registerRunListener: (run) => listeners.set(id, run),
+    registerArgumentAutocompleteListener() {},
   });
   registerStoveFlows({
     __: (key) => key,

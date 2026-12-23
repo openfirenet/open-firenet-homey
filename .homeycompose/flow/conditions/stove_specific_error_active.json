@@ -1,0 +1,29 @@
+{
+  "title": {
+    "en": "A specific stove error is active",
+    "fr": "Une erreur précise du poêle est active"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=stove"
+    },
+    {
+      "name": "error",
+      "type": "autocomplete",
+      "title": {
+        "en": "Error",
+        "fr": "Erreur"
+      },
+      "placeholder": {
+        "en": "Search by name or code",
+        "fr": "Rechercher par nom ou code"
+      }
+    }
+  ],
+  "titleFormatted": {
+    "en": "The stove error [[error]] is active",
+    "fr": "L’erreur [[error]] du poêle est active"
+  }
+}

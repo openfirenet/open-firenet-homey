@@ -20,5 +20,8 @@
   "0.3.2": {
     "en": "Allow existing homey devices to edit/add password for API",
     "fr": "Ajout ou modification du mot de passe de l?API dans les param?tres avanc?s d?un po?le d?j? associ?."
+  },
+  "1.0.0": {
+    "en": "Migrate to Typescript for a better typesafe experience"
   }
 }

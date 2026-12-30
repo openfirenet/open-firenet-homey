@@ -30,6 +30,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Check TypeScript
+        run: npm run typecheck
       - name: Lint
         run: npm run lint
       - name: Check formatting
@@ -42,6 +44,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install compiler and dependencies
+        run: npm ci
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -81,6 +89,12 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install compiler and dependencies
+        run: npm ci
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
           node-version: '24'
           package-manager-cache: false
       - name: Verify release metadata and prepare the pinned CLI
@@ -93,7 +107,7 @@ jobs:
             echo "::error::Recovery SHA must match the selected main revision."
             exit 1
           fi
-          version=$(node .github/scripts/homey-release-version.js)
+          version=$(node --experimental-strip-types .github/scripts/homey-release-version.mts)
           echo "version=$version" >> "$GITHUB_OUTPUT"
           npx --yes --package=homey@4.6.4 -- homey --version
       - name: Verify the candidate is still main HEAD

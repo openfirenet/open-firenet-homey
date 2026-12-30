@@ -8,6 +8,7 @@ Use Node.js 22.13 or later in the 22.x series for application development and co
 
 ```sh
 npm ci
+npm run typecheck
 npm run lint
 npm run format:check
 npm test
@@ -26,13 +27,13 @@ Use `npm run format` to apply repository formatting. Automated tests use Node's 
 
 | Path                                         | Responsibility                                                              |
 | -------------------------------------------- | --------------------------------------------------------------------------- |
-| `app.js`, `drivers/`                         | Homey lifecycle, pairing, devices, capabilities and Flow handlers           |
+| `app.ts`, `drivers/`                         | Homey lifecycle, pairing, devices, capabilities and Flow handlers           |
 | `lib/`                                       | REST transport, normalization, compatibility, polling and command execution |
 | `.homeycompose/`, `drivers/*/*.compose.json` | App, driver, capability and Flow declarations                               |
 | `locales/`, `README.txt`, `README.fr.txt`    | App and Store translations                                                  |
 | `test/`, `docs/`                             | Automated tests, sanitized fixtures and project documentation               |
 
-Edit Compose sources, then run `npm run validate:homey` to regenerate `app.json`. Include the synchronized generated manifest when it changes. CI runs dependency installation, lint, formatting and tests once on Node.js 22. In parallel, the Node.js 24 tooling job runs debug and publish validation, checks Compose synchronization and compares two local builds for package inventory and content. The tooling job starts from a clean checkout and fetches the pinned CLI through npm without installing the app's development dependencies.
+Edit Compose sources, then run `npm run validate:homey` to regenerate `app.json`. Include the synchronized generated manifest when it changes. The pinned Homey CLI compiles TypeScript to CommonJS in `.homeybuild`. The native Node test suite runs against CommonJS in `.testbuild`. Both directories are generated. CI uses Node.js 22 for dependency installation, strict type checking, lint, formatting and tests, and Node.js 24 for Homey CLI validation and packaging.
 
 ## Submit changes
 
@@ -47,3 +48,5 @@ Contributions are made under [AGPL-3.0-only](LICENSE). Identify any third-party 
 English is canonical. French is the second V1 language. Maintainers may accept additional languages after coverage and native-speaker review. Translate relevant locale catalogs, Compose labels and Store text. Preserve identifiers, placeholders and units, and run the localization tests and Homey validation. Follow the terminology in the app and the stove manufacturer's documentation.
 
 For compatibility changes, pin the firmware revision and cite the implementing handler or protocol code. Identify simulated behavior separately from hardware observations. Use the [fixture guidance](docs/COMPATIBILITY.md#verify-an-installation) when sharing sanitized state or schedule samples. Keep firmware and mainboard versions, model IDs, field types and units. Remove credentials, SSIDs, real hostnames, IP and MAC addresses, device names, personal data and secrets from public issue reports and logs.
+
+The Homey pairing and repair address views retain small inline browser scripts because Homey loads those HTML files directly. The ESLint and Prettier configuration files use CommonJS. The CI packaging and release metadata scripts use TypeScript with Node?s native type stripping and stay outside the application package.

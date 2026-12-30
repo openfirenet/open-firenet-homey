@@ -4,6 +4,8 @@ Open Firenet for Homey is a local-first Homey Apps SDK v3 integration. Keep V1 R
 
 ## Engineering
 
+- Write new application source and automated tests in TypeScript. Preserve strict checks and validate untrusted payloads as `unknown` at runtime. Justify any type-system exception narrowly.
+- Run `npm run typecheck` before delivery. Keep generated JavaScript out of Git and keep the application free of runtime dependencies.
 - Apply Robert C. Martin’s Clean Code principles pragmatically. Use explicit, consistent names and small, cohesive functions and modules with clear responsibilities.
 - Apply SOLID, DRY, KISS and YAGNI where they improve the code. Prefer composition and avoid speculative abstractions, premature optimization, needless dependencies and generic managers or helpers.
 - Separate protocol communication, domain logic and Homey-specific code. Replace unexplained values with named constants and remove unused imports and dead code.

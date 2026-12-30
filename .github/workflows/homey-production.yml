@@ -38,7 +38,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          version=$(node .github/scripts/homey-release-version.js)
+          version=$(node --experimental-strip-types .github/scripts/homey-release-version.mts)
           if [[ "$RELEASE_TAG" != "v$version" ]] ||
              [[ "$(git rev-parse "refs/tags/v$version^{commit}")" != "$GITHUB_SHA" ]] ||
              ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then

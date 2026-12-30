@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": ".testbuild"
+  },
+  "include": [
+    ".github/scripts/*.mts",
+    "app.ts",
+    "app.json",
+    "package.json",
+    "drivers/**/*.ts",
+    "drivers/**/*.json",
+    "lib/**/*.ts",
+    "locales/*.json",
+    "test/**/*.ts",
+    "test/fixtures/**/*.json"
+  ]
+}

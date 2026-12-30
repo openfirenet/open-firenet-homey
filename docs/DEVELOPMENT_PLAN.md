@@ -14,3 +14,5 @@ This was the implementation plan. For current behavior see the [feature inventor
 | Release readiness                             | Supported hardware, firmware compatibility, assets and App Store submission.                                                                                                                             | Approve ID, license and assets. Pass appropriate publish validation and on-device checks. Obtain explicit approval before publishing or releasing.                                                                                                     |
 
 Custom dashboard widgets are outside V1 scope.
+
+OFH-030 migrated application source and tests to strict TypeScript while retaining the CommonJS runtime and native Node test runner. See the [contributor guide](../CONTRIBUTING.md) for the current development workflow.

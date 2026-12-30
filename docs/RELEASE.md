@@ -28,7 +28,7 @@ Two clean builds with Node.js 24.22.1 and Homey CLI 4.6.4 produced the same 46 f
 | `README.txt`, `README.fr.txt`         | Bilingual Store descriptions                                                                        |
 | `node_modules/homey/`                 | Two-file SDK loader inserted by the pinned CLI. The project declares zero runtime npm dependencies. |
 
-The package excludes tests and fixtures, engineering documentation, the GitHub README, original branding files and review sheets, repository tooling and lockfile. The CLI also excludes dotfiles, `env.json` and Compose sources. The archive includes `LICENSE`, `NOTICE` and the separate artwork attribution.
+The CLI compiles TypeScript into CommonJS in `.homeybuild`. The package excludes TypeScript source and compiler configuration, tests and fixtures, engineering documentation, the GitHub README, original branding files and review sheets, repository tooling and lockfile. The CLI also excludes dotfiles, `env.json` and Compose sources. The archive includes `LICENSE`, `NOTICE` and the separate artwork attribution.
 
 ## License and attribution
 
@@ -75,7 +75,7 @@ Required check names for owner configuration are **Quality (Node.js 22)** and **
 
 - [x] Confirm official logo authorization and retain attribution.
 - [x] Prepare English and French Store descriptions and app and driver assets.
-- [x] Pass dependency installation, lint, format checks and tests on Node.js 22.
+- [x] Pass dependency installation, strict type checking, lint, format checks and tests on Node.js 22.
 - [x] Pass Homey debug and publish validation, reproduce Compose and inspect the local package.
 - [ ] Complete the [30–40 minute supervised session](HARDWARE_TEST_PLAN.md#release-candidate-session), covering installation, targeted regression, connection recovery, French UI and a brief resource sanity check.
 - [ ] Test representative Homey Pro hardware and additional firmware and mainboard combinations before making broader physical support claims.

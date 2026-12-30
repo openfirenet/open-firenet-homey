@@ -1,4 +1,5 @@
 /.idea/
 /.homeybuild/
+/.testbuild/
 /env.json
 /node_modules/

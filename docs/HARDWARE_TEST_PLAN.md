@@ -71,3 +71,10 @@ Long-term stability can be observed during normal use. There is no mandatory 24-
 If the targeted regression touches the weekly schedule, record the original setting and activation and restore both afterward.
 
 Include the commit SHA, Homey model and firmware, Open Firenet and stove versions, model and fan count, polling interval, applicable checklist item, expected result, actual result and timestamped CLI output. For commands, note the operation, whether the bridge reported it and what the physical stove did. Redact addresses, MACs, Wi-Fi details and account data from shared logs. Capture a screenshot for device presentation, pairing or translation issues where practical.
+
+## TypeScript migration smoke test
+
+- Update an existing installation and verify stove and MultiAir devices, password settings, zones and Flows are preserved.
+- On firmware 6.0.0, verify connectivity, temperature and heating power controls, one MultiAir command, an existing Flow, and schedule slot readback.
+- Verify diagnostic Flow configuration with existing cards. Use naturally occurring observations where available.
+- Restart the app, confirm authentication and state recover, and review logs for startup or credential errors.

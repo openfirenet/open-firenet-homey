@@ -1,2 +1,4 @@
 /app.json
 /package-lock.json
+/.homeybuild/
+/.testbuild/

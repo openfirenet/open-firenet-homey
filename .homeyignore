@@ -1,6 +1,10 @@
 /.github/
 /docs/
 /test/
+/.testbuild/
+*.ts
+/tsconfig.json
+/tsconfig.test.json
 /AGENTS.md
 /CHANGELOG.md
 /CONTRIBUTING.md

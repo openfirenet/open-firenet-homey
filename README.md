@@ -40,7 +40,7 @@ Check connectivity from Homey to the bridge first. If the bridge's address chang
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests, translations and sanitized hardware fixtures. Report issues through the [GitHub issue tracker](https://github.com/openfirenet/open-firenet-homey/issues).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the TypeScript development workflow, tests, translations and sanitized hardware fixtures. Report issues through the [GitHub issue tracker](https://github.com/openfirenet/open-firenet-homey/issues).
 
 ## License and attribution
 

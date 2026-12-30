@@ -71,9 +71,19 @@ Homey's fixed stove capabilities and Flow selectors can remain visible when a fe
 
 ## Verify an installation
 
-For firmware 6.0.0, verify pairing, ordinary controls, an installed MultiAir fan, schedule readback, telemetry and diagnostic cards on the reference installation. Repeat with the optional bridge password enabled, then use Repair to rotate and remove the password. Check that device identities, Flow references and Insights remain intact. Use naturally occurring diagnostics or simulated responses for alerts.
-
 - Check the bridge release and stove mainboard separately. For a missing write, verify the profile, wait for the stove link to synchronize, and check whether the feature and required readings are present. With read-only firmware you can still monitor a compatible bridge.
 - For outside testing, prioritize numeric 2.25 on 5.0.0 with one-slot schedules, V1 2.26/2.27 with preservation of unrelated settings, one ANIMO AVITO/PURE/ADUO with fitted MultiAir, and V3 DOMO BACK on 5.4.0 with baking and thermostat readback. Repeat link recovery on 5.3.0 and 5.4.0 and retain the reference PARO tests. Any expansion to unverified mainboard profiles or public supported hardware claims should follow these checks.
 - Contributors can supply sanitized, read-only `GET /api/state` and `GET /api/schedule` examples from their own bridge. Keep firmware versions, brand/model IDs, link flags, positional arrays, types, units and slot capacity. Replace the MAC with a fictional locally administered unicast identifier such as `02:00:00:00:00:01`, and replace addresses with documentation addresses. Remove credentials, SSIDs, hostnames, serial numbers and other identifying values. Label synthetic and captured files separately and record the upstream commit, link state and features represented.
 - The 5.2.0 PARO fixture in this repository is synthetic. It uses the existing 5.3.0 PARO simulation with the version fields and external request serialization adjusted to the pinned 5.2.0 source. Earlier link-capacity variants in tests are synthetic derivatives of the pinned state and schedule shapes. No new hardware captures were used.
+
+## Firmware 6.0.0 owner checklist
+
+Physical validation is pending and takes place after installation from the Homey Test channel. Automated coverage and source review support both authentication configurations.
+
+1. Install the Test build over the existing installation. Check that paired stoves, MultiAir zones, Flows and Insights remain intact.
+2. With protection disabled, verify pairing and state readings. Enable the bridge password, confirm that an incorrect password is rejected, then use **Repair** with the correct password on the existing device. Check that rotation and removal through **Repair** preserve the same devices.
+3. Verify ordinary stove settings and readback under supervision. Check installed MultiAir fans independently, including Auto and manual regulation.
+4. Set and clear a heating slot through Flow, confirm readback and restore the original schedule.
+5. Check diagnostic card labels, autocomplete and notification tokens. Use ordinary hopper lid operation and naturally occurring or simulated faults.
+
+Record the firmware and mainboard versions, Test build and outcomes. The session ends after these checks.

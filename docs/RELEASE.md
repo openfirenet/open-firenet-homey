@@ -1,6 +1,6 @@
 # V1 release preparation
 
-Version `0.1.0` is an unpublished release candidate. The owner approved the [release notes](../CHANGELOG.md#010-unpublished), official branding, Store assets and English and French Store copy. See the [Store asset guide](STORE_ASSETS.md).
+Version `0.2.0` is prepared for the Homey Test channel. Firmware 6.0.0 is supported in both authentication configurations based on source review and automated tests. Owner hardware validation takes place after the build is promoted to Test. See the [release notes](../CHANGELOG.md) and [Store asset guide](STORE_ASSETS.md).
 
 ## Build and inspect
 
@@ -49,6 +49,8 @@ Keep the exact released Corresponding Source publicly available from the Store s
 Develop on `dev`. The owner squash-merges the release candidate into `main`. With Draft uploads enabled, a push to `main` uploads the exact commit after both CI jobs succeed. The upload runs only for the current `main` tip and a version higher than its first parent's version for the same app ID, or the first build of the new app ID on `main`. The job summary records the source SHA, version and build link. Open that link in Developer Tools, select the uploaded Draft and publish it to **Test**. Use the dashboard's Test link for supervised validation.
 
 After testing, the owner publishes a stable GitHub Release tagged `vMAJOR.MINOR.PATCH` on that same public `main` commit. The protected production job verifies tag, version, ancestry and successful CI plus Draft upload for the same SHA. Follow the build link in the upload record, verify it matches the version and build tested in Homey, then submit that build for certification in Developer Tools. After Athom approves it, use Developer Tools to publish it Live. Keep the source commit and build record linked from the GitHub Release. [Publishing](https://apps.developer.homey.app/app-store/publishing) · [Updates](https://apps.developer.homey.app/app-store/updates)
+
+The firmware 6.0.0 [hardware checklist](COMPATIBILITY.md#firmware-600-owner-checklist) is for the owner after Test distribution. It is separate from the automated gates for preparing the Test build.
 
 Athom's [publish Action implementation](https://github.com/athombv/github-action-homey-app-publish/tree/0642b483f1eb66fbceb0c91b73df35d45fd2f3db) calls `homey app publish` with `HOMEY_HEADLESS=1` and `HOMEY_PAT`. CI uses that interface directly with [CLI 4.6.4](https://github.com/athombv/node-homey/tree/a29585ca58fd54c5f87ea98b6b72828059e9fc48) to keep the CLI pinned and avoid the Action's separate installer. Public documentation and these tools establish Draft upload. Use Developer Tools to list builds, promote to Test, submit for certification and publish after approval. The production workflow uses only GitHub records and needs no Homey token.
 

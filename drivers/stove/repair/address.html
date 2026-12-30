@@ -9,6 +9,13 @@
     autocapitalize="off"
     spellcheck="false"
   />
+  <label for="password" data-i18n="pair.password"></label>
+  <input
+    id="password"
+    class="homey-form-input"
+    type="password"
+    autocomplete="new-password"
+  />
   <button
     class="homey-button-primary"
     data-i18n="pair.submit"
@@ -22,7 +29,10 @@
     event.preventDefault();
     button.disabled = true;
     try {
-      await Homey.emit('address', document.getElementById('address').value);
+      await Homey.emit('address', {
+        address: document.getElementById('address').value,
+        password: document.getElementById('password').value,
+      });
 
       Homey.done();
     } catch (error) {

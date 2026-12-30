@@ -15,6 +15,10 @@
 - Homey Insights records eligible measurements as the bridge reports them, including temperatures, heating power, pellet use, operating hours, service countdown and fan readings. The available diagnostics depend on the hardware and firmware. Unknown or stale readings are unavailable.
 - The device and Flow cards can still show controls whose write support depends on the active profile. Commands check compatibility, connection and readiness. See the [compatibility matrix](COMPATIBILITY.md).
 
+### Bridge password
+
+For protected firmware 6.0.0 bridges, enter the bridge web password when pairing. To rotate or remove it, use **Repair** and explicitly enter the bridge address and the new password or leave it blank if protection is disabled. Repair verifies the same MAC before replacing the shared connection. Homey stores the password in the stove device store. The SDK documentation does not establish an encryption guarantee for that store. MultiAir devices use the shared connection.
+
 ## Flow and Advanced Flow examples
 
 ### Diagnostic notifications
@@ -54,4 +58,4 @@ Follow the stove manufacturer's operating and safety instructions. Homey automat
 | Schedule rejected                             | Check the day, slot count, strict time format, end-after-start rule and overlap with other slots. Confirm the result on the stove or bridge after an unconfirmed or partially reported update.                                  |
 | Bridge IP changed                             | Use **Repair** with the verified new address. A DHCP reservation can help keep it stable.                                                                                                                                       |
 
-The bridge REST API is unauthenticated HTTP. A MAC match checks identity continuity and does not authenticate the responder. Use a trusted local network and keep the bridge off the public Internet.
+Firmware 6.0.0 offers an optional bridge web password through HTTP Digest. HTTP Digest does not encrypt the connection. A MAC match checks identity continuity and does not authenticate the responder. Use a trusted local network and keep the bridge off the public Internet.

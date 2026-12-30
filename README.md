@@ -32,11 +32,11 @@ Use the stove device for requested power, operating mode, heating power and targ
 
 ## Compatibility
 
-Bridge firmware **5.4.0** is recommended for new installations. Write support covers the exact reviewed releases **5.0.0, 5.1.0, 5.2.0, 5.3.0 and 5.4.0**, subject to mainboard and feature support. The physically validated 5.3.0 PARO installation can stay on its current firmware. See the [compatibility matrix](docs/COMPATIBILITY.md) for read-only behavior, profile restrictions and evidence.
+Bridge firmware **6.0.0** is recommended for new installations and supports the optional bridge web password. Reviewed profiles cover **5.0.0 through 5.4.0 and 6.0.0**. Newer stable releases use the 6.0.0 profile with a warning, subject to mainboard and feature support. The physically validated 5.3.0 PARO installation can stay on its current firmware. See the [compatibility matrix](docs/COMPATIBILITY.md) for read-only behavior, profile restrictions and evidence.
 
 ## Troubleshooting
 
-Check connectivity from Homey to the bridge first. If the bridge's address changed, use **Repair** on the existing device to preserve its identity and Flows. See [troubleshooting](docs/USER_GUIDE.md#troubleshooting) for access restrictions, unavailable readings and command feedback. Keep the bridge's unauthenticated HTTP off the public Internet.
+Check connectivity from Homey to the bridge first. If the bridge's address changed, use **Repair** on the existing device to preserve its identity and Flows. See [troubleshooting](docs/USER_GUIDE.md#troubleshooting) for access restrictions, unavailable readings and command feedback. Keep the bridge's local HTTP off the public Internet.
 
 ## Contributing
 

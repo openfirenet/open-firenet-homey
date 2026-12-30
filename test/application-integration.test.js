@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
 const { readFileSync } = require('node:fs');
 const { createServer } = require('node:http');
 const { createRequire } = require('node:module');
@@ -26,7 +27,7 @@ function loadHomeyClass(path, sdk) {
   return module.exports;
 }
 
-async function mockBridge(t, mac, stateFixture = example) {
+async function mockBridge(t, mac, stateFixture = example, password = '') {
   const state = globalThis.structuredClone(stateFixture);
   const schedule = globalThis.structuredClone(week);
   const requests = [];
@@ -39,6 +40,35 @@ async function mockBridge(t, mac, stateFixture = example) {
     if (offline) {
       request.socket.destroy();
       return;
+    }
+    if (password && request.url !== '/api/version') {
+      const nonce = 'a'.repeat(48);
+      const opaque = 'b'.repeat(32);
+      const fields = Object.fromEntries(
+        [
+          ...(request.headers.authorization ?? '').matchAll(
+            /(\w+)=(?:"([^"]+)"|([^, ]+))/g,
+          ),
+        ].map(([, key, quoted, bare]) => [key, quoted ?? bare]),
+      );
+      const md5 = (text) => createHash('md5').update(text).digest('hex');
+      const hash = md5(`admin:Open Firenet:${password}`);
+      const expected = md5(
+        `${hash}:${nonce}:${fields.nc}:${fields.cnonce}:auth:${md5(`${request.method}:${request.url}`)}`,
+      );
+      if (
+        fields.response !== expected ||
+        fields.nonce !== nonce ||
+        fields.opaque !== opaque
+      ) {
+        response
+          .writeHead(401, {
+            'Content-Type': 'application/json',
+            'WWW-Authenticate': `Digest realm="Open Firenet", qop="auth", algorithm=MD5, nonce="${nonce}", opaque="${opaque}"`,
+          })
+          .end('{"error":"password_required"}');
+        return;
+      }
     }
     let body;
     if (request.method === 'GET' && request.url === '/api/state') {
@@ -85,6 +115,9 @@ async function mockBridge(t, mac, stateFixture = example) {
     address: `127.0.0.1:${server.address().port}`,
     offline: (value) => {
       offline = value;
+    },
+    setPassword: (value) => {
+      password = value;
     },
   };
 }
@@ -156,8 +189,8 @@ function session() {
   };
 }
 
-async function exerciseBridge(t, fixture) {
-  const first = await mockBridge(t, '02:ab:00:00:00:21', fixture);
+async function exerciseBridge(t, fixture, password = '') {
+  const first = await mockBridge(t, '02:ab:00:00:00:21', fixture, password);
   const second = await mockBridge(t, '02:ab:00:00:00:22');
   const stoves = [];
   const fans = [];
@@ -203,8 +236,21 @@ async function exerciseBridge(t, fixture) {
   driver.getDevices = () => stoves;
   const pairing = session();
   driver.onPair(pairing);
+  if (password) {
+    await assert.rejects(pairing.submit(first.address), /password_required/);
+    await assert.rejects(
+      pairing.submit({
+        address: first.address,
+        password: 'wrong fixture password',
+      }),
+      /password_required/,
+    );
+  }
   for (const target of [first, second]) {
-    const paired = await pairing.submit(target.address);
+    const paired = await pairing.submit({
+      address: target.address,
+      password: target === first ? password : '',
+    });
     assert.equal(paired.data.id, target.state.device.mac);
     const device = new StoveDevice(homey, paired);
     stoves.push(device);
@@ -222,7 +268,10 @@ async function exerciseBridge(t, fixture) {
   assert.equal(stove.getCapabilityValue('measure_temperature'), 22.5);
   assert.equal(stove.getAvailable(), true);
   assert.equal(events.length, 0);
-  await assert.rejects(pairing.submit(first.address), /duplicate_bridge/);
+  await assert.rejects(
+    pairing.submit({ address: first.address, password }),
+    /duplicate_bridge/,
+  );
   const repair = session();
   driver.onRepair(repair, stove);
   await assert.rejects(repair.submit(second.address), /identity_mismatch/);
@@ -413,6 +462,26 @@ async function exerciseBridge(t, fixture) {
     events.filter(({ id }) => id === 'stove_error_detected').length,
     alertsBeforeRecovery,
   );
+  if (password) {
+    first.setPassword('rotated fixture password');
+    await assert.rejects(
+      repair.submit({ address: first.address, password }),
+      /password_required/,
+    );
+    await repair.submit({
+      address: first.address,
+      password: 'rotated fixture password',
+    });
+    const current = app.bridges.get(id);
+    assert.equal((await current.coordinator.refresh()).stoveConnected, true);
+    first.setPassword('');
+    await repair.submit({ address: first.address, password: '' });
+    assert.equal(
+      (await app.bridges.get(id).coordinator.refresh()).stoveConnected,
+      true,
+    );
+    assert.equal(stove.getData().id, id);
+  }
 
   await stove.onDeleted();
   assert.equal(app.bridges.get(id), undefined);
@@ -425,3 +494,12 @@ for (const fixture of [example, paro, paro52]) {
   test(`paired stoves, fans, Flow and schedule share state on ${fixture.device.version}`, (t) =>
     exerciseBridge(t, fixture));
 }
+
+const firmware6 = {
+  ...example,
+  device: { ...example.device, version: '6.0.0' },
+};
+test('firmware 6.0.0 supports the complete unprotected integration', (t) =>
+  exerciseBridge(t, firmware6));
+test('firmware 6.0.0 shares Digest authentication across stove, fans, schedules and repair', (t) =>
+  exerciseBridge(t, firmware6, 'initial fixture password'));

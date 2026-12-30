@@ -4,6 +4,8 @@ The app has yet to be published in the Homey App Store. Install the current deve
 
 ## Choose a Homey
 
+Firmware 6.0.0 is recommended for new installations. Enter the bridge web password in pairing if protection is enabled. For an existing stove, use **Repair** with the current bridge address and the new password. Leave the password blank to remove it after disabling protection on the bridge.
+
 - **Homey Pro** users need a Homey at the provisional minimum of 12.9.0 or later, on a trusted LAN with HTTP access to the Open Firenet bridge. Representative Homey Pro hardware testing remains pending.
 - For **Homey Self-Hosted Server**, complete onboarding first. The server process or container needs HTTP access to the bridge. Follow Athom's networking instructions for your host, including host networking in the documented Linux Docker setup. Use the bridge IP initially if hostname resolution differs between the server and the workstation. The [reference installation](REFERENCE_HARDWARE.md) records owner-reported results. [Homey Self-Hosted Server](https://homey.app/en-us/homey-self-hosted-server/) · [Athom Linux setup](https://support.homey.app/hc/en-us/articles/23975096785948-How-to-install-Homey-Self-Hosted-Server-on-Linux)
 

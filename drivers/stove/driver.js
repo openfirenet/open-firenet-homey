@@ -3,9 +3,10 @@ const { OpenFirenetError } = require('../../lib/open-firenet-error');
 
 class StoveDriver extends Homey.Driver {
   onPair(session) {
-    this.bindAddress(session, async (address, signal) => {
+    this.bindAddress(session, async (address, signal, password) => {
       const { bridge, stove } = await this.homey.app.bridges.verify(address, {
         signal,
+        password,
       });
       if (
         this.getDevices().some((device) => device.getData().id === bridge.mac)
@@ -20,16 +21,21 @@ class StoveDriver extends Homey.Driver {
           [stove.brand, stove.modelName].filter(Boolean).join(' ') ||
           this.homey.__('stove.name'),
         data: { id: bridge.mac },
-        store: { address },
+        store: {
+          address,
+          ...(password && { connection: { address, password } }),
+        },
       };
     });
   }
 
   onRepair(session, device) {
-    this.bindAddress(session, async (address, signal) => {
+    this.bindAddress(session, async (address, signal, password) => {
       await this.homey.app.bridges.repair(device.getData().id, address, {
-        persist: (value) => device.setStoreValue('address', value),
+        persist: (value) =>
+          device.setStoreValue('connection', { address: value, password }),
         signal,
+        password,
       });
     });
   }
@@ -42,9 +48,17 @@ class StoveDriver extends Homey.Driver {
       if (pending) throw new Error(this.homey.__('errors.busy'));
       pending = true;
       try {
+        const address = typeof value === 'string' ? value : value?.address;
+        const password = typeof value === 'string' ? '' : value?.password;
+        if (typeof password !== 'string' || password.includes('\0'))
+          throw new OpenFirenetError(
+            'password_required',
+            'Invalid bridge password.',
+          );
         return await submit(
-          typeof value === 'string' ? value.trim() : value,
+          typeof address === 'string' ? address.trim() : address,
           lifetime.signal,
+          password,
         );
       } catch (error) {
         if (!(error instanceof OpenFirenetError)) this.error(error);
@@ -55,6 +69,8 @@ class StoveDriver extends Homey.Driver {
           'identity_mismatch',
           'duplicate_bridge',
           'hostname_refused',
+          'password_required',
+          'password_throttled',
           'busy',
         ];
         throw new Error(

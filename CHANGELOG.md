@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Accept firmware 6.0.0 on unprotected bridges and warn once per bridge and version when using its profile on newer stable firmware. Commands still require a compatible mainboard and link.
+- Support firmware 6.0.0 with or without the bridge web password and warn once per bridge and version when using its profile on newer stable firmware. Commands still require a compatible mainboard and link.
 
 - Add Flow and Advanced Flow alerts with raw codes and localized descriptions for stove errors and warnings. Add specific error matching and a dedicated trigger and condition for the firmware-reported out-of-pellets fault. Keep existing error-clear and pellet hopper lid events.
 

@@ -23,7 +23,9 @@ class StoveDevice extends Homey.Device {
     this.detach = this.homey.app.bridges.attach(
       this.getData().id,
       {
-        address: this.getStoreValue('address'),
+        ...(this.getStoreValue('connection') ?? {
+          address: this.getStoreValue('address'),
+        }),
         interval,
       },
       (snapshot, event) =>
@@ -88,6 +90,8 @@ class StoveDevice extends Homey.Device {
         'schedule_slot',
         'schedule_overlap',
         'schedule_partial',
+        'password_required',
+        'password_throttled',
       ].includes(error.code)
         ? error.code
         : 'connection';
@@ -114,7 +118,16 @@ class StoveDevice extends Homey.Device {
         }
         const available = observed.fresh && observed.stoveConnected === true;
         if (available && !this.getAvailable()) await this.setAvailable();
-        if (!available && this.getAvailable())
+        if (
+          !available &&
+          ['password_required', 'password_throttled'].includes(
+            observed.errorCode,
+          )
+        )
+          await this.setUnavailable(
+            this.homey.__(`errors.${observed.errorCode}`),
+          );
+        else if (!available && this.getAvailable())
           await this.setUnavailable(this.homey.__('errors.connection'));
       }
     } finally {

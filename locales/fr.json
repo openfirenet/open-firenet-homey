@@ -7,6 +7,7 @@
     "name": "Poêle Open Firenet"
   },
   "pair": {
+    "password": "Mot de passe Web de la passerelle (laisser vide s’il est désactivé)",
     "address": "Adresse IP ou nom d’hôte du bridge",
     "submit": "Continuer"
   },
@@ -21,6 +22,8 @@
     "unavailable": "Ce diagnostic du poêle est actuellement indisponible."
   },
   "errors": {
+    "password_required": "Saisissez le mot de passe Web de la passerelle Open Firenet.",
+    "password_throttled": "La passerelle limite les tentatives. Patientez avant de réessayer.",
     "schedule_slot": "Cette plage est indisponible pour ce poêle.",
     "schedule_time": "Saisissez des heures au format HH:mm. L’heure de fin doit être postérieure à l’heure de début. 24:00 est réservé à la fin d’une plage.",
     "schedule_overlap": "Les plages de chauffage se chevauchent.",

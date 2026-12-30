@@ -8,6 +8,7 @@
   },
   "pair": {
     "address": "Bridge IP address or hostname",
+    "password": "Bridge web password (leave blank if disabled)",
     "submit": "Continue"
   },
   "diagnostics": {
@@ -21,6 +22,8 @@
     "unavailable": "This stove diagnostic is currently unavailable."
   },
   "errors": {
+    "password_required": "Enter the correct Open Firenet bridge web password.",
+    "password_throttled": "The bridge is limiting password attempts. Wait before trying again.",
     "schedule_slot": "This heating slot is unavailable for this stove.",
     "schedule_time": "Enter HH:mm times with the start before the end. Use 24:00 only as the end.",
     "schedule_overlap": "Heating slots overlap.",

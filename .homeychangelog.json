@@ -16,5 +16,8 @@
   "0.3.1": {
     "en": "Configure or change the Open Firenet password in the advanced settings of an existing stove.",
     "fr": "Configurez ou modifiez le mot de passe Open Firenet dans les paramètres avancés d’un poêle déjà associé."
+  },
+  "0.3.2": {
+    "en": "Allow existing homey devices to edit/add password for API"
   }
 }

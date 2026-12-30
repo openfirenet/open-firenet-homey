@@ -9,5 +9,8 @@
   "0.2.0": {
     "en": "Added stove diagnostic Flow cards and Open Firenet firmware 6.0.0 support, including optional bridge password authentication.",
     "fr": "Ajout de cartes Flow de diagnostic du poêle et de la prise en charge du micrologiciel Open Firenet 6.0.0, avec authentification facultative par mot de passe."
+  },
+  "0.3.0": {
+    "en": "Support OpenFirenet Firmware 6.0 and API password (optional)"
   }
 }

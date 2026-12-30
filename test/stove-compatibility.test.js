@@ -191,7 +191,7 @@ test('read-only fallback preserves compatible state and blocks all writes outsid
     commands.dispose();
     coordinator.dispose();
   });
-  for (const version of ['4.9.1', '5.2.1', '5.4.1', '6.0.0']) {
+  for (const version of ['4.9.1', '5.2.1', '5.4.1', '6.0.0-rc.1', 'invalid']) {
     raw = {
       ...paro52,
       device: { ...paro52.device, version },
@@ -211,6 +211,27 @@ test('read-only fallback preserves compatible state and blocks all writes outsid
   assert.equal(client.postControls.mock.callCount(), 0);
   assert.equal(client.fetchSchedule.mock.callCount(), 0);
   assert.equal(client.postSchedule.mock.callCount(), 0);
+});
+
+test('allows the 6.0 link contract and newer stable versions with a known mainboard', () => {
+  for (const version of ['6.0.0', '6.0.1', '6.10.0', '10.0.0']) {
+    const raw = { ...domo, device: { ...domo.device, version } };
+    assert.equal(writeAvailability(normalizeState(raw), 'mode'), 'supported');
+    assert.equal(
+      writeAvailability(normalizeState({ ...raw, numeric_link: null }), 'mode'),
+      'unknown',
+    );
+    assert.equal(
+      writeAvailability(
+        normalizeState({
+          ...raw,
+          stove: { ...raw.stove, mainboard_version: '2.30' },
+        }),
+        'mode',
+      ),
+      'unknown',
+    );
+  }
 });
 
 test('brand-scoped fan eligibility and baking stay independent of reported fields', () => {

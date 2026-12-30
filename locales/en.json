@@ -1,5 +1,8 @@
 {
   "fan": { "name": "MultiAir fan" },
+  "firmware": {
+    "unverified": "Open Firenet firmware __version__ has not been officially tested with this integration. Using the latest known compatibility profile (__profileVersion__)."
+  },
   "stove": {
     "name": "Open Firenet stove"
   },

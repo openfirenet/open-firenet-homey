@@ -1,4 +1,7 @@
 {
+  "firmware": {
+    "unverified": "Le micrologiciel Open Firenet __version__ n’a pas été officiellement testé avec cette intégration. Utilisation du dernier profil de compatibilité connu (__profileVersion__)."
+  },
   "fan": { "name": "Ventilateur MultiAir" },
   "stove": {
     "name": "Poêle Open Firenet"

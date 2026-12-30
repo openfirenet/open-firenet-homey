@@ -21,10 +21,8 @@ class StoveDriver extends Homey.Driver {
           [stove.brand, stove.modelName].filter(Boolean).join(' ') ||
           this.homey.__('stove.name'),
         data: { id: bridge.mac },
-        store: {
-          address,
-          ...(password && { connection: { address, password } }),
-        },
+        store: { address },
+        settings: { bridge_password: password },
       };
     });
   }
@@ -32,8 +30,7 @@ class StoveDriver extends Homey.Driver {
   onRepair(session, device) {
     this.bindAddress(session, async (address, signal, password) => {
       await this.homey.app.bridges.repair(device.getData().id, address, {
-        persist: (value) =>
-          device.setStoreValue('connection', { address: value, password }),
+        persist: (value) => device.saveBridgeConnection(value, password),
         signal,
         password,
       });
@@ -69,6 +66,7 @@ class StoveDriver extends Homey.Driver {
           'identity_mismatch',
           'duplicate_bridge',
           'hostname_refused',
+          'origin_refused',
           'password_required',
           'password_throttled',
           'busy',

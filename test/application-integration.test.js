@@ -145,8 +145,14 @@ class Device {
   async setStoreValue(key, value) {
     this.paired.store[key] = value;
   }
-  getSetting() {
-    return undefined;
+  async unsetStoreValue(key) {
+    delete this.paired.store[key];
+  }
+  getSetting(key) {
+    return this.paired.settings?.[key];
+  }
+  async setSettings(settings) {
+    this.paired.settings = { ...this.paired.settings, ...settings };
   }
   getAvailable() {
     return this.#available;
@@ -251,6 +257,11 @@ async function exerciseBridge(t, fixture, password = '') {
       address: target.address,
       password: target === first ? password : '',
     });
+    if (target === first && password) {
+      assert.equal(paired.settings.bridge_password, password);
+      paired.settings.bridge_password = '';
+      paired.store.connection = { address: target.address, password };
+    }
     assert.equal(paired.data.id, target.state.device.mac);
     const device = new StoveDevice(homey, paired);
     stoves.push(device);
@@ -481,6 +492,53 @@ async function exerciseBridge(t, fixture, password = '') {
       true,
     );
     assert.equal(stove.getData().id, id);
+  }
+  if (fixture.device.version === '6.0.0') {
+    assert.equal(stove.getStoreValue('connection'), undefined);
+    const changePassword = (candidate) =>
+      stove.onSettings({
+        changedKeys: ['bridge_password'],
+        newSettings: { bridge_password: candidate },
+      });
+    const oldConnection = app.bridges.get(id);
+    first.setPassword('settings fixture password');
+    await assert.rejects(oldConnection.coordinator.refresh(), {
+      code: 'password_required',
+    });
+    await assert.rejects(
+      changePassword('wrong settings password'),
+      /password_required/,
+    );
+    assert.equal(stove.getSetting('bridge_password'), '');
+    assert.equal(app.bridges.get(id).coordinator, oldConnection.coordinator);
+    const setSettings = stove.setSettings;
+    stove.setSettings = async () => {
+      throw new Error('Synthetic persistence failure');
+    };
+    await assert.rejects(
+      changePassword('settings fixture password'),
+      /errors.connection/,
+    );
+    stove.setSettings = setSettings;
+    assert.equal(stove.getSetting('bridge_password'), '');
+    assert.equal(app.bridges.get(id).coordinator, oldConnection.coordinator);
+    await changePassword('settings fixture password');
+    assert.equal(
+      stove.getSetting('bridge_password'),
+      'settings fixture password',
+    );
+    assert.equal(
+      (await app.bridges.get(id).coordinator.refresh()).stoveConnected,
+      true,
+    );
+    await assert.rejects(changePassword(''), /password_required/);
+    first.setPassword('');
+    await changePassword('');
+    assert.equal(stove.getSetting('bridge_password'), '');
+    assert.equal(
+      (await app.bridges.get(id).coordinator.refresh()).stoveConnected,
+      true,
+    );
   }
 
   await stove.onDeleted();

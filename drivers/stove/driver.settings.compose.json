@@ -1,5 +1,18 @@
 [
   {
+    "id": "bridge_password",
+    "type": "password",
+    "label": {
+      "en": "Open Firenet password",
+      "fr": "Mot de passe Open Firenet"
+    },
+    "value": "",
+    "hint": {
+      "en": "Leave empty if authentication is disabled on the bridge.",
+      "fr": "Laisser vide si l’authentification est désactivée sur la passerelle."
+    }
+  },
+  {
     "id": "multiair_override",
     "type": "checkbox",
     "label": {

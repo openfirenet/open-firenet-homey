@@ -81,7 +81,7 @@ Homey's fixed stove capabilities and Flow selectors can remain visible when a fe
 Physical validation is pending and takes place after installation from the Homey Test channel. Automated coverage and source review support both authentication configurations.
 
 1. Install the Test build over the existing installation. Check that paired stoves, MultiAir zones, Flows and Insights remain intact.
-2. With protection disabled, verify pairing and state readings. Enable the bridge password, confirm that an incorrect password is rejected, then use **Repair** with the correct password on the existing device. Check that rotation and removal through **Repair** preserve the same devices.
+2. With protection disabled, verify pairing and state readings. Enable the bridge password, confirm that an incorrect password is rejected, then save the correct password in **Advanced settings** on the existing stove. Check that rotation and removal preserve the same devices.
 3. Verify ordinary stove settings and readback under supervision. Check installed MultiAir fans independently, including Auto and manual regulation.
 4. Set and clear a heating slot through Flow, confirm readback and restore the original schedule.
 5. Check diagnostic card labels, autocomplete and notification tokens. Use ordinary hopper lid operation and naturally occurring or simulated faults.

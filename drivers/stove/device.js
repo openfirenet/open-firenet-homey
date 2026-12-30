@@ -12,6 +12,11 @@ class StoveDevice extends Homey.Device {
   #pending = null;
 
   async onInit() {
+    const legacy = this.getStoreValue('connection');
+    if (legacy) {
+      await this.saveBridgeConnection(legacy.address, legacy.password ?? '');
+      await this.unsetStoreValue('connection');
+    }
     const interval =
       this.getSetting('poll_interval') ?? DEFAULT_POLL_INTERVAL_MS;
     await this.setUnavailable(this.homey.__('errors.connection'));
@@ -23,9 +28,7 @@ class StoveDevice extends Homey.Device {
     this.detach = this.homey.app.bridges.attach(
       this.getData().id,
       {
-        ...(this.getStoreValue('connection') ?? {
-          address: this.getStoreValue('address'),
-        }),
+        ...this.bridgeConnection(),
         interval,
       },
       (snapshot, event) =>
@@ -51,17 +54,66 @@ class StoveDevice extends Homey.Device {
     );
   }
 
-  onSettings({ newSettings, changedKeys }) {
-    if (!changedKeys.includes('poll_interval')) return;
+  bridgeConnection() {
+    return {
+      address: this.getStoreValue('address'),
+      password: this.getSetting('bridge_password') ?? '',
+    };
+  }
+
+  async saveBridgeConnection(address, password) {
+    const previous = this.getStoreValue('address');
+    if (address !== previous) await this.setStoreValue('address', address);
     try {
-      validatePollInterval(newSettings.poll_interval);
+      await this.setSettings({ bridge_password: password });
     } catch {
-      throw new Error(this.homey.__('errors.poll_interval'));
+      if (address !== previous) await this.setStoreValue('address', previous);
+      throw new OpenFirenetError(
+        'connection',
+        'Unable to save bridge settings.',
+      );
     }
-    this.homey.app.bridges.setInterval(
-      this.getData().id,
-      newSettings.poll_interval,
-    );
+  }
+
+  async onSettings({ newSettings, changedKeys }) {
+    const bridges = this.homey.app.bridges;
+    const mac = this.getData().id;
+    const intervalChanged = changedKeys.includes('poll_interval');
+    if (intervalChanged) {
+      try {
+        validatePollInterval(newSettings.poll_interval);
+      } catch {
+        throw new Error(this.homey.__('errors.poll_interval'));
+      }
+    }
+    if (changedKeys.includes('bridge_password')) {
+      const password = newSettings.bridge_password;
+      if (typeof password !== 'string' || password.includes('\0'))
+        throw new Error(this.homey.__('errors.password_required'));
+      const { address } = this.bridgeConnection();
+      try {
+        await bridges.repair(mac, address, {
+          password,
+          persist: (value) => this.saveBridgeConnection(value, password),
+        });
+      } catch (error) {
+        const messages = [
+          'password_required',
+          'password_throttled',
+          'hostname_refused',
+          'origin_refused',
+          'identity_mismatch',
+          'incompatible_api',
+          'busy',
+        ];
+        const key = messages.includes(error.code) ? error.code : 'connection';
+        throw new Error(this.homey.__(`errors.${key}`), {
+          // eslint-disable-next-line preserve-caught-error -- SDK errors may include submitted settings.
+          cause: error instanceof OpenFirenetError ? error : undefined,
+        });
+      }
+    }
+    if (intervalChanged) bridges.setInterval(mac, newSettings.poll_interval);
   }
 
   async sendCommand(command, options) {

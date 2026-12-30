@@ -1,5 +1,11 @@
 # Supervised hardware test plan
 
+## OFH-029 and the password patch
+
+The owner reported seven passes and zero functional failures with firmware 6.0.0 on Homey Self-Hosted Server. The checks covered updating without losing devices, preserving Flows and MultiAir, unauthenticated operation, temperature/mode/heating power, MultiAir commands, schedules through Flow, and error and hopper lid cards.
+
+After installing the 0.3.1 Test build, enable the bridge password. Open the existing stove’s Advanced settings while it is unavailable. Check that a wrong password gives feedback, then save the correct one and confirm stove and fan recovery. Rotate it and repeat. Disable protection on the bridge, clear the setting, restart the app and verify recovery. Check device, Flow, zone and Insights preservation. Review redacted logs for firmware warnings and accidental password exposure. These authentication checks are pending owner testing after Test distribution.
+
 The development build passes local validation and automated simulation. Record the Homey model and firmware, bridge firmware, stove brand/model and mainboard version before testing. Use a trusted LAN. The bridge accepts unauthenticated HTTP, and a matching station MAC provides identity continuity without authenticating the responder.
 
 Start with the owner's Homey Self-Hosted Server, RIKA PARO, bridge 5.3.0, mainboard 2.28 V28 and both installed MultiAir fans. Follow the [installation guide](INSTALLATION.md). Record when core controls and extended controls become available. Exercise each fan independently and verify Auto, manual speed and trim against the stove. Check PARO split-log states, both schedule slots, frost, offset and Eco eligibility. Keep bridge firmware at 5.3.0 for the reference trial.

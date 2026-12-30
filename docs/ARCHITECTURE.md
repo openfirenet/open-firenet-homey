@@ -1,5 +1,7 @@
 # Architecture
 
+The stove’s native password setting is the persistent credential for its shared bridge connection. Startup removes a legacy Device Store connection record only after saving its password and address. Pairing writes the setting directly. Settings changes and Repair verify the product and existing bridge MAC through a read-only state request. Both paths save the candidate before replacing the coordinator and command queue. MultiAir subscriptions stay attached to the verified bridge.
+
 ## Application boundaries
 
 The local Homey app process owns one coordinator per verified physical bridge. A stove device, optional MultiAir devices, and Flow handlers consume the same normalized state and command entry point. Drivers translate between Homey and domain behavior. The bridge owns the serial link and stove regulation.

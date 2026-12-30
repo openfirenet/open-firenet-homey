@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "org.openfirenet",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "compatibility": ">=12.9.0",
   "runtime": "nodejs",
   "platforms": [
@@ -1986,6 +1986,19 @@
       ],
       "id": "stove",
       "settings": [
+        {
+          "id": "bridge_password",
+          "type": "password",
+          "label": {
+            "en": "Open Firenet password",
+            "fr": "Mot de passe Open Firenet"
+          },
+          "value": "",
+          "hint": {
+            "en": "Leave empty if authentication is disabled on the bridge.",
+            "fr": "Laisser vide si l’authentification est désactivée sur la passerelle."
+          }
+        },
         {
           "id": "multiair_override",
           "type": "checkbox",

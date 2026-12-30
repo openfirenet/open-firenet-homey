@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Configure, rotate or remove the Open Firenet password from the stove’s Advanced settings.
+
 ## Unreleased
 
 - Support firmware 6.0.0 with or without the bridge web password and warn once per bridge and version when using its profile on newer stable firmware. Commands still require a compatible mainboard and link.

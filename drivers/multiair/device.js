@@ -62,9 +62,7 @@ class MultiAirDevice extends Homey.Device {
     this.#detach = this.homey.app.bridges.attach(
       mac,
       {
-        ...(stove.getStoreValue('connection') ?? {
-          address: stove.getStoreValue('address'),
-        }),
+        ...stove.bridgeConnection(),
         interval: stove.getSetting('poll_interval'),
       },
       (snapshot, event) => {

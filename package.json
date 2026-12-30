@@ -1,6 +1,6 @@
 {
   "name": "org.openfirenet",
-  "version": "0.2.0",
+  "version": "0.3.1",
   "private": true,
   "license": "AGPL-3.0-only",
   "description": "Local Homey integration for Open Firenet pellet stove bridges.",

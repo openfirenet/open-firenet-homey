@@ -45,6 +45,7 @@ interface MockApp {
   onUninit(): void;
 }
 interface MockStove extends Device {
+  onUninit(): void;
   onInit(): Promise<void>;
   onDeleted(): Promise<void>;
   bridgeSnapshot(): BridgeSnapshot;
@@ -368,15 +369,41 @@ async function exerciseBridge(
       address: target.address,
       password: target === first ? password : '',
     });
+    assert.equal(paired.settings?.bridge_password, undefined);
+    assert.deepEqual(structuredClone(paired.store.bridge_connection), {
+      address: target.address,
+      password: target === first ? password : '',
+    });
     if (target === first && password) {
-      assert.equal(paired.settings.bridge_password, password);
-      paired.settings.bridge_password = '';
-      paired.store.connection = { address: target.address, password };
+      delete paired.store.bridge_connection;
+      paired.store.address = target.address;
+      paired.settings = { bridge_password: password };
+    } else if (target === second) {
+      delete paired.store.bridge_connection;
+      paired.store.address = target.address;
     }
     assert.equal(paired.data.id, target.state.device.mac);
     const device = new StoveDevice(homey, paired);
     stoves.push(device);
     await device.onInit();
+    assert.deepEqual(
+      structuredClone(device.getStoreValue('bridge_connection')),
+      {
+        address: target.address,
+        password: target === first ? password : '',
+      },
+    );
+    assert.equal(device.getStoreValue('address'), undefined);
+    if (target === first && password) {
+      assert.equal(device.getSetting('bridge_password'), '');
+      device.onUninit();
+      await device.onInit();
+      assert.equal(
+        (await app.bridges.get(paired.data.id)?.coordinator.refresh())
+          ?.stoveConnected,
+        true,
+      );
+    }
   }
   const [stove, independent] = stoves;
   assert.ok(stove && independent);
@@ -613,54 +640,6 @@ async function exerciseBridge(
     );
     assert.equal(stove.getData().id, id);
   }
-  if (fixture.device.version === '6.0.0') {
-    assert.equal(stove.getStoreValue('connection'), undefined);
-    const changePassword = (candidate: string) =>
-      stove.onSettings({
-        changedKeys: ['bridge_password'],
-        newSettings: { bridge_password: candidate },
-      });
-    const oldConnection = connection(id);
-    first.setPassword('settings fixture password');
-    await assert.rejects(oldConnection.coordinator.refresh(), {
-      code: 'password_required',
-    });
-    await assert.rejects(
-      changePassword('wrong settings password'),
-      /password_required/,
-    );
-    assert.equal(stove.getSetting('bridge_password'), '');
-    assert.equal(connection(id).coordinator, oldConnection.coordinator);
-    const setSettings = stove.setSettings;
-    stove.setSettings = async () => {
-      throw new Error('Synthetic persistence failure');
-    };
-    await assert.rejects(
-      changePassword('settings fixture password'),
-      /errors.connection/,
-    );
-    stove.setSettings = setSettings;
-    assert.equal(stove.getSetting('bridge_password'), '');
-    assert.equal(connection(id).coordinator, oldConnection.coordinator);
-    await changePassword('settings fixture password');
-    assert.equal(
-      stove.getSetting('bridge_password'),
-      'settings fixture password',
-    );
-    assert.equal(
-      (await connection(id).coordinator.refresh()).stoveConnected,
-      true,
-    );
-    await assert.rejects(changePassword(''), /password_required/);
-    first.setPassword('');
-    await changePassword('');
-    assert.equal(stove.getSetting('bridge_password'), '');
-    assert.equal(
-      (await connection(id).coordinator.refresh()).stoveConnected,
-      true,
-    );
-  }
-
   await stove.onDeleted();
   assert.equal(app.bridges.get(id), undefined);
   assert.equal(fan.getAvailable(), false);

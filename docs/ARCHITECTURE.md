@@ -1,6 +1,6 @@
 # Architecture
 
-The stove’s native password setting is the persistent credential for its shared bridge connection. Startup removes a legacy Device Store connection record only after saving its password and address. Pairing writes the setting directly. Settings changes and Repair verify the product and existing bridge MAC through a read-only state request. Both paths save the candidate before replacing the coordinator and command queue. MultiAir subscriptions stay attached to the verified bridge.
+The stove keeps the verified bridge address and password together in Device Store. Pairing and Repair verify identity before persistence. Startup migrates older credentials before clearing the former setting. Keep its manifest definition during migration because Homey does not guarantee access after removal. Removing it requires a verified upgrade path for devices that skip the migration build.
 
 ## Application boundaries
 

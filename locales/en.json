@@ -22,6 +22,7 @@
     "unavailable": "This stove diagnostic is currently unavailable."
   },
   "errors": {
+    "password_legacy_setting": "Configure the bridge password during pairing or Repair.",
     "origin_refused": "The bridge refused the request origin. Check its Access settings.",
     "password_required": "Enter the correct Open Firenet bridge web password.",
     "password_throttled": "The bridge is limiting password attempts. Wait before trying again.",

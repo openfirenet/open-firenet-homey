@@ -4,7 +4,7 @@
 
 The owner reported seven passes and zero functional failures with firmware 6.0.0 on Homey Self-Hosted Server. The checks covered updating without losing devices, preserving Flows and MultiAir, unauthenticated operation, temperature/mode/heating power, MultiAir commands, schedules through Flow, and error and hopper lid cards.
 
-After installing the 0.3.1 Test build, enable the bridge password. Open the existing stove’s Advanced settings while it is unavailable. Check that a wrong password gives feedback, then save the correct one and confirm stove and fan recovery. Rotate it and repeat. Disable protection on the bridge, clear the setting, restart the app and verify recovery. Check device, Flow, zone and Insights preservation. Review redacted logs for firmware warnings and accidental password exposure. These authentication checks are pending owner testing after Test distribution.
+Verify a previously saved password migrates on startup and still works after restart. Confirm Repair, where available, accepts valid credentials for the same bridge and rejects invalid ones. Check device, Flow, zone and Insights preservation.
 
 The development build passes local validation and automated simulation. Record the Homey model and firmware, bridge firmware, stove brand/model and mainboard version before testing. Use a trusted LAN. The bridge accepts unauthenticated HTTP, and a matching station MAC provides identity continuity without authenticating the responder.
 
@@ -73,6 +73,8 @@ If the targeted regression touches the weekly schedule, record the original sett
 Include the commit SHA, Homey model and firmware, Open Firenet and stove versions, model and fan count, polling interval, applicable checklist item, expected result, actual result and timestamped CLI output. For commands, note the operation, whether the bridge reported it and what the physical stove did. Redact addresses, MACs, Wi-Fi details and account data from shared logs. Capture a screenshot for device presentation, pairing or translation issues where practical.
 
 ## TypeScript migration smoke test
+
+The owner reported a successful smoke test after publication. Individual results were not supplied.
 
 - Update an existing installation and verify stove and MultiAir devices, password settings, zones and Flows are preserved.
 - On firmware 6.0.0, verify connectivity, temperature and heating power controls, one MultiAir command, an existing Flow, and schedule slot readback.

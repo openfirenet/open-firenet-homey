@@ -22,6 +22,7 @@
     "unavailable": "Ce diagnostic du poêle est actuellement indisponible."
   },
   "errors": {
+    "password_legacy_setting": "Configurez le mot de passe de la passerelle pendant l?association ou la r?paration.",
     "origin_refused": "La passerelle a refusé l’origine de la requête. Vérifiez ses paramètres d’accès.",
     "password_required": "Saisissez le mot de passe Web de la passerelle Open Firenet.",
     "password_throttled": "La passerelle limite les tentatives. Patientez avant de réessayer.",

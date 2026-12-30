@@ -17,7 +17,7 @@
 
 ### Bridge password
 
-On an existing stove, open **Advanced settings**, enter the **Open Firenet password**, and save. Check that the stove and MultiAir devices reconnect. Repeat after rotating the bridge password. Clear the field after disabling protection on the bridge. Pairing still accepts the password, and **Repair** remains an alternative where the client offers it.
+Enter the optional bridge password with the bridge address during pairing. If the address or password changes later, use **Repair** where the Homey client offers it. Leave the password empty when bridge protection is disabled.
 
 Homey masks the password visually. The public SDK documentation gives no guarantee about encryption at rest or exclusion from authorized APIs, backups or diagnostics. Use a trusted LAN because HTTP Digest does not encrypt the connection. [Homey device settings](https://apps.developer.homey.app/the-basics/devices/settings)
 

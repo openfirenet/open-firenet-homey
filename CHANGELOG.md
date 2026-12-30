@@ -6,6 +6,8 @@
 
 ## Unreleased
 
+- Store bridge credentials internally and configure them during pairing or Repair. Migrate saved passwords before retiring the legacy settings field.
+
 - Migrate the application and regression suite to strict TypeScript using the official Homey SDK types. Preserve the CommonJS runtime and existing Homey device and Flow contracts.
 
 - Support firmware 6.0.0 with or without the bridge web password and warn once per bridge and version when using its profile on newer stable firmware. Commands still require a compatible mainboard and link.

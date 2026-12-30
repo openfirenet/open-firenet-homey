@@ -8,8 +8,8 @@
     },
     "value": "",
     "hint": {
-      "en": "Leave empty if authentication is disabled on the bridge.",
-      "fr": "Laisser vide si l’authentification est désactivée sur la passerelle."
+      "en": "Legacy migration field. Configure the password during pairing or Repair.",
+      "fr": "Champ de migration. Configurez le mot de passe pendant l?association ou la r?paration."
     }
   },
   {

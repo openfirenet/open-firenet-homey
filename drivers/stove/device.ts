@@ -29,20 +29,7 @@ class StoveDevice extends Homey.Device {
   }
 
   async onInit() {
-    const legacy: unknown = this.getStoreValue('connection');
-    if (
-      legacy &&
-      typeof legacy === 'object' &&
-      'address' in legacy &&
-      typeof legacy.address === 'string'
-    ) {
-      const password =
-        'password' in legacy && typeof legacy.password === 'string'
-          ? legacy.password
-          : '';
-      await this.saveBridgeConnection(legacy.address, password);
-      await this.unsetStoreValue('connection');
-    }
+    await this.migrateBridgeConnection();
     const interval: unknown =
       this.getSetting('poll_interval') ?? DEFAULT_POLL_INTERVAL_MS;
     validatePollInterval(interval);
@@ -89,27 +76,69 @@ class StoveDevice extends Homey.Device {
     );
   }
 
+  #storedConnection(key: string) {
+    const value: unknown = this.getStoreValue(key);
+    if (
+      !value ||
+      typeof value !== 'object' ||
+      !('address' in value) ||
+      typeof value.address !== 'string'
+    )
+      return null;
+    return {
+      address: value.address,
+      password:
+        'password' in value && typeof value.password === 'string'
+          ? value.password
+          : '',
+    };
+  }
+
+  async migrateBridgeConnection() {
+    const password: unknown = this.getSetting('bridge_password');
+    const legacy = this.#storedConnection('connection');
+    if (!this.#storedConnection('bridge_connection')) {
+      const { address, password: credential } = this.bridgeConnection();
+      await this.saveBridgeConnection(address, credential);
+    }
+    if (typeof password === 'string' && password) {
+      try {
+        await this.setSettings({ bridge_password: '' });
+      } catch {
+        this.error(
+          new Error('Unable to clear the migrated bridge password setting.'),
+        );
+      }
+    }
+    if (legacy) await this.unsetStoreValue('connection');
+    if (typeof this.getStoreValue('address') === 'string')
+      await this.unsetStoreValue('address');
+  }
+
   bridgeConnection() {
-    const address: unknown = this.getStoreValue('address');
+    const connection = this.#storedConnection('bridge_connection');
+    if (connection) return connection;
+    const legacy = this.#storedConnection('connection');
+    const address: unknown = this.getStoreValue('address') ?? legacy?.address;
     const password: unknown = this.getSetting('bridge_password');
     if (typeof address !== 'string')
       throw new Error(this.homey.__('errors.invalid_endpoint'));
     return {
       address,
-      password: typeof password === 'string' ? password : '',
+      password:
+        typeof password === 'string' && password
+          ? password
+          : (legacy?.password ?? ''),
     };
   }
 
   async saveBridgeConnection(address: string, password: string) {
-    const previous = this.getStoreValue('address');
-    if (address !== previous) await this.setStoreValue('address', address);
     try {
-      await this.setSettings({ bridge_password: password });
+      await this.setStoreValue('bridge_connection', { address, password });
     } catch {
-      if (address !== previous) await this.setStoreValue('address', previous);
       throw new OpenFirenetError(
         'connection',
-        'Unable to save bridge settings.',
+        'Unable to save the bridge connection.',
       );
     }
   }
@@ -118,49 +147,17 @@ class StoveDevice extends Homey.Device {
     newSettings,
     changedKeys,
   }: Parameters<Homey.Device['onSettings']>[0]) {
-    const bridges = this.homey.app.bridges;
-    const mac = this.bridgeMac();
-    const intervalChanged = changedKeys.includes('poll_interval');
+    if (changedKeys.includes('bridge_password'))
+      throw new Error(this.homey.__('errors.password_legacy_setting'));
+    if (!changedKeys.includes('poll_interval')) return;
     const interval: unknown = newSettings.poll_interval;
-    if (intervalChanged) {
-      try {
-        validatePollInterval(interval);
-      } catch {
-        throw new Error(this.homey.__('errors.poll_interval'));
-      }
+    try {
+      validatePollInterval(interval);
+    } catch {
+      throw new Error(this.homey.__('errors.poll_interval'));
     }
-    if (changedKeys.includes('bridge_password')) {
-      const password: unknown = newSettings.bridge_password;
-      if (typeof password !== 'string' || password.includes('\0'))
-        throw new Error(this.homey.__('errors.password_required'));
-      const { address } = this.bridgeConnection();
-      try {
-        await bridges.repair(mac, address, {
-          password,
-          persist: (value) => this.saveBridgeConnection(value, password),
-        });
-      } catch (error) {
-        const messages = [
-          'password_required',
-          'password_throttled',
-          'hostname_refused',
-          'origin_refused',
-          'identity_mismatch',
-          'incompatible_api',
-          'busy',
-        ];
-        const key =
-          error instanceof OpenFirenetError && messages.includes(error.code)
-            ? error.code
-            : 'connection';
-        throw new Error(this.homey.__(`errors.${key}`), {
-          // SDK errors may include submitted settings.
-          cause: error instanceof OpenFirenetError ? error : undefined,
-        });
-      }
-    }
-    if (intervalChanged && typeof interval === 'number')
-      bridges.setInterval(mac, interval);
+    if (typeof interval === 'number')
+      this.homey.app.bridges.setInterval(this.bridgeMac(), interval);
   }
 
   async sendCommand(command: unknown, options?: CommandOptions) {

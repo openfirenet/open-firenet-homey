@@ -31,8 +31,7 @@ class StoveDriver extends Homey.Driver {
           [stove.brand, stove.modelName].filter(Boolean).join(' ') ||
           this.homey.__('stove.name'),
         data: { id: bridge.mac },
-        store: { address },
-        settings: { bridge_password: password },
+        store: { bridge_connection: { address, password } },
       };
     });
   }

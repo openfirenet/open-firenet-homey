@@ -23,5 +23,8 @@
   },
   "1.0.0": {
     "en": "Migrate to Typescript for a better typesafe experience"
+  },
+  "1.1.0": {
+    "en": "Remove API password from device settings as it is same relevant as having IP of the bridge there. That way we preserve a more Homey common experience"
   }
 }
